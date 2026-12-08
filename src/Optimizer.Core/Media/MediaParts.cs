@@ -12,9 +12,9 @@ public sealed record MediaPart(string Id, string Kind, IReadOnlyList<string> Nam
     public const string Capability = "capability";
     public const string Feature = "feature";
 
-    public string Label(string lang) => lang == "de" ? TitleDe : Title;
+    public string Label(string lang) => Bilingual.Pick(lang, Title, TitleDe);
 
-    public string Text(string lang) => lang == "de" ? De : En;
+    public string Text(string lang) => Bilingual.Pick(lang, En, De);
 }
 
 /// <summary>mediaparts.json: the parts in the order the page lists them and the build removes them.</summary>

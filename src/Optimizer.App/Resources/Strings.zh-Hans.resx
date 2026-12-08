@@ -1,0 +1,1583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>概览</value></data>
+  <data name="Nav_Advisor" xml:space="preserve"><value>手动检查</value></data>
+  <data name="Nav_Hardware" xml:space="preserve"><value>系统信息</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Scan_Running" xml:space="preserve"><value>正在扫描你的电脑</value></data>
+  <data name="Scan_Probe" xml:space="preserve"><value>正在读取：{0}</value></data>
+  <data name="Scan_Again" xml:space="preserve"><value>重新扫描</value></data>
+  <data name="Dash_CountsHint" xml:space="preserve"><value>Tunero 无法自行在 Windows、BIOS 或硬件中更改的项目：需要你手动检查或更改。“手动检查”页面列出了这些项目。</value></data>
+  <data name="Dash_ShowAll" xml:space="preserve"><value>显示已通过的检查</value></data>
+  <data name="Dash_GameAccess" xml:space="preserve"><value>游戏准入</value></data>
+  <data name="Dash_GameAccessHint" xml:space="preserve"><value>Valorant、FACEIT 或 Call of Duty 等游戏的严格反作弊系统在启动前会检查的安全功能。如果缺少其中任何一项，这些游戏可能会拒绝启动。此项不计入就绪度评分。</value></data>
+  <data name="Advisor_Title" xml:space="preserve"><value>手动检查</value></data>
+  <data name="Advisor_Hint" xml:space="preserve"><value>Tunero 无法自行在 Windows、BIOS 或硬件中更改的项目，例如 BIOS 设置、内存插槽、固件更新和意外关机。选择一项即可查看操作说明。</value></data>
+  <data name="Hw_Title" xml:space="preserve"><value>系统信息</value></data>
+  <data name="Hw_Hint" xml:space="preserve"><value>扫描器读取的所有信息。未对任何内容进行更改。</value></data>
+  <data name="Hw_Os" xml:space="preserve"><value>Windows</value></data>
+  <data name="Hw_Cpu" xml:space="preserve"><value>处理器</value></data>
+  <data name="Hw_Gpu" xml:space="preserve"><value>显卡</value></data>
+  <data name="Hw_Memory" xml:space="preserve"><value>内存</value></data>
+  <data name="Hw_Displays" xml:space="preserve"><value>显示器</value></data>
+  <data name="Hw_Display" xml:space="preserve"><value>显示器</value></data>
+  <data name="Hw_BuiltInDisplay" xml:space="preserve"><value>内置显示器</value></data>
+  <data name="Hw_DisplayNumber" xml:space="preserve"><value>显示器 {0}</value></data>
+  <data name="Hw_DisplayCount" xml:space="preserve"><value>{0} 台显示器</value></data>
+  <data name="Hw_Firmware" xml:space="preserve"><value>固件与安全</value></data>
+  <data name="Hw_Board" xml:space="preserve"><value>主板</value></data>
+  <data name="Hw_Power" xml:space="preserve"><value>电源</value></data>
+  <data name="Hw_Storage" xml:space="preserve"><value>存储</value></data>
+  <data name="Hw_Network" xml:space="preserve"><value>网络</value></data>
+  <data name="Hw_Software" xml:space="preserve"><value>游戏与反作弊</value></data>
+  <data name="Hw_Errors" xml:space="preserve"><value>无法读取的值</value></data>
+  <data name="Hw_Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Hw_Copied" xml:space="preserve"><value>已复制系统信息。其中包含你的 Windows 用户名和设备 ID：在公开发布前请先检查。</value></data>
+  <data name="Hw_ShowDetails" xml:space="preserve"><value>技术详细信息</value></data>
+  <data name="Tweaks_Search" xml:space="preserve"><value>搜索优化项</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>按名称、文件或发布者搜索</value></data>
+  <data name="Banner_NotValidated" xml:space="preserve"><value>Windows 版本 {0} 高于此版本已验证的版本。检查会正常运行，但部分结果可能不准确。</value></data>
+  <data name="Banner_Insider" xml:space="preserve"><value>检测到 Windows Insider 版本（{0}）。</value></data>
+  <data name="Banner_Managed" xml:space="preserve"><value>此电脑由组织管理（域、Entra ID 或 MDM）。策略可能会覆盖部分设置。</value></data>
+  <data name="Banner_SeparateAdmin" xml:space="preserve"><value>Tunero 正在以 {0} 身份运行，但当前登录的是 {1}。属于单个账户的设置（例如任务栏或隐私）将为 {1} 更改。</value></data>
+  <data name="Banner_UnresolvedUser" xml:space="preserve"><value>Tunero 正在以 {0} 身份运行，但当前登录的是 {1}，且 Windows 无法查找账户 {1}（例如在无法连接到域时的域账户）。用户设置将为 {0} 更改，而不是 {1}。</value></data>
+  <data name="Banner_NotElevated" xml:space="preserve"><value>当前未以管理员权限运行。部分检查（例如 TPM）没有管理员权限将无法运行。</value></data>
+  <data name="Banner_Unsupported" xml:space="preserve"><value>Windows 11 24H2 已不再受支持：家庭版和专业版自 2026 年 10 月 13 日起已停止接收更新。撤销功能仍可正常使用。在进行新更改前，请先将 Windows 更新到 25H2 或更高版本。</value></data>
+  <data name="Startup_RuntimeFolderUnsafe" xml:space="preserve"><value>程序无法将其运行时库移动到受保护的文件夹中，因此无法以管理员权限启动。如果你的账户设置了环境变量 {0} 或 {1}，请将其移除并重新启动 Tunero。未对任何内容进行更改。</value></data>
+  <data name="Startup_DataFolderUnsafe" xml:space="preserve"><value>数据文件夹 {0} 由另一个账户创建，无法删除。请关闭所有程序，删除该文件夹后重新启动 Tunero。未对任何内容进行更改。</value></data>
+  <data name="Gate_Title" xml:space="preserve"><value>不支持的 Windows 版本</value></data>
+  <data name="Gate_TooOld" xml:space="preserve"><value>Tunero 需要 Windows 11 25H2（内部版本 26200）或更高版本。此电脑运行的是内部版本 {0}。请先更新 Windows。未对任何内容进行更改。</value></data>
+  <data name="Gate_Arch" xml:space="preserve"><value>Tunero 仅支持 x64 电脑。不支持 ARM64 电脑。未对任何内容进行更改。</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>设置</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>主题</value></data>
+  <data name="Settings_Logs" xml:space="preserve"><value>日志文件</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>关于</value></data>
+  <data name="About_Text" xml:space="preserve"><value>版本 {0}。无遥测。仅在你启动或开启相关功能时发起网络请求。</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>浅色</value></data>
+  <data name="Lang_En" xml:space="preserve"><value>English</value></data>
+  <data name="Lang_De" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Lang_Zh" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Impact_Critical" xml:space="preserve"><value>严重</value></data>
+  <data name="Dash_Title" xml:space="preserve"><value>概览</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings_Diagnostics" xml:space="preserve"><value>诊断</value></data>
+  <data name="Headline_Scanning" xml:space="preserve"><value>正在扫描</value></data>
+  <data name="LastScan" xml:space="preserve"><value>上次扫描：{0}</value></data>
+  <data name="Scan_Idle" xml:space="preserve"><value>就绪</value></data>
+  <data name="Empty_List" xml:space="preserve"><value>此处暂无需要处理的内容。开启“显示已通过的检查”即可查看所有检查项。</value></data>
+  <data name="Nav_Tweaks" xml:space="preserve"><value>优化项</value></data>
+  <data name="Nav_Changes" xml:space="preserve"><value>更改记录</value></data>
+  <data name="Tweaks_Title" xml:space="preserve"><value>优化项</value></data>
+  <data name="Tweaks_Hint" xml:space="preserve"><value>Tunero 可以为你更改的 Windows 设置。点击某一行即可查看它会更改哪些内容以及是否可以撤销，然后使用其开关进行操作。</value></data>
+  <data name="Tweaks_ImpactLegend" xml:space="preserve"><value>数字和进度条表示某项优化对你的配置方案有多大帮助，依据现有证据从 0（无）到 5（大）分级。</value></data>
+  <data name="Tweaks_Summary" xml:space="preserve"><value>{0} 个优化项</value></data>
+  <data name="Tweaks_SummaryOne" xml:space="preserve"><value>1 个优化项</value></data>
+  <data name="Tweak_TurnOn" xml:space="preserve"><value>开启</value></data>
+  <data name="Tweak_Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="Tweak_Reapply" xml:space="preserve"><value>重新应用</value></data>
+  <data name="Fix_Apply" xml:space="preserve"><value>修复</value></data>
+  <data name="Result_Applied" xml:space="preserve"><value>已应用：{0}</value></data>
+  <data name="Result_AppliedRestart" xml:space="preserve"><value>已应用：{0}。请重启 Windows 以完成更改。</value></data>
+  <data name="Result_AppliedSignOut" xml:space="preserve"><value>已应用：{0}。请注销并重新登录以完成更改。</value></data>
+  <data name="Result_Ineffective" xml:space="preserve"><value>已应用，但 Windows 未使用新值：{0}</value></data>
+  <data name="Result_BackupsNotUpdated" xml:space="preserve"><value>其中部分项目的备份随后未能更新（详情见日志）；“撤销”仍会还原为原始值。</value></data>
+  <data name="Result_BackupNotUpdated" xml:space="preserve"><value>其备份随后未能更新（详情见日志）；“撤销”仍会还原为原始值。</value></data>
+  <data name="Result_NothingToDo" xml:space="preserve"><value>无需更改，该设置已生效。</value></data>
+  <data name="Result_Failed" xml:space="preserve"><value>未应用。未留下任何未完成的更改。原因：{0}</value></data>
+  <data name="Result_Undone" xml:space="preserve"><value>已撤销：{0}</value></data>
+  <data name="Result_UndoneSkipped" xml:space="preserve"><value>已撤销：{0}。Windows 此前已更改其中的 {1} 个值，因此这些值保持原样。</value></data>
+  <data name="Result_UndoneSkippedOne" xml:space="preserve"><value>已撤销：{0}。Windows 此前已更改其中的 1 个值，因此该值保持原样。</value></data>
+  <data name="Result_UndoAll" xml:space="preserve"><value>已撤销的更改：{0}。</value></data>
+  <data name="Changes_Title" xml:space="preserve"><value>更改记录</value></data>
+  <data name="Changes_Hint" xml:space="preserve"><value>Tunero 更改的所有内容及其保留的原始值。“撤销”可将其还原。</value></data>
+  <data name="Changes_Empty" xml:space="preserve"><value>暂无更改记录。在“概览”或“优化项”中开启任意项目后，会在此处显示。</value></data>
+  <data name="Changes_UndoAll" xml:space="preserve"><value>全部撤销</value></data>
+  <data name="Changes_Entries" xml:space="preserve"><value>值：{0}</value></data>
+  <data name="Changes_Safety" xml:space="preserve"><value>安全保障</value></data>
+  <data name="Changes_RestorePoints" xml:space="preserve"><value>系统保护</value></data>
+  <data name="Changes_EnableRp" xml:space="preserve"><value>开启（占驱动器空间的 5%）</value></data>
+  <data name="Changes_Backups" xml:space="preserve"><value>可撤销的更改</value></data>
+  <data name="Changes_Log" xml:space="preserve"><value>更改日志（本次会话）</value></data>
+  <data name="Rp_On" xml:space="preserve"><value>已开启。每次会话进行首次更改前都会创建一个还原点。</value></data>
+  <data name="Rp_Off" xml:space="preserve"><value>已关闭。关闭后无法创建还原点。Tunero 自身的备份仍可正常使用。</value></data>
+  <data name="Rp_Unknown" xml:space="preserve"><value>未知（需要管理员权限）。</value></data>
+  <data name="Banner_Restart" xml:space="preserve"><value>将在重启后生效的更改：{0}。</value></data>
+  <data name="Settings_Expert" xml:space="preserve"><value>专家模式</value></data>
+  <data name="Settings_SectionTweaks" xml:space="preserve"><value>优化项</value></data>
+  <data name="Settings_SectionInstall" xml:space="preserve"><value>安装</value></data>
+  <data name="Settings_ExpertHint" xml:space="preserve"><value>显示会削弱安全性以换取更高性能，或修改启动配置的更改。系统绝不会自动推荐这些项目。除非你确定需要其中某项，否则请保持关闭。</value></data>
+  <data name="Settings_Reapply" xml:space="preserve"><value>当 Windows 重置我的更改时重新应用</value></data>
+  <data name="Reapply_Hint" xml:space="preserve"><value>在你登录后两分钟，Tunero 会重新应用被更新重置的更改（通过具有管理员权限的计划任务执行；不会常驻后台运行）。专家更改由你自行决定。</value></data>
+  <data name="Reapply_NotHere" xml:space="preserve"><value>仅在以管理员身份运行的已安装版本 Tunero 中可用。</value></data>
+  <data name="Reapply_OtherAccount" xml:space="preserve"><value>当当前登录的账户本身以管理员身份运行 Tunero 时可用：该计划任务将针对该账户运行。</value></data>
+  <data name="Reapply_UserFolder" xml:space="preserve"><value>当 Tunero 安装在 Program Files（上方的“安装到 Program Files”）中，或通过 winget 或 Chocolatey 为所有用户安装时可用：该计划任务会以管理员权限静默启动它，无需弹窗确认。</value></data>
+  <data name="Settings_Data" xml:space="preserve"><value>数据文件夹</value></data>
+  <data name="Expert_ConfirmTitle" xml:space="preserve"><value>开启专家模式？</value></data>
+  <data name="Expert_ConfirmText" xml:space="preserve"><value>专家模式会显示可能削弱 Windows 安全性或改变 Windows 启动方式的更改。每项更改都会有备份和说明。</value></data>
+  <data name="Expert_ConfirmWarningTitle" xml:space="preserve"><value>部分反作弊系统在缺少这些保护时会拒绝运行</value></data>
+  <data name="Expert_ConfirmWarning" xml:space="preserve"><value>例如内存完整性或 Spectre 漏洞防护。请在应用每项更改前仔细阅读说明。</value></data>
+  <data name="Expert_ConfirmButton" xml:space="preserve"><value>开启</value></data>
+  <data name="Confirm_Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Confirm_Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="Confirm_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Confirm_Changes" xml:space="preserve"><value>具体更改</value></data>
+  <data name="Confirm_Target" xml:space="preserve"><value>目标</value></data>
+  <data name="Confirm_Now" xml:space="preserve"><value>当前</value></data>
+  <data name="Confirm_New" xml:space="preserve"><value>新值</value></data>
+  <data name="Confirm_Restore" xml:space="preserve"><value>还原后</value></data>
+  <data name="Confirm_AlreadySet" xml:space="preserve"><value>已设置</value></data>
+  <data name="Confirm_AntiCheatAck" xml:space="preserve"><value>我了解使用此反作弊系统的游戏可能无法启动。</value></data>
+  <data name="Confirm_Backup" xml:space="preserve"><value>将先保存原始值；可在“更改记录”页面撤销任何更改。</value></data>
+  <data name="Confirm_UndoKeeps" xml:space="preserve"><value>无法还原的值将保留在“更改记录”页面中。</value></data>
+  <data name="Rp_AskTitle" xml:space="preserve"><value>系统保护已关闭</value></data>
+  <data name="Rp_AskText" xml:space="preserve"><value>由于系统驱动器的“系统保护”处于关闭状态，Windows 无法创建还原点。Tunero 自身的备份仍可还原它更改的每一个值。现在要开启系统保护吗？开启后，Windows 最多会使用系统驱动器 5% 的空间来保存还原点。</value></data>
+  <data name="Rp_Enable" xml:space="preserve"><value>开启</value></data>
+  <data name="Rp_Continue" xml:space="preserve"><value>不开启并继续</value></data>
+  <data name="Rp_FailedTitle" xml:space="preserve"><value>未创建还原点</value></data>
+  <data name="Rp_FailedText" xml:space="preserve"><value>尽管系统保护已开启，Windows 仍未创建还原点。Tunero 自身的备份仍可还原它更改的每一个值。是否仍要继续？</value></data>
+  <data name="UndoAll_Title" xml:space="preserve"><value>撤销所有更改？</value></data>
+  <data name="UndoAll_Text" xml:space="preserve"><value>要撤销的更改：{0}。此后被 Windows 更改过的值将保持原样。</value></data>
+  <data name="Busy" xml:space="preserve"><value>正在处理</value></data>
+  <data name="Banner_AdminToApply" xml:space="preserve"><value>更改需要管理员权限。请以管理员身份启动 Tunero 以应用或撤销更改。</value></data>
+  <data name="Nav_Network" xml:space="preserve"><value>显卡与 DNS</value></data>
+  <data name="Nav_Debloat" xml:space="preserve"><value>移除应用</value></data>
+  <data name="Nav_Cleanup" xml:space="preserve"><value>清理</value></data>
+  <data name="Nav_Startup" xml:space="preserve"><value>启动项</value></data>
+  <data name="Nav_Services" xml:space="preserve"><value>服务和任务</value></data>
+  <data name="Nav_Apps" xml:space="preserve"><value>安装与更新</value></data>
+  <data name="Nav_Tools" xml:space="preserve"><value>工具</value></data>
+  <data name="Nav_Health" xml:space="preserve"><value>健康状况</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Impact_Short" xml:space="preserve"><value>影响 {0}/5</value></data>
+  <data name="Tweak_AlreadyOn" xml:space="preserve"><value>已在 Tunero 之外设置</value></data>
+  <data name="Tweak_NoBackup" xml:space="preserve"><value>此设置并非由 Tunero 更改，因此没有可撤销的内容。</value></data>
+  <data name="Rec_Section" xml:space="preserve"><value>推荐用于此电脑</value></data>
+  <data name="Rec_Title" xml:space="preserve"><value>应用推荐项</value></data>
+  <data name="Rec_Button" xml:space="preserve"><value>应用推荐项 ({0})</value></data>
+  <data name="Rec_Intro" xml:space="preserve"><value>针对已检测到问题的修复项，以及条件符合此电脑的优化项。仅包含安全且完全可逆的更改。</value></data>
+  <data name="Rec_Empty" xml:space="preserve"><value>当前没有可推荐的项目。适合此电脑和配置方案的安全、可逆更改会显示在此处。</value></data>
+  <data name="Rec_AllSet" xml:space="preserve"><value>此电脑针对 {0} 已设置妥当：当前没有需要应用的项目。后续扫描如有新建议会显示在此处。</value></data>
+  <data name="Rec_None" xml:space="preserve"><value>没有推荐应用的项目。</value></data>
+  <data name="Rec_ExcludedTitle" xml:space="preserve"><value>未包含在一键列表中：如需使用请逐项应用</value></data>
+  <data name="Rec_Fixes" xml:space="preserve"><value>修复项：{0}</value></data>
+  <data name="Rec_Matches" xml:space="preserve"><value>符合此电脑</value></data>
+  <data name="Rec_Count" xml:space="preserve"><value>更改数：{0}</value></data>
+  <data name="Result_Batch" xml:space="preserve"><value>已应用 {0} 项，失败 {1} 项，已跳过 {2} 项。</value></data>
+  <data name="Net_Title" xml:space="preserve"><value>显卡与 DNS</value></data>
+  <data name="Net_Hint" xml:space="preserve"><value>选择为此电脑解析网站地址的 DNS 服务器。在配备 NVIDIA 显卡的电脑上，其驱动程序设置和按游戏配置方案也会显示在此处。你无需更改此页面上的任何内容。</value></data>
+  <data name="Net_NvidiaGlobal" xml:space="preserve"><value>NVIDIA 驱动程序设置</value></data>
+  <data name="Net_Graphics" xml:space="preserve"><value>显卡</value></data>
+  <data name="Net_NoNvidiaTitle" xml:space="preserve"><value>显卡驱动程序设置</value></data>
+  <data name="Net_NoNvidiaText" xml:space="preserve"><value>未检测到 NVIDIA 显卡。驱动程序设置和按游戏配置方案仅适用于 NVIDIA 显卡。</value></data>
+  <data name="Net_GameProfiles" xml:space="preserve"><value>按游戏的 NVIDIA 配置方案</value></data>
+  <data name="Net_GameProfilesHint" xml:space="preserve"><value>仅为你选择的游戏开启“首选最高性能”。自动从你的游戏库中检测。</value></data>
+  <data name="Net_NoGames" xml:space="preserve"><value>未找到具有已知可执行文件的游戏。</value></data>
+  <data name="Net_Dns" xml:space="preserve"><value>DNS</value></data>
+  <data name="Net_DnsHint" xml:space="preserve"><value>DNS 仅影响域名解析速度，不会影响你的游戏延迟。选择其他服务器前会先征求你的确认，且支持撤销。</value></data>
+  <data name="Net_NoDns" xml:space="preserve"><value>未找到 DNS 服务器。</value></data>
+  <data name="Net_Benchmark" xml:space="preserve"><value>DNS 基准测试</value></data>
+  <data name="Net_BenchmarkHint" xml:space="preserve"><value>向每台服务器（你当前的服务器、Cloudflare、Google、Quad9）发送 20 个小型 DNS 查询并测量响应时间。仅在你手动启动时运行。</value></data>
+  <data name="Net_RunBenchmark" xml:space="preserve"><value>运行测试</value></data>
+  <data name="Net_Testing" xml:space="preserve"><value>正在测试 {0}</value></data>
+  <data name="Net_BenchmarkDone" xml:space="preserve"><value>已完成。中位响应时间、最佳时间、已响应查询数。</value></data>
+  <data name="Net_NoAnswer" xml:space="preserve"><value>无响应</value></data>
+  <data name="Net_CurrentServer" xml:space="preserve"><value>当前服务器 {0}</value></data>
+  <data name="Net_Devices" xml:space="preserve"><value>设备中断（专家）</value></data>
+  <data name="Net_DevicesHint" xml:space="preserve"><value>每个设备的 MSI 模式与中断亲和性。存在争议、对系统启动至关重要，仅建议在有前后基准测试对比时尝试。</value></data>
+  <data name="Debloat_Title" xml:space="preserve"><value>移除应用</value></data>
+  <data name="Debloat_Hint" xml:space="preserve"><value>你可以移除的预装应用。仅提供经过审核列表中的应用，绝不包含 Windows 系统组件；已安装游戏所需的应用会保持锁定状态。</value></data>
+  <data name="Debloat_Empty" xml:space="preserve"><value>列表中的所有应用均未安装。</value></data>
+  <data name="Debloat_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Debloat_ConfirmTitle" xml:space="preserve"><value>移除 {0}？</value></data>
+  <data name="Debloat_ConfirmText" xml:space="preserve"><value>{0}
+
+将为所有用户和新账户移除该应用。你可以之后从 Microsoft Store 重新安装。</value></data>
+  <data name="Debloat_ConfirmTextNoStore" xml:space="preserve"><value>{0}
+
+将为所有用户和新账户移除该应用。尚未确认它是否在 Microsoft Store 上架，因此之后可能无法重新安装。</value></data>
+  <data name="Debloat_Removed" xml:space="preserve"><value>已移除 {0}。</value></data>
+  <data name="Debloat_RemoveSelected" xml:space="preserve"><value>移除所选项</value></data>
+  <data name="Debloat_SelectHint" xml:space="preserve"><value>勾选应用以一次移除多个</value></data>
+  <data name="Debloat_SelectedCount" xml:space="preserve"><value>已选择：{0}</value></data>
+  <data name="Debloat_ConfirmSelectedTitle" xml:space="preserve"><value>移除所选应用？</value></data>
+  <data name="Debloat_ConfirmSelected" xml:space="preserve"><value>{0}
+
+这些应用将为所有用户和新账户移除。Microsoft Store 提供的应用之后仍可从商店重新安装。</value></data>
+  <data name="Debloat_ConfirmSelectedNoStore" xml:space="preserve"><value>未能确认这些应用是否在 Microsoft Store 中上架，因此移除后可能无法重新安装：{0}</value></data>
+  <data name="Debloat_Removing" xml:space="preserve"><value>正在移除应用</value></data>
+  <data name="Debloat_RemovedCount" xml:space="preserve"><value>已移除应用：{0}。</value></data>
+  <data name="Debloat_RemovedSome" xml:space="preserve"><value>已移除应用：{0}。未移除：{1}。日志中记录了原因。</value></data>
+  <data name="Debloat_RemovedTitle" xml:space="preserve"><value>已移除的应用</value></data>
+  <data name="Debloat_RemovedEmpty" xml:space="preserve"><value>Tunero 尚未移除任何应用。</value></data>
+  <data name="Debloat_Reinstall" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="Debloat_OneDriveTitle" xml:space="preserve"><value>卸载 OneDrive</value></data>
+  <data name="Debloat_OneDriveEdge" xml:space="preserve"><value>OneDrive 和 Edge</value></data>
+  <data name="Debloat_NotInstalled" xml:space="preserve"><value>未安装。</value></data>
+  <data name="Debloat_OneDriveInstalled" xml:space="preserve"><value>已安装。文件夹：{0}</value></data>
+  <data name="Debloat_OneDriveNotSignedIn" xml:space="preserve"><value>未登录</value></data>
+  <data name="Debloat_OneDriveConfirm" xml:space="preserve"><value>OneDrive 将从你的账户卸载。OneDrive 文件夹中的文件仍会保留在此电脑上，仅停止同步。之后可在“安装与更新”页面重新安装：在 winget 中搜索 OneDrive（Microsoft.OneDrive）。</value></data>
+  <data name="Debloat_OneDriveStarted" xml:space="preserve"><value>已开始卸载 OneDrive。</value></data>
+  <data name="Debloat_Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Debloat_EdgeText" xml:space="preserve"><value>即浏览器本身。显示网页内容的应用仍可正常运行：它们使用的是独立组件 WebView2 Runtime，该组件会保留。通过 Edge 安装的 Web 应用将无法继续使用。请先在“设置 &gt; 应用 &gt; 默认应用”中设置其他默认浏览器。</value></data>
+  <data name="Debloat_EdgeTitle" xml:space="preserve"><value>移除 Microsoft Edge</value></data>
+  <data name="Debloat_EdgeOpen" xml:space="preserve"><value>打开“已安装的应用”</value></data>
+  <data name="Debloat_EdgeOpenName" xml:space="preserve"><value>打开“已安装的应用”以移除 Microsoft Edge</value></data>
+  <data name="Debloat_EdgeOpened" xml:space="preserve"><value>已打开“已安装的应用”：请在 Microsoft Edge 右侧菜单中选择“卸载”。Edge 只能由 Windows 自身卸载，不允许其他程序代为移除。</value></data>
+  <data name="Cleanup_Title" xml:space="preserve"><value>清理</value></data>
+  <data name="Cleanup_Hint" xml:space="preserve"><value>列出临时文件、缓存及其占用大小。在你选择之前，不会删除任何内容。正在使用的文件以及指向其他文件夹的链接始终会被跳过。</value></data>
+  <data name="Cleanup_Size" xml:space="preserve"><value>{0}（{1:N0} 个文件）</value></data>
+  <data name="Cleanup_SizeOne" xml:space="preserve"><value>{0}（1 个文件）</value></data>
+  <data name="Cleanup_Total" xml:space="preserve"><value>已选择：{0}</value></data>
+  <data name="Cleanup_Clean" xml:space="preserve"><value>清理所选项目</value></data>
+  <data name="Cleanup_ConfirmTitle" xml:space="preserve"><value>删除这些文件？</value></data>
+  <data name="Cleanup_ConfirmText" xml:space="preserve"><value>{0}
+
+这些文件将被永久删除。正在使用的文件会被跳过。</value></data>
+  <data name="Cleanup_Done" xml:space="preserve"><value>已释放 {0}。因正在使用而跳过的文件：{1}。</value></data>
+  <data name="Cleanup_More" xml:space="preserve"><value>更多清理</value></data>
+  <data name="Cleanup_StorageLink" xml:space="preserve"><value>在“存储”中查找大文件和重复文件</value></data>
+  <data name="Cleanup_ComponentTitle" xml:space="preserve"><value>已替代的 Windows 组件</value></data>
+  <data name="Cleanup_ComponentHint" xml:space="preserve"><value>已被更新替换的旧版本 Windows 组件。清理后，此前已安装的更新将无法再卸载（DISM StartComponentCleanup）。</value></data>
+  <data name="Cleanup_ComponentText" xml:space="preserve"><value>Windows 将移除旧版组件。之后此前已安装的更新将无法再卸载。</value></data>
+  <data name="Cleanup_ComponentRunName" xml:space="preserve"><value>清理已替代的 Windows 组件</value></data>
+  <data name="Cleanup_DoTitle" xml:space="preserve"><value>传递优化缓存</value></data>
+  <data name="Cleanup_DoHint" xml:space="preserve"><value>Windows 保留用于与其他电脑共享的更新文件。可安全删除；如有需要，Windows 会重新下载。</value></data>
+  <data name="Cleanup_DoRunName" xml:space="preserve"><value>清理传递优化缓存</value></data>
+  <data name="Tools_Running" xml:space="preserve"><value>正在运行。</value></data>
+  <data name="Tools_Done" xml:space="preserve"><value>已完成。</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>启动项</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>所有随 Windows 自动启动的项目。关闭登录后无需立即运行的应用：它们仍会保持安装状态，你手动打开时也能正常使用。此开关的作用与任务管理器中的开关相同，且每项更改都可在“更改记录”页面撤销。</value></data>
+  <data name="Startup_AllKinds" xml:space="preserve"><value>所有位置</value></data>
+  <data name="Startup_ShowMicrosoft" xml:space="preserve"><value>显示 Windows 项</value></data>
+  <data name="Startup_SummaryChecking" xml:space="preserve"><value>正在检查签名，随后将隐藏 Windows 项并统计需要留意的内容。</value></data>
+  <data name="Startup_Loading" xml:space="preserve"><value>正在读取条目并检查其签名。完成后列表将自动重新排序。</value></data>
+  <data name="Startup_NoPublisher" xml:space="preserve"><value>无发布者</value></data>
+  <data name="Startup_ReadOnly" xml:space="preserve"><value>仅列出</value></data>
+  <data name="Startup_NeedsExpert" xml:space="preserve"><value>需要专家模式</value></data>
+  <data name="Startup_NeedsExpertTip" xml:space="preserve"><value>专家级更改：请在“设置”中开启“专家模式”后再切换此项。</value></data>
+  <data name="Startup_ReadOnlyTip" xml:space="preserve"><value>Tunero 不会切换此项。更多选项可打开其文件位置或复制该条目的位置。</value></data>
+  <data name="Startup_OwnTaskName" xml:space="preserve"><value>Tunero：重新应用我的更改</value></data>
+  <data name="Startup_OwnTaskLink" xml:space="preserve"><value>前往设置</value></data>
+  <data name="Startup_OwnTaskTip" xml:space="preserve"><value>Tunero 自身的任务。可在“设置”中通过“重新应用我的更改”开启或关闭。</value></data>
+  <data name="Vt_Check" xml:space="preserve"><value>使用 VirusTotal 检查</value></data>
+  <data name="Vt_Hint" xml:space="preserve"><value>VirusTotal：仅使用你在“设置”中配置的个人 API 密钥发送未经 Microsoft 签名的条目文件哈希。免费密钥每分钟允许查询 4 次。</value></data>
+  <data name="Vt_NoKey" xml:space="preserve"><value>请先在“设置”中添加你的 VirusTotal API 密钥。</value></data>
+  <data name="Vt_Progress" xml:space="preserve"><value>正在检查 {0}/{1}</value></data>
+  <data name="Vt_Done" xml:space="preserve"><value>VirusTotal 检查已完成。</value></data>
+  <data name="Vt_Stopped" xml:space="preserve"><value>VirusTotal 检查已停止。</value></data>
+  <data name="Vt_SettingsHint" xml:space="preserve"><value>可选。使用你在 virustotal.com 获取的免费 API 密钥，“启动项”页面即可查询文件哈希。密钥将针对你的 Windows 账户加密保存。</value></data>
+  <data name="Vt_KeyPlaceholder" xml:space="preserve"><value>VirusTotal API 密钥</value></data>
+  <data name="Vt_Configured" xml:space="preserve"><value>已保存密钥。</value></data>
+  <data name="Svc_Title" xml:space="preserve"><value>服务和任务</value></data>
+  <data name="Svc_Hint" xml:space="preserve"><value>在后台运行且无窗口的程序：服务，以及在指定时间或事件触发时运行的任务。大多数用户通常无需在此更改任何内容。每项更改都会先显示确切影响，并且可以撤销。</value></data>
+  <data name="Svc_TabServices" xml:space="preserve"><value>服务</value></data>
+  <data name="Svc_TabTasks" xml:space="preserve"><value>计划任务</value></data>
+  <data name="Svc_Search" xml:space="preserve"><value>搜索服务</value></data>
+  <data name="Svc_Loading" xml:space="preserve"><value>正在读取服务和计划任务并检查其签名。</value></data>
+  <data name="Svc_ShowWindows" xml:space="preserve"><value>显示所有 Windows 服务</value></data>
+  <data name="Svc_Rules" xml:space="preserve"><value>“自动”随 Windows 启动，“自动(延迟启动)”在启动后不久运行，“手动”仅在程序需要该服务时启动，“禁用”则从不启动。Windows 自带服务默认锁定，仅 Tunero 做出说明的服务除外（可设为“手动”）。其他厂商的服务可设为任意启动类型。</value></data>
+  <data name="Svc_ReadOnly" xml:space="preserve"><value>此处不作更改</value></data>
+  <data name="Svc_Warn" xml:space="preserve"><value>请先阅读左侧说明。</value></data>
+  <data name="Svc_AlreadyManual" xml:space="preserve"><value>已为“手动”，无需更改</value></data>
+  <data name="Svc_Running" xml:space="preserve"><value>正在运行</value></data>
+  <data name="Svc_Stopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Task_ShowMicrosoft" xml:space="preserve"><value>显示 Windows 任务</value></data>
+  <data name="Task_ReadOnlyTip" xml:space="preserve"><value>Tunero 不会切换 Windows 自身的任务或 Tunero 自身的任务。</value></data>
+  <data name="Task_Hint" xml:space="preserve"><value>其他厂商的任务通常是更新程序和遥测组件。请保留浏览器和安全软件的更新程序处于开启状态：关闭后这些应用可能无法再自动更新。关闭的任务会被保留，之后可随时重新开启。</value></data>
+  <data name="Task_AtLogon" xml:space="preserve"><value>登录时</value></data>
+  <data name="Task_AtBoot" xml:space="preserve"><value>启动时</value></data>
+  <data name="Task_Other" xml:space="preserve"><value>按计划或事件</value></data>
+  <data name="Apps_Title" xml:space="preserve"><value>安装与更新</value></data>
+  <data name="Apps_Reload" xml:space="preserve"><value>刷新</value></data>
+  <data name="Apps_Hint" xml:space="preserve"><value>安装常用应用和工具，更新已有应用，并查看驱动程序的新旧程度及新版获取途径。</value></data>
+  <data name="Apps_DebloatLink" xml:space="preserve"><value>在“移除应用”中卸载应用</value></data>
+  <data name="Apps_NoWinget" xml:space="preserve"><value>未找到 winget（应用安装程序）。请从 Microsoft Store 安装“应用安装程序”（App Installer）。</value></data>
+  <data name="Apps_Install" xml:space="preserve"><value>安装</value></data>
+  <data name="Apps_Installed" xml:space="preserve"><value>已安装</value></data>
+  <data name="Apps_Installing" xml:space="preserve"><value>正在安装</value></data>
+  <data name="Apps_StartedForUser" xml:space="preserve"><value>已为你的账户启动。完成后请选择“刷新”。</value></data>
+  <data name="Apps_Failed" xml:space="preserve"><value>安装失败（winget 代码 {0}）。</value></data>
+  <data name="Drv_Title" xml:space="preserve"><value>驱动程序</value></data>
+  <data name="Drv_Hint" xml:space="preserve"><value>显示显卡、网络、音频、存储和芯片组驱动程序的新旧程度。Tunero 从不自动安装驱动程序；“打开驱动程序页面”可带你前往厂商下载页。</value></data>
+  <data name="Drv_SummaryOk" xml:space="preserve"><value>显卡、网络或音频驱动程序的发布时间均未超过两年。仅当出现异常或游戏要求更新驱动时才需要更新。</value></data>
+  <data name="Drv_SummaryOld" xml:space="preserve"><value>发布已超过两年：{0}。选择上方的“打开驱动程序页面”以查找较新版本。</value></data>
+  <data name="Drv_ReadFailed" xml:space="preserve"><value>无法读取驱动程序。请选择“刷新”重试。原因：{0}</value></data>
+  <data name="Drv_Update" xml:space="preserve"><value>打开驱动程序页面</value></data>
+  <data name="DrvClass_DISPLAY" xml:space="preserve"><value>显卡</value></data>
+  <data name="DrvClass_NET" xml:space="preserve"><value>网络</value></data>
+  <data name="DrvClass_MEDIA" xml:space="preserve"><value>音频</value></data>
+  <data name="DrvClass_SCSIADAPTER" xml:space="preserve"><value>存储控制器</value></data>
+  <data name="DrvClass_HDC" xml:space="preserve"><value>存储控制器</value></data>
+  <data name="DrvClass_BLUETOOTH" xml:space="preserve"><value>蓝牙</value></data>
+  <data name="DrvClass_SYSTEM" xml:space="preserve"><value>芯片组与系统</value></data>
+  <data name="Tools_Title" xml:space="preserve"><value>工具</value></data>
+  <data name="Tools_Hint" xml:space="preserve"><value>用于解决功能异常的修复工具、Windows 可选功能以及程序启动优先级。运行正常的电脑无需使用任何修复项：请选择与你遇到的问题对应的卡片。</value></data>
+  <data name="Storage_Progress" xml:space="preserve"><value>文件：{0}，{1}</value></data>
+  <data name="Storage_Stopped" xml:space="preserve"><value>分析已停止。</value></data>
+  <data name="Storage_WaitForScan" xml:space="preserve"><value>请等待电脑扫描完成：扫描会识别出游戏文件夹，分析结果绝不会将它们列为可删除项。</value></data>
+  <data name="Storage_DuplicateOf" xml:space="preserve"><value>{0} 份完全相同的副本；请至少保留一份</value></data>
+  <data name="Storage_Recycle" xml:space="preserve"><value>移至回收站</value></data>
+  <data name="Storage_RecycleTitle" xml:space="preserve"><value>移至回收站？</value></data>
+  <data name="Storage_RecycleText" xml:space="preserve"><value>项目：{0}（共 {1}）
+{2}</value></data>
+  <data name="Storage_KeepOneCopy" xml:space="preserve"><value>{0} 的所有副本均已选中。请至少保留一份：取消勾选其中一份副本。</value></data>
+  <data name="Storage_Recycled" xml:space="preserve"><value>已移至回收站：{0}。失败：{1}。</value></data>
+  <data name="Nav_Storage" xml:space="preserve"><value>存储</value></data>
+  <data name="Storage_PageTitle" xml:space="preserve"><value>存储</value></data>
+  <data name="Storage_PageHint" xml:space="preserve"><value>显示驱动器上占用空间的内容：文件夹、文件类型、最大文件及重复文件。绝不会将 Windows、程序和游戏文件夹列为可删除项，且删除的文件会移至回收站。</value></data>
+  <data name="Storage_CleanupLink" xml:space="preserve"><value>在“清理”中删除临时文件</value></data>
+  <data name="Storage_Analyze" xml:space="preserve"><value>分析</value></data>
+  <data name="Storage_CloseResult" xml:space="preserve"><value>关闭结果</value></data>
+  <data name="Storage_Result" xml:space="preserve"><value>{0}（共 {1:N0} 个文件），{2}耗时 {3:0.0} 秒</value></data>
+  <data name="Storage_ResultOneFile" xml:space="preserve"><value>{0}（共 1 个文件），{2}耗时 {3:0.0} 秒</value></data>
+  <data name="Storage_ReaderFileTable" xml:space="preserve"><value>从文件表读取</value></data>
+  <data name="Storage_ReaderFolders" xml:space="preserve"><value>逐文件夹读取</value></data>
+  <data name="Storage_ResultLost" xml:space="preserve"><value>{0}。有 {1:N0} 个文件夹或条目无法读取</value></data>
+  <data name="Storage_ResultLostOne" xml:space="preserve"><value>{0}。有 1 个文件夹或条目无法读取</value></data>
+  <data name="Storage_TabFolders" xml:space="preserve"><value>文件夹</value></data>
+  <data name="Storage_TabTypes" xml:space="preserve"><value>文件类型</value></data>
+  <data name="Storage_TabLargest" xml:space="preserve"><value>最大文件</value></data>
+  <data name="Storage_TabDuplicates" xml:space="preserve"><value>重复文件</value></data>
+  <data name="Storage_FindDuplicates" xml:space="preserve"><value>查找重复文件</value></data>
+  <data name="Storage_DriveSpace" xml:space="preserve"><value>可用 {0}，共 {1}</value></data>
+  <data name="Storage_EmptyTitle" xml:space="preserve"><value>分析驱动器以查看占用空间的内容</value></data>
+  <data name="Storage_EmptyHint" xml:space="preserve"><value>选择“分析”以读取 {0}。在此之前不会读取驱动器上的任何内容。</value></data>
+  <data name="Storage_Analyzing" xml:space="preserve"><value>正在读取 {0}。分析完成后结果将显示在此处。</value></data>
+  <data name="Storage_NoExtension" xml:space="preserve"><value>无扩展名</value></data>
+  <data name="Storage_TypesHint" xml:space="preserve"><value>展开分组并选择一种文件类型，即可查看该类型的最大文件。</value></data>
+  <data name="Storage_MoreTypes" xml:space="preserve"><value>另外 {0} 种类型</value></data>
+  <data name="Storage_MoreTypesOne" xml:space="preserve"><value>另外 1 种类型</value></data>
+  <data name="Storage_TypeFiles" xml:space="preserve"><value>最大文件：{0}</value></data>
+  <data name="Storage_TypeGroupList" xml:space="preserve"><value>文件类型</value></data>
+  <data name="Storage_DuplicatesHint" xml:space="preserve"><value>按内容比较大小相同（1 MB 及以上）的文件。已排除 Windows、程序、游戏及 AppData 文件夹。</value></data>
+  <data name="Storage_DuplicatesFound" xml:space="preserve"><value>重复文件：可释放 {0}。</value></data>
+  <data name="Storage_NoDuplicates" xml:space="preserve"><value>未找到 1 MB 及以上的重复文件。</value></data>
+  <data name="Storage_ColName" xml:space="preserve"><value>名称</value></data>
+  <data name="Storage_ColSize" xml:space="preserve"><value>大小</value></data>
+  <data name="Storage_ColShare" xml:space="preserve"><value>占比</value></data>
+  <data name="Storage_ColFiles" xml:space="preserve"><value>文件数</value></data>
+  <data name="Storage_ColChanged" xml:space="preserve"><value>上次更改</value></data>
+  <data name="Storage_FolderList" xml:space="preserve"><value>文件夹与文件</value></data>
+  <data name="Storage_ToggleFolder" xml:space="preserve"><value>展开或折叠文件夹</value></data>
+  <data name="Storage_ShownFolder" xml:space="preserve"><value>当前显示的文件夹</value></data>
+  <data name="Storage_TreemapName" xml:space="preserve"><value>{0} 的树状图，{1}</value></data>
+  <data name="Storage_TreemapHint" xml:space="preserve"><value>每个色块代表一个文件：色块越大，占用的空间越多。选择色块可在列表中定位，双击可显示其所在文件夹。</value></data>
+  <data name="Storage_TreemapTipFile" xml:space="preserve"><value>{0}，{1}</value></data>
+  <data name="Storage_TreemapTipFolder" xml:space="preserve"><value>{0}（{1:N0} 个文件）</value></data>
+  <data name="Storage_TreemapTipFolderOne" xml:space="preserve"><value>{0}（1 个文件）</value></data>
+  <data name="Storage_GroupVideo" xml:space="preserve"><value>视频</value></data>
+  <data name="Storage_GroupAudio" xml:space="preserve"><value>音频</value></data>
+  <data name="Storage_GroupImages" xml:space="preserve"><value>图片</value></data>
+  <data name="Storage_GroupArchives" xml:space="preserve"><value>压缩包</value></data>
+  <data name="Storage_GroupPrograms" xml:space="preserve"><value>程序</value></data>
+  <data name="Storage_GroupDocuments" xml:space="preserve"><value>文档</value></data>
+  <data name="Storage_GroupSystem" xml:space="preserve"><value>系统</value></data>
+  <data name="Storage_GroupOther" xml:space="preserve"><value>其他</value></data>
+  <data name="Storage_OpenInExplorer" xml:space="preserve"><value>在文件资源管理器中打开</value></data>
+  <data name="Storage_CopyPath" xml:space="preserve"><value>复制路径</value></data>
+  <data name="Storage_RecycleCount" xml:space="preserve"><value>移至回收站 ({0})</value></data>
+  <data name="Storage_RecycleMore" xml:space="preserve"><value>还有 {0} 项。</value></data>
+  <data name="Storage_RecycleFailed" xml:space="preserve"><value>未能移动（正在使用、分析后已更改、为链接或包含链接、位于云端文件夹中，或你选择了“否”）：
+{0}</value></data>
+  <data name="Storage_SelectHint" xml:space="preserve"><value>选择一个条目以在文件资源管理器中打开、复制其路径或移至回收站。</value></data>
+  <data name="Storage_BlockProtected" xml:space="preserve"><value>受保护：Windows、程序、游戏或 AppData 位置会保留在原处。</value></data>
+  <data name="Storage_BlockContainsProtected" xml:space="preserve"><value>受保护：此文件夹包含 Windows、程序、游戏或用户文件夹（例如 AppData 或“文档”）。</value></data>
+  <data name="Storage_BlockKept" xml:space="preserve"><value>已保留：驱动器根目录、用户配置文件以及“桌面”或“下载”等文件夹本身会保留，其中的内容可以移除。</value></data>
+  <data name="Storage_BlockSystem" xml:space="preserve"><value>受保护：Windows 将此文件标记为系统文件。</value></data>
+  <data name="Storage_BlockSystemFolder" xml:space="preserve"><value>受保护：Windows 将此文件夹或其上级文件夹标记为隐藏的系统文件夹。</value></data>
+  <data name="Storage_BlockWindowsSetup" xml:space="preserve"><value>受保护：Windows 安装文件，例如 Windows.old 中的旧版安装。请在“设置 &gt; 系统 &gt; 存储 &gt; 临时文件”中删除。</value></data>
+  <data name="Storage_BlockName" xml:space="preserve"><value>其名称或上级文件夹的名称以句点或空格结尾。Windows 会将其识别为其他名称，因此不会移动。</value></data>
+  <data name="Storage_BlockLink" xml:space="preserve"><value>指向其他文件或文件夹的链接：请在文件资源管理器中删除。</value></data>
+  <data name="Storage_BlockUnreadable" xml:space="preserve"><value>无法读取此文件夹，因此无法在移动前进行检查。</value></data>
+  <data name="Storage_LinkRow" xml:space="preserve"><value>链接</value></data>
+  <data name="Storage_UnreadableRow" xml:space="preserve"><value>无法读取</value></data>
+  <data name="Storage_BlockCloud" xml:space="preserve"><value>位于 OneDrive 或其他云端文件夹中：请在文件资源管理器中删除。</value></data>
+  <data name="Storage_BlockReparse" xml:space="preserve"><value>此项目或其上级文件夹属于特殊的 Windows 项目（重解析点，例如压缩文件）：请在文件资源管理器中删除。</value></data>
+  <data name="Storage_Missing" xml:space="preserve"><value>{0} 已不存在。请重新分析以更新结果。</value></data>
+  <data name="Storage_OpenFailed" xml:space="preserve"><value>文件资源管理器未能启动。你可以通过“复制路径”获取路径：{0}</value></data>
+  <data name="Explorer_Missing" xml:space="preserve"><value>{0} 已不存在。</value></data>
+  <data name="Explorer_Failed" xml:space="preserve"><value>文件资源管理器未能启动。请自行打开路径：{0}</value></data>
+  <data name="Work_FindDuplicates" xml:space="preserve"><value>正在查找重复文件</value></data>
+  <data name="Feat_Title" xml:space="preserve"><value>Windows 功能</value></data>
+  <data name="Feat_Hint" xml:space="preserve"><value>Windows 的可选组件。大多数更改需要重启，且可以撤销。</value></data>
+  <data name="Feat_RecommendOff" xml:space="preserve"><value>建议关闭。</value></data>
+  <data name="Feat_Hypervisor" xml:space="preserve"><value>开启后将启动 Windows 虚拟机监控程序。</value></data>
+  <data name="Repair_Title" xml:space="preserve"><value>Windows 更新修复</value></data>
+  <data name="Repair_Hint" xml:space="preserve"><value>当更新持续失败时重置 Windows 更新组件：停止更新服务、重命名更新缓存文件夹（不会删除任何内容），然后重新启动服务。</value></data>
+  <data name="Repair_Run" xml:space="preserve"><value>修复</value></data>
+  <data name="Repair_RunName" xml:space="preserve"><value>修复 Windows 更新</value></data>
+  <data name="Repair_Text" xml:space="preserve"><value>更新服务将短暂停止并重建更新缓存。下载会重新开始，之后“设置”中的更新历史记录可能会被清空。完成后请重启电脑。</value></data>
+  <data name="Repair_Done" xml:space="preserve"><value>Windows 更新组件已重置。请重启电脑。</value></data>
+  <data name="Repair_Partial" xml:space="preserve"><value>部分步骤失败。请重启电脑后重试。</value></data>
+  <data name="Quick_Dns" xml:space="preserve"><value>刷新 DNS 缓存</value></data>
+  <data name="Quick_DnsHint" xml:space="preserve"><value>清除已缓存的域名解析记录，例如在网站或游戏服务器迁移后使用。</value></data>
+  <data name="Quick_DnsDone" xml:space="preserve"><value>DNS 缓存已刷新。</value></data>
+  <data name="Quick_Explorer" xml:space="preserve"><value>重启资源管理器</value></data>
+  <data name="Quick_ExplorerHint" xml:space="preserve"><value>无需注销即可修复无响应的任务栏或“开始”菜单。</value></data>
+  <data name="Quick_ExplorerRestarted" xml:space="preserve"><value>资源管理器已重启。</value></data>
+  <data name="Quick_ExplorerManual" xml:space="preserve"><value>资源管理器已关闭，但无法重新启动。请按 Ctrl + Shift + Esc 并运行 "explorer"。</value></data>
+  <data name="Quick_Winsock" xml:space="preserve"><value>重置网络套接字 (Winsock)</value></data>
+  <data name="Quick_WinsockHint" xml:space="preserve"><value>修复因异常网络组件导致的网络连接故障。之后部分 VPN 或安全软件可能需要重新安装。</value></data>
+  <data name="Quick_WinsockConfirm" xml:space="preserve"><value>重置 Windows 网络套接字目录。之后部分 VPN 或安全软件可能需要重新安装。此操作需要重启电脑。</value></data>
+  <data name="Quick_WinsockDone" xml:space="preserve"><value>Winsock 已重置。请重启电脑。</value></data>
+  <data name="Health_Title" xml:space="preserve"><value>健康状况</value></data>
+  <data name="Health_Hint" xml:space="preserve"><value>显示这台电脑的运行状态：驱动器健康状况和实时温度，以及两项针对游戏的测试：电脑在高负载下是否会降频，以及某项更改是否让游戏运行得更快。</value></data>
+  <data name="Health_HardwareLink" xml:space="preserve"><value>在“系统信息”中查看硬件详情</value></data>
+  <data name="Health_AdvisorLink" xml:space="preserve"><value>在“手动检查”中查看 BIOS 与硬件建议</value></data>
+  <data name="Throttle_Title" xml:space="preserve"><value>降频检测</value></data>
+  <data name="Throttle_Hint" xml:space="preserve"><value>降频是指处理器或显卡因温度过高或达到功耗限制等原因而自动降低运行频率。开始检测后，请在选定时间内运行大型游戏：Tunero 会每秒读取一次限制状态，不会修改任何设置。</value></data>
+  <data name="Throttle_Start" xml:space="preserve"><value>开始检测</value></data>
+  <data name="Throttle_Sample" xml:space="preserve"><value>采样数：{0}，处理器限制 {1}，处理器占用 {2}，GPU {3}</value></data>
+  <data name="Throttle_TooShort" xml:space="preserve"><value>采样数过少。请在游戏运行时至少测量 10 秒。</value></data>
+  <data name="Throttle_Result" xml:space="preserve"><value>{5} 上次检测 {0}：共 {1} 个采样，处理器忙碌时间占 {2} %，其中受限时间占 {3} %。{4}</value></data>
+  <data name="Throttle_Gpu" xml:space="preserve"><value>显卡触发温度限制 {0} %，触发功耗限制 {1} %。</value></data>
+  <data name="Throttle_GpuNone" xml:space="preserve"><value>未报告显卡限制状态；仅 NVIDIA 显卡会报告此信息。</value></data>
+  <data name="Throttle_NotReported" xml:space="preserve"><value>未报告</value></data>
+  <data name="Throttle_Verdict_Ok" xml:space="preserve"><value>未发现降频。</value></data>
+  <data name="Throttle_Verdict_Bad" xml:space="preserve"><value>发现降频；请在“概览”页面查看检测结果。</value></data>
+  <data name="Throttle_Verdict_NoLoad" xml:space="preserve"><value>处理器负载不足，无法判断是否降频。请在游戏或负载测试让处理器保持较高负载时重新测量。</value></data>
+  <data name="Bench_Title" xml:space="preserve"><value>帧率基准测试</value></data>
+  <data name="Bench_Hint" xml:space="preserve"><value>用于对比某项更改是否提升了游戏性能：Tunero 使用 Intel PresentMon 在更改前 (A) 和更改后 (B) 分别测量帧率 (FPS)。请在同一场景下各采集至少三次运行数据。仅当两组运行数据的波动范围互不重叠时，才判定存在差异。</value></data>
+  <data name="Bench_Before" xml:space="preserve"><value>采集 A（更改前）</value></data>
+  <data name="Bench_After" xml:space="preserve"><value>采集 B（更改后）</value></data>
+  <data name="Bench_Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Bench_Capturing" xml:space="preserve"><value>正在采集 {0}，持续 {1} 秒。请保持游戏运行。</value></data>
+  <data name="Bench_NoFrames" xml:space="preserve"><value>未捕获到画面帧。请确认游戏正在运行且处于前台窗口。</value></data>
+  <data name="Bench_Done" xml:space="preserve"><value>本次运行已保存。</value></data>
+  <data name="Bench_NeedRuns" xml:space="preserve"><value>请为 A 和 B 各采集至少 {0} 次运行数据后再进行比较。</value></data>
+  <data name="Bench_NoDifference" xml:space="preserve"><value>无显著差异：两组运行结果存在重叠（A 平均 {0} FPS，B 平均 {1} FPS）。</value></data>
+  <data name="Bench_Better" xml:space="preserve"><value>B 比 A 快 {0} %（A 平均 {1} FPS，B 平均 {2} FPS）。</value></data>
+  <data name="Bench_Worse" xml:space="preserve"><value>B 比 A 慢 {0} %（A 平均 {1} FPS，B 平均 {2} FPS）。</value></data>
+  <data name="Health_SystemFiles" xml:space="preserve"><value>系统文件</value></data>
+  <data name="Health_SystemFilesHint" xml:space="preserve"><value>检查 Windows 系统自带文件并替换已损坏的文件。请先运行“检查并修复文件”。如果提示无法修复全部文件，请运行“修复 Windows 映像”（可从 Windows 更新下载完好文件），然后再运行一次“检查并修复文件”。“检查 Windows 映像”仅检测损坏而不进行修复。</value></data>
+  <data name="Health_Sfc" xml:space="preserve"><value>检查并修复文件 (SFC)</value></data>
+  <data name="Health_DismScan" xml:space="preserve"><value>检查 Windows 映像 (DISM)</value></data>
+  <data name="Health_DismRestore" xml:space="preserve"><value>修复 Windows 映像 (DISM)</value></data>
+  <data name="Health_ExitCode" xml:space="preserve"><value>已完成（退出代码 {0}）。上方最后几行显示了结果。</value></data>
+  <data name="Health_Stopped" xml:space="preserve"><value>已停止。</value></data>
+  <data name="Health_Disks" xml:space="preserve"><value>驱动器</value></data>
+  <data name="Health_CountersNeedAdmin" xml:space="preserve"><value>以管理员身份运行 Tunero 时可显示温度、损耗和通电时间。</value></data>
+  <data name="Health_NoCounters" xml:space="preserve"><value>此驱动器未报告温度、损耗或通电时间。</value></data>
+  <data name="Sensors_Title" xml:space="preserve"><value>传感器</value></data>
+  <data name="Sensors_Live" xml:space="preserve"><value>实时读数</value></data>
+  <data name="Sensors_Hint" xml:space="preserve"><value>每两秒读取一次温度、负载、频率、功耗和风扇转速 (LibreHardwareMonitor)，并显示占用处理器、内存、显卡和各驱动器的程序。峰值为开启此功能以来的最高值。</value></data>
+  <data name="Sensors_PawnIoOn" xml:space="preserve"><value>PawnIO 驱动程序已安装：处理器和主板传感器可用。</value></data>
+  <data name="Sensors_PawnIoOff" xml:space="preserve"><value>处理器和主板传感器需要已签名的 PawnIO 驱动程序，当前尚未安装。请通过此处的按钮或在“安装与更新”页面安装。</value></data>
+  <data name="Sensors_InstallPawnIo" xml:space="preserve"><value>安装 PawnIO</value></data>
+  <data name="Sensors_PawnIoTitle" xml:space="preserve"><value>安装 PawnIO？</value></data>
+  <data name="Sensors_PawnIoText" xml:space="preserve"><value>PawnIO 是一个已签名的内核驱动程序，用于让传感器工具读取处理器和主板传感器。它通过 winget (namazso.PawnIO) 安装。在“设置 &gt; 应用”中卸载只会移除程序本体，驱动程序仍可能留在 Windows 中。如需一并移除，请在 pnputil /enum-drivers 中找到原始名称为 pawnio.inf 的 oem 文件，然后运行 pnputil /delete-driver &lt;file&gt; /uninstall。</value></data>
+  <data name="SensorType_Temperature" xml:space="preserve"><value>温度</value></data>
+  <data name="SensorType_Load" xml:space="preserve"><value>负载</value></data>
+  <data name="SensorType_Clock" xml:space="preserve"><value>频率</value></data>
+  <data name="SensorType_Power" xml:space="preserve"><value>功耗</value></data>
+  <data name="SensorType_Fan" xml:space="preserve"><value>风扇</value></data>
+  <data name="Sensors_Opening" xml:space="preserve"><value>正在打开传感器。首次读取可能需要几秒钟。</value></data>
+  <data name="Sensors_None" xml:space="preserve"><value>无读数：这台电脑未报告温度、负载、频率、功耗或风扇数据。</value></data>
+  <data name="Sensors_All" xml:space="preserve"><value>所有读数 ({0})</value></data>
+  <data name="Sensors_Peak" xml:space="preserve"><value>峰值 {0}</value></data>
+  <data name="Sensors_Now" xml:space="preserve"><value>当前</value></data>
+  <data name="Sensors_PeakColumn" xml:space="preserve"><value>峰值</value></data>
+  <data name="Activity_UsingNow" xml:space="preserve"><value>当前正在使用</value></data>
+  <data name="Activity_Nothing" xml:space="preserve"><value>当前没有程序在使用</value></data>
+  <data name="Activity_Programs" xml:space="preserve"><value>占用程序</value></data>
+  <data name="Activity_ColProgram" xml:space="preserve"><value>程序</value></data>
+  <data name="Activity_ColNow" xml:space="preserve"><value>当前</value></data>
+  <data name="Activity_ColRead" xml:space="preserve"><value>读取</value></data>
+  <data name="Activity_ColWrite" xml:space="preserve"><value>写入</value></data>
+  <data name="Activity_ColSinceOn" xml:space="preserve"><value>开启以来</value></data>
+  <data name="Activity_SinceOnHint" xml:space="preserve"><value>自你开启读数且此页面处于打开状态以来：处理器时间、最高内存或显卡占用，或已读取和写入的数据量。</value></data>
+  <data name="Activity_ColEngine" xml:space="preserve"><value>引擎</value></data>
+  <data name="Activity_ShowAll" xml:space="preserve"><value>显示全部 ({0})</value></data>
+  <data name="Activity_Ended" xml:space="preserve"><value>已结束</value></data>
+  <data name="Activity_OtherLine" xml:space="preserve"><value>未关联到特定程序的活动：{0}</value></data>
+  <data name="Activity_PerSecond" xml:space="preserve"><value>{0}/s</value></data>
+  <data name="Activity_Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Activity_Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Activity_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Activity_DiskUnavailable" xml:space="preserve"><value>无法按驱动器显示程序：{0}</value></data>
+  <data name="Activity_TraceNotElevated" xml:space="preserve"><value>Tunero 未以管理员身份运行。</value></data>
+  <data name="Activity_TraceDenied" xml:space="preserve"><value>Windows 拒绝了磁盘跟踪。</value></data>
+  <data name="Activity_TraceBusy" xml:space="preserve"><value>Windows 没有空闲的跟踪会话。</value></data>
+  <data name="Activity_TraceFailed" xml:space="preserve"><value>无法启动磁盘跟踪。</value></data>
+  <data name="Activity_TraceEnded" xml:space="preserve"><value>磁盘跟踪已停止，可能是由于其他程序结束了该跟踪。请关闭并重新开启读数以再次启动。</value></data>
+  <data name="Activity_ServiceHost" xml:space="preserve"><value>服务宿主：{0}</value></data>
+  <data name="Activity_AndMore" xml:space="preserve"><value>{0} 以及另外 {1} 项</value></data>
+  <data name="Activity_Processes" xml:space="preserve"><value>{0} 个进程</value></data>
+  <data name="Activity_OneProcess" xml:space="preserve"><value>1 个进程</value></data>
+  <data name="Activity_EngineVideoDecode" xml:space="preserve"><value>视频解码</value></data>
+  <data name="Activity_EngineVideoEncode" xml:space="preserve"><value>视频编码</value></data>
+  <data name="Activity_EngineVideoProcessing" xml:space="preserve"><value>视频处理</value></data>
+  <data name="Activity_EngineOther" xml:space="preserve"><value>其他</value></data>
+  <data name="Activity_EndTitle" xml:space="preserve"><value>结束 {0}？</value></data>
+  <data name="Activity_EndText" xml:space="preserve"><value>将结束 {0}。其中未保存的工作将会丢失。</value></data>
+  <data name="Activity_EndButton" xml:space="preserve"><value>结束任务</value></data>
+  <data name="Activity_EndDone" xml:space="preserve"><value>已结束 {0}。</value></data>
+  <data name="Activity_EndFailed" xml:space="preserve"><value>无法结束 {0}：{1}</value></data>
+  <data name="Activity_EndCritical" xml:space="preserve"><value>Windows 需要此进程，因此 Tunero 不会结束它。</value></data>
+  <data name="Activity_EndSelf" xml:space="preserve"><value>这是 Tunero 自身进程。</value></data>
+  <data name="Activity_EndServiceHost" xml:space="preserve"><value>此进程运行着 Windows 服务，结束它可能会导致电脑重启，因此 Tunero 不会结束它。服务启动类型可在“服务和任务”页面调整。</value></data>
+  <data name="Activity_EndProtected" xml:space="preserve"><value>Windows 不允许 Tunero 结束此进程。</value></data>
+  <data name="Activity_AddRule" xml:space="preserve"><value>添加优先级规则</value></data>
+  <data name="Activity_Note_MsMpEng" xml:space="preserve"><value>Microsoft Defender 防病毒会在打开文件以及扫描期间检查文件是否包含恶意软件。</value></data>
+  <data name="Activity_Note_SearchIndexer" xml:space="preserve"><value>Windows Search 会为你建立文件索引以加快搜索速度。</value></data>
+  <data name="Activity_Note_TiWorker" xml:space="preserve"><value>Windows 模块安装程序用于安装 Windows 更新。</value></data>
+  <data name="Activity_Note_MemoryCompression" xml:space="preserve"><value>Windows 将压缩后的内存页保留在此处，而不写入磁盘。</value></data>
+  <data name="Activity_Note_System" xml:space="preserve"><value>Windows 内核与驱动程序。其驱动器活动包括 Windows 先缓存在内存中稍后写入磁盘的文件数据；当 Tunero 能识别出使用该文件的程序时，会将数据列在对应程序下。</value></data>
+  <data name="Sensors_AllWithPrograms" xml:space="preserve"><value>所有读数 ({0})，所有程序 ({1})</value></data>
+  <data name="Sensors_DriveNumber" xml:space="preserve"><value>驱动器，磁盘 {0}</value></data>
+  <data name="Sensors_Drive" xml:space="preserve"><value>驱动器</value></data>
+  <data name="Sensors_Battery" xml:space="preserve"><value>电池</value></data>
+  <data name="Feat_NeedsAdmin" xml:space="preserve"><value>列出 Windows 功能需要管理员权限。</value></data>
+  <data name="Feat_None" xml:space="preserve"><value>此 Windows 版本中没有列表中的任何可选功能。</value></data>
+  <data name="Drift_BannerUpdate" xml:space="preserve"><value>Windows 更新至 {0} 后，以下更改已失效：{1}。</value></data>
+  <data name="Drift_BannerOther" xml:space="preserve"><value>以下更改已失效，被 Windows 或其他程序改回：{0}。</value></data>
+  <data name="Drift_More" xml:space="preserve"><value>以及另外 {0} 项</value></data>
+  <data name="Drift_ApplyAgain" xml:space="preserve"><value>重新应用</value></data>
+  <data name="Drift_ConfirmIntro" xml:space="preserve"><value>自 Tunero 应用这些更改以来，它们已被重置。首次更改前的原始值仍保留着，因此撤销操作仍可将其恢复。</value></data>
+  <data name="Drift_ExpertIndividually" xml:space="preserve"><value>以下专家级更改未自动重新应用：{0}。请在“更改记录”页面逐一应用。</value></data>
+  <data name="Drift_ResetUpdate" xml:space="preserve"><value>Windows 从 {0} 更新至 {1} 后被重置</value></data>
+  <data name="Drift_ResetOther" xml:space="preserve"><value>被 Windows 或其他程序重置</value></data>
+  <data name="WinUpdated_AllGood" xml:space="preserve"><value>Windows 已从 {0} 更新至 {1}。Tunero 所做的所有更改均仍然有效。更改项：{2}。</value></data>
+  <data name="Startup_ScriptHost" xml:space="preserve"><value>启动脚本宿主（PowerShell、cmd、mshta 或类似程序）。该程序本身由 Microsoft 签名，但具体执行什么由命令行决定：恶意软件常通过这种方式启动，部分合法工具也是如此。请检查该命令：如果你不清楚它启动了什么内容，请先在线搜索该命令再决定是否保留此项。</value></data>
+  <data name="Result_NoRestorePoint" xml:space="preserve"><value>无法创建还原点，因此未做任何更改。请稍后重试，或选择“不创建还原点继续”（无论如何都会备份原始值）。</value></data>
+  <data name="Storage_RecycleOtherAccount" xml:space="preserve"><value>Tunero 正以其他账户 ({0}) 运行。文件和文件夹将被移至该账户的回收站，你可能无法从当前账户打开它。请将此视为永久删除。</value></data>
+  <data name="Profile_Label" xml:space="preserve"><value>配置方案</value></data>
+  <data name="Profile_Hint" xml:space="preserve"><value>配置方案本身不会修改任何设置。它仅决定推荐哪些项目、哪些情况算作问题，以及哪些设置与你的目标相冲突。</value></data>
+  <data name="Profile_Harmless" xml:space="preserve"><value>切换配置方案不会修改这台电脑上的任何设置，只会影响 Tunero 的推荐项与统计方式。</value></data>
+  <data name="Profile_gaming" xml:space="preserve"><value>游戏</value></data>
+  <data name="Profile_laptopGaming" xml:space="preserve"><value>笔记本游戏</value></data>
+  <data name="Profile_battery" xml:space="preserve"><value>续航</value></data>
+  <data name="Profile_office" xml:space="preserve"><value>办公</value></data>
+  <data name="Profile_quiet" xml:space="preserve"><value>静音降温</value></data>
+  <data name="Profile_lowEnd" xml:space="preserve"><value>老旧电脑</value></data>
+  <data name="ProfileDesc_gaming" xml:space="preserve"><value>追求最高帧率与最低延迟。</value></data>
+  <data name="ProfileDesc_laptopGaming" xml:space="preserve"><value>接通电源适配器时全力运行，同时避免外出使用电池时耗电过快的设置。</value></data>
+  <data name="ProfileDesc_battery" xml:space="preserve"><value>最大化电池续航时间。大多数更改仅在使用电池时生效。</value></data>
+  <data name="ProfileDesc_office" xml:space="preserve"><value>日常办公流畅且少打扰；安全与效率功能保持开启。</value></data>
+  <data name="ProfileDesc_quiet" xml:space="preserve"><value>降低发热量和风扇噪音，代价是牺牲部分峰值性能。</value></data>
+  <data name="ProfileDesc_lowEnd" xml:space="preserve"><value>让内存较小或使用机械硬盘的电脑保持流畅响应。</value></data>
+  <data name="ProfileWhy_gaming" xml:space="preserve"><value>推荐此方案，因为没有其他配置方案更适合这台电脑。</value></data>
+  <data name="ProfileWhy_laptopGaming" xml:space="preserve"><value>推荐此方案，因为这台电脑是配备独立显卡的笔记本电脑。</value></data>
+  <data name="ProfileWhy_office" xml:space="preserve"><value>推荐此方案，因为这台电脑是没有独立显卡的笔记本电脑。</value></data>
+  <data name="ProfileWhy_lowEnd" xml:space="preserve"><value>推荐此方案，因为这台电脑没有独立显卡，且内存较小（6 GB 或更少）或系统盘为机械硬盘。</value></data>
+  <data name="Profile_Suggested" xml:space="preserve"><value>适合此电脑的推荐方案：{0}</value></data>
+  <data name="Profile_UseSuggested" xml:space="preserve"><value>切换</value></data>
+  <data name="Profile_AutoSet" xml:space="preserve"><value>已根据这台电脑将配置方案自动设为“{0}”。你可以在下方“配置方案”中更改。</value></data>
+  <data name="Findings_HiddenByProfile" xml:space="preserve"><value>仅与其他配置方案相关的问题：{0}。切换配置方案即可查看。</value></data>
+  <data name="Findings_Ignore" xml:space="preserve"><value>忽略此结果</value></data>
+  <data name="Findings_StopIgnoring" xml:space="preserve"><value>取消忽略</value></data>
+  <data name="Findings_IgnoredCount" xml:space="preserve"><value>已忽略的结果：{0}。显示或隐藏它们</value></data>
+  <data name="Findings_IgnoredResult" xml:space="preserve"><value>已忽略：{0}。它不再计入评分；点击“取消忽略”可恢复显示。</value></data>
+  <data name="Findings_UnignoredResult" xml:space="preserve"><value>已重新显示：{0}。</value></data>
+  <data name="Tweaks_Ignore" xml:space="preserve"><value>忽略此推荐</value></data>
+  <data name="Tweaks_GroupIgnored" xml:space="preserve"><value>已忽略的推荐</value></data>
+  <data name="Tweaks_IgnoredCount" xml:space="preserve"><value>已忽略的推荐：{0}。显示它们</value></data>
+  <data name="Tweaks_IgnoredResult" xml:space="preserve"><value>已忽略：{0}。在任何配置方案中都将不再推荐或标记它；在其详情中点击“取消忽略”即可恢复。</value></data>
+  <data name="Tweaks_UnignoredResult" xml:space="preserve"><value>已在适用的配置方案中恢复推荐：{0}。</value></data>
+  <data name="Impact_TooltipGoal" xml:space="preserve"><value>对{0}的影响：{1} / 5</value></data>
+  <data name="Impact_LegendGoal" xml:space="preserve"><value>数字和进度条表示对{0}的影响程度，范围为 0（无影响）到 5（影响很大）。</value></data>
+  <data name="Impact_Against" xml:space="preserve"><value>与此配置方案相冲突</value></data>
+  <data name="Rec_IntroProfile" xml:space="preserve"><value>针对“{0}”配置方案的重要问题修复及适合此电脑的更改。仅包含安全且完全可逆的更改；所有内容在应用前都会完整展示。</value></data>
+  <data name="Rec_AgainstTitle" xml:space="preserve"><value>与“{0}”配置方案相冲突</value></data>
+  <data name="Rec_AgainstHint" xml:space="preserve"><value>以下设置当前已在此电脑上生效，且与该配置方案的目标相冲突。</value></data>
+  <data name="Rec_AgainstHintUndo" xml:space="preserve"><value>点击“撤销”可撤回 Tunero 所做的更改。</value></data>
+  <data name="Rec_AgainstHintDetails" xml:space="preserve"><value>对于在 Tunero 外部进行的设置，“详情”会说明如何修改。</value></data>
+  <data name="Rec_AgainstOutside" xml:space="preserve"><value>在 Tunero 外部设置</value></data>
+  <data name="Rec_AgainstIgnore" xml:space="preserve"><value>忽略此设置</value></data>
+  <data name="Rec_AgainstIgnoreName" xml:space="preserve"><value>忽略 {0}</value></data>
+  <data name="Dash_ScoreHintGoal" xml:space="preserve"><value>统计扫描发现的问题，并按其对{0}的影响进行加权。修复问题会提高分数；单纯开启优化项不会加分，与配置方案冲突的设置也不会扣分。</value></data>
+  <data name="Dash_ScoreHelp" xml:space="preserve"><value>就绪度计算方式</value></data>
+  <data name="About_License" xml:space="preserve"><value>本软件为自由软件，仅依据 GNU 通用公共许可证第 3 版 (GPL-3.0-only) 发布。你可以依据该许可证条款使用、修改和分发本软件。本软件不提供任何担保。</value></data>
+  <data name="About_Licenses" xml:space="preserve"><value>许可证</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>隐私</value></data>
+  <data name="About_Support" xml:space="preserve"><value>在 Ko-fi 上支持</value></data>
+  <data name="About_Source" xml:space="preserve"><value>源代码</value></data>
+  <data name="Licenses_Title" xml:space="preserve"><value>许可证</value></data>
+  <data name="Licenses_Intro" xml:space="preserve"><value>Tunero 及其所包含各组件的许可证和完整文本。</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Update_AtStart" xml:space="preserve"><value>启动时检查新版本</value></data>
+  <data name="Update_Hint" xml:space="preserve"><value>向 GitHub 查询是否存在更新的发布版本。仅在你确认后才会下载更新。</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>立即检查</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>正在向 GitHub 查询最新版本。</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>版本 {0} 已是最新版本。</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>发现新版本 {0}。</value></data>
+  <data name="Update_AvailablePackage" xml:space="preserve"><value>版本 {0} 已发布。待其软件源包更新后，{1} 将提供该版本，这可能需要几天时间。</value></data>
+  <data name="Update_NoRelease" xml:space="preserve"><value>尚未发布任何正式版本。</value></data>
+  <data name="Update_Error" xml:space="preserve"><value>无法连接到 GitHub。请稍后重试。</value></data>
+  <data name="Update_Open" xml:space="preserve"><value>打开下载页面</value></data>
+  <data name="Vt_GetKey" xml:space="preserve"><value>如何获取免费 API 密钥</value></data>
+  <data name="Apps_GetAppInstaller" xml:space="preserve"><value>获取应用安装程序</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>立即更新</value></data>
+  <data name="Update_ConfirmTitle" xml:space="preserve"><value>是否更新到版本 {0}？</value></data>
+  <data name="Update_ConfirmText" xml:space="preserve"><value>Tunero 将从 GitHub 发布页下载版本 {0}，验证其是否已使用项目发布密钥签名，然后替换当前 exe 文件并重新启动。你的更改记录、备份和设置都将保留。</value></data>
+  <data name="Update_Restart" xml:space="preserve"><value>更新并重启</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>正在下载版本 {0}：{1} %</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>无法下载更新。请稍后重试，或前往下载页面手动下载。</value></data>
+  <data name="Update_BadChecksum" xml:space="preserve"><value>下载的文件与发布校验和不匹配，已被删除。未做任何更改。</value></data>
+  <data name="Update_BadSignature" xml:space="preserve"><value>下载的更新未使用 Tunero 发布密钥签名，已被删除。未做任何更改。请使用下载页面并反馈此问题。</value></data>
+  <data name="Update_CannotReplace" xml:space="preserve"><value>更新已下载，但无法替换当前 exe 文件（{0}）。请改用下载页面。</value></data>
+  <data name="Update_RestartFailed" xml:space="preserve"><value>版本 {0} 已安装，但无法启动。请关闭 Tunero 后重新启动。</value></data>
+  <data name="Update_RestartFailedRolledBack" xml:space="preserve"><value>版本 {0} 无法启动，可能是被杀毒软件拦截了。已恢复为你当前使用的版本。请稍后再试更新，或使用下载页面。</value></data>
+  <data name="Update_Busy" xml:space="preserve"><value>请等待当前更改完成后再更新。</value></data>
+  <data name="Update_PackageText" xml:space="preserve"><value>Tunero 是通过 {0} 安装的，因此将由 {0} 安装版本 {1}。Tunero 会先关闭，{0} 会在其自身窗口中完成更新，随后重新启动 Tunero；Windows 会像每次启动时一样请求管理员权限。你的更改记录、备份和设置都将保留。</value></data>
+  <data name="Update_PackageTextElevated" xml:space="preserve"><value>Tunero 是通过 {0} 安装的，因此将由 {0} 安装版本 {1}。Tunero 会先关闭，{0} 会在其自身窗口中以管理员权限完成更新，并以同样权限重新启动 Tunero，因此 Windows 不会再次弹出权限提示。你的更改记录、备份和设置都将保留。</value></data>
+  <data name="Update_PackageRunning" xml:space="preserve"><value>{0} 正在更新 Tunero。{0} 完成后将重新启动 Tunero。</value></data>
+  <data name="Update_PackageFailed" xml:space="preserve"><value>{0} 未能更新 Tunero（见上方信息）。新版本可能需要几天才会同步到 {0}。按 Enter 键重新启动 Tunero</value></data>
+  <data name="Update_PackageManual" xml:space="preserve"><value>无法从 Tunero 启动 {0}。请关闭 Tunero，然后在终端中运行 {1}。</value></data>
+  <data name="StartMenu_Setting" xml:space="preserve"><value>开始菜单项</value></data>
+  <data name="StartMenu_Hint" xml:space="preserve"><value>Windows Search 只能通过开始菜单项来找到 Tunero。该菜单项会从当前位置启动此 exe。</value></data>
+  <data name="StartMenu_Scoop" xml:space="preserve"><value>Scoop 会在 Scoop Apps 下添加自己的快捷方式，并在卸载 Tunero 时一并移除，因此 Tunero 不会额外添加。</value></data>
+  <data name="StartMenu_NotHere" xml:space="preserve"><value>仅发布的 Tunero.exe 会创建菜单项。当前副本正从构建文件夹运行。</value></data>
+  <data name="StartMenu_AskTitle" xml:space="preserve"><value>将 Tunero 添加到开始菜单？</value></data>
+  <data name="StartMenu_AskText" xml:space="preserve"><value>在开始菜单中添加项后，Windows Search 即可找到 Tunero。该项会从当前位置启动此 exe。你可以随时在“设置”中将其移除。</value></data>
+  <data name="StartMenu_Add" xml:space="preserve"><value>添加到开始菜单</value></data>
+  <data name="StartMenu_Description" xml:space="preserve"><value>检查并优化 Windows，提升游戏和日常使用体验</value></data>
+  <data name="StartMenu_Failed" xml:space="preserve"><value>无法更改开始菜单项（{0}）。</value></data>
+  <data name="Settings_Report" xml:space="preserve"><value>报告问题</value></data>
+  <data name="Settings_CopyLog" xml:space="preserve"><value>复制日志</value></data>
+  <data name="Settings_ReportHint" xml:space="preserve"><value>“报告问题”会在 GitHub 上打开一个已预填应用版本和 Windows 内部版本的错误报告页面。由于这些信息包含在链接中，打开页面时 GitHub 就会收到它们；但报告本身仅在你于网页提交后才会发送（需要 GitHub 账号）。“复制日志”会将本次会话的日志复制到剪贴板，方便粘贴到报告中。</value></data>
+  <data name="Log_Copied" xml:space="preserve"><value>日志已复制（条数：{0}）。请将其粘贴到报告中。日志可能包含你的 Windows 用户名、路径和程序名称，发布前请先检查。</value></data>
+  <data name="Log_CopyFailed" xml:space="preserve"><value>剪贴板正被其他应用占用，请重试。</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>发生意外错误，已记录到日志。你可以在“设置 &gt; 诊断”中报告此问题。</value></data>
+  <data name="Change_Busy" xml:space="preserve"><value>请等待当前更改或扫描完成。</value></data>
+  <data name="Change_OtherInstance" xml:space="preserve"><value>另一个 Tunero 窗口或命令行进程正在更改此电脑。请等待其完成后重试。</value></data>
+  <data name="Close_WhileBusy" xml:space="preserve"><value>正在执行更改。请等待完成后再关闭 Tunero，以免操作中途中断。</value></data>
+  <data name="Result_Error" xml:space="preserve"><value>执行失败：{0}</value></data>
+  <data name="Page_LoadFailed" xml:space="preserve"><value>无法读取 {0}。重新打开此页面可重试。原因：{1}</value></data>
+  <data name="Result_UndoIncomplete" xml:space="preserve"><value>撤销未完全完成：{0}。未恢复：{1}。剩余项目保留在“更改记录”页面中。</value></data>
+  <data name="Result_UndoAllIncomplete" xml:space="preserve"><value>已撤销更改：{0}。未完全撤销：{1}。这些项目及其原因将保留在“更改记录”页面中。</value></data>
+  <data name="Result_FailedPartly" xml:space="preserve"><value>未应用：{0}。部分内容未能还原且仍处于已更改状态，因此已列在“更改记录”页面中，请前往该页面使用“撤销”。原因：{1}</value></data>
+  <data name="Quick_ExplorerTitle" xml:space="preserve"><value>重启文件资源管理器？</value></data>
+  <data name="Quick_ExplorerText" xml:space="preserve"><value>任务栏、开始菜单和已打开的文件资源管理器窗口会暂时关闭并重新打开。文件资源管理器中仍在进行的复制和移动操作将会停止。登录到此电脑的其他用户不受影响。</value></data>
+  <data name="Bench_Low" xml:space="preserve"><value>1 % low {0} FPS</value></data>
+  <data name="Bench_Fps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="Bench_Frames" xml:space="preserve"><value>{0:N0} 帧</value></data>
+  <data name="Bench_Stopped" xml:space="preserve"><value>采集已停止。本次测试结果未保留。</value></data>
+  <data name="Bench_TimedOut" xml:space="preserve"><value>PresentMon 在采集时间结束后未自动退出，已被停止。本次测试结果未保留。</value></data>
+  <data name="Quick_IpRenew" xml:space="preserve"><value>续订 IP 地址</value></data>
+  <data name="Quick_IpRenewHint" xml:space="preserve"><value>释放并重新请求每个网络适配器的 IP 地址（ipconfig）。适用于路由器重启后电脑无法获取有效地址的情况。</value></data>
+  <data name="Quick_IpRenewConfirm" xml:space="preserve"><value>续订地址期间网络连接会中断几秒钟。正在进行的下载和在线游戏将会断线。</value></data>
+  <data name="Quick_IpRenewDone" xml:space="preserve"><value>IP 地址已续订。</value></data>
+  <data name="Quick_TcpIpReset" xml:space="preserve"><value>重置 TCP/IP</value></data>
+  <data name="Quick_TcpIpResetHint" xml:space="preserve"><value>将 TCP/IP 设置还原为 Windows 默认安装状态（netsh int ip reset）。用于解决续订地址无法修复的连接问题。静态 IP 地址可能会丢失，需要重新设置。</value></data>
+  <data name="Quick_TcpIpResetConfirm" xml:space="preserve"><value>Microsoft 说明此操作的效果等同于卸载并重新安装 TCP/IP：它会覆盖注册表中的 TCP/IP 和 DHCP 设置。保存在其中的静态 IP 地址等设置可能会丢失，需要重新配置。需要重启电脑。</value></data>
+  <data name="Quick_TcpIpResetDone" xml:space="preserve"><value>TCP/IP 已重置。请重启电脑。</value></data>
+  <data name="Quick_AudioRestart" xml:space="preserve"><value>重启 Windows Audio</value></data>
+  <data name="Quick_AudioRestartHint" xml:space="preserve"><value>重启 Windows Audio 服务。适用于切换耳机或扬声器后没有声音的情况。</value></data>
+  <data name="Quick_AudioRestartDone" xml:space="preserve"><value>Windows Audio 已重启。正在播放声音的应用可能也需要重启。</value></data>
+  <data name="Quick_BluetoothRestart" xml:space="preserve"><value>重启蓝牙</value></data>
+  <data name="Quick_BluetoothRestartHint" xml:space="preserve"><value>重启蓝牙支持服务。适用于耳机或手柄无法连接的情况。</value></data>
+  <data name="Quick_BluetoothRestartDone" xml:space="preserve"><value>蓝牙服务已重启。设备将在几秒内重新连接。</value></data>
+  <data name="Quick_SearchRestart" xml:space="preserve"><value>重启 Windows Search</value></data>
+  <data name="Quick_SearchRestartHint" xml:space="preserve"><value>重启 Windows Search 服务。适用于搜索不到任何内容或搜索卡死的情况。</value></data>
+  <data name="Quick_SearchRestartDone" xml:space="preserve"><value>Windows Search 已重启。</value></data>
+  <data name="Quick_GraphicsRestart" xml:space="preserve"><value>重启显卡驱动程序</value></data>
+  <data name="Quick_GraphicsRestartHint" xml:space="preserve"><value>重启显示适配器（pnputil）。适用于黑屏或驱动程序停止响应的情况。</value></data>
+  <data name="Quick_GraphicsRestartConfirm" xml:space="preserve"><value>屏幕会短暂黑屏。请先关闭游戏和视频应用：显卡设备重启时这些应用可能会崩溃。</value></data>
+  <data name="Quick_GraphicsRestartDone" xml:space="preserve"><value>显卡驱动程序已重启。</value></data>
+  <data name="Quick_TimeSync" xml:space="preserve"><value>立即同步时间</value></data>
+  <data name="Quick_TimeSyncHint" xml:space="preserve"><value>启动 Windows Time 服务并与时间服务器同步时钟（w32tm）。时间不准会导致登录和安全连接失败。</value></data>
+  <data name="Quick_TimeSyncDone" xml:space="preserve"><value>时间已同步。</value></data>
+  <data name="Quick_PerfCounters" xml:space="preserve"><value>重建性能计数器</value></data>
+  <data name="Quick_PerfCountersHint" xml:space="preserve"><value>从系统文件还原性能计数器设置（lodctr /r）。适用于任务管理器、传感器或基准测试不显示数据的情况。</value></data>
+  <data name="Quick_PerfCountersDone" xml:space="preserve"><value>性能计数器已重建。</value></data>
+  <data name="Quick_DiskScan" xml:space="preserve"><value>检查系统驱动器</value></data>
+  <data name="Quick_DiskScanHint" xml:space="preserve"><value>在 Windows 保持运行的同时扫描系统驱动器的文件系统错误（chkdsk /scan）。</value></data>
+  <data name="Quick_DiskScanDone" xml:space="preserve"><value>驱动器检查已完成。chkdsk 报告如下：</value></data>
+  <data name="Quick_RecoveryEnable" xml:space="preserve"><value>开启恢复环境</value></data>
+  <data name="Quick_RecoveryEnableHint" xml:space="preserve"><value>开启 Windows 恢复环境（reagentc /enable），Windows 需要它来进行启动修复和重置电脑。</value></data>
+  <data name="Quick_RecoveryEnableDone" xml:space="preserve"><value>已完成。reagentc 报告如下：</value></data>
+  <data name="Startup_SaveSnapshot" xml:space="preserve"><value>保存快照</value></data>
+  <data name="Startup_CompareSnapshot" xml:space="preserve"><value>与快照比较</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>导出列表</value></data>
+  <data name="Startup_ExportHint" xml:space="preserve"><value>将每个启动项及其文件、发布者和签名保存为 CSV 文件，方便发帖求助或日后对比。</value></data>
+  <data name="Startup_ExportFileType" xml:space="preserve"><value>CSV 文件</value></data>
+  <data name="Startup_ExportHeaders" xml:space="preserve"><value>名称|类型|状态|发布者|签名|命令|文件|位置</value></data>
+  <data name="Startup_ExportOn" xml:space="preserve"><value>开启</value></data>
+  <data name="Startup_ExportOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="Startup_Exported" xml:space="preserve"><value>已保存到 {1}。条目数：{0}。</value></data>
+  <data name="Startup_OnlyNew" xml:space="preserve"><value>仅显示快照后新增的项</value></data>
+  <data name="Startup_SnapshotSaved" xml:space="preserve"><value>快照已保存。条目数：{0}。安装或更新软件后，可通过比较查看新增了哪些项。</value></data>
+  <data name="Startup_NoSnapshot" xml:space="preserve"><value>尚未保存快照。请先保存一个快照。</value></data>
+  <data name="Startup_SnapshotDiff" xml:space="preserve"><value>与 {0} 的快照相比：新增或更改 {1} 项，移除 {2} 项。</value></data>
+  <data name="Startup_SnapshotRemoved" xml:space="preserve"><value>已移除：{0}</value></data>
+  <data name="Startup_New" xml:space="preserve"><value>快照后新增</value></data>
+  <data name="Startup_ShowFile" xml:space="preserve"><value>打开文件所在位置</value></data>
+  <data name="Startup_CopyLocation" xml:space="preserve"><value>复制条目位置</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>删除条目</value></data>
+  <data name="Startup_DeleteName" xml:space="preserve"><value>删除 {0}</value></data>
+  <data name="Startup_DeleteHint" xml:space="preserve"><value>像 Autoruns 一样移除此项（注册表值、“启动”文件夹中的文件或计划任务）。操作前会先备份：在“更改记录”页面中使用“撤销”即可恢复。</value></data>
+  <data name="Startup_FileMissing" xml:space="preserve"><value>此条目指向的文件不存在。</value></data>
+  <data name="Programs_Title" xml:space="preserve"><value>已安装的程序</value></data>
+  <data name="Programs_Hint" xml:space="preserve"><value>来自 Windows 卸载列表的桌面程序。“卸载”会运行程序自带的卸载程序；卸载后 Tunero 会显示残留文件或项目。</value></data>
+  <data name="Programs_Search" xml:space="preserve"><value>搜索程序</value></data>
+  <data name="Programs_Count" xml:space="preserve"><value>{0} 个程序。</value></data>
+  <data name="Programs_CountOne" xml:space="preserve"><value>1 个程序。</value></data>
+  <data name="Programs_Sort" xml:space="preserve"><value>程序排序</value></data>
+  <data name="Programs_SortName" xml:space="preserve"><value>按名称</value></data>
+  <data name="Programs_SortSize" xml:space="preserve"><value>从大到小</value></data>
+  <data name="Programs_SortDate" xml:space="preserve"><value>最新优先</value></data>
+  <data name="List_NoMatch" xml:space="preserve"><value>没有符合搜索或筛选条件的结果。</value></data>
+  <data name="Task_Search" xml:space="preserve"><value>搜索任务</value></data>
+  <data name="Programs_CountFiltered" xml:space="preserve"><value>显示 {0} / 共 {1} 项。</value></data>
+  <data name="Programs_Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Programs_ConfirmTitle" xml:space="preserve"><value>卸载程序？</value></data>
+  <data name="Programs_ConfirmText" xml:space="preserve"><value>将启动 {0} 的卸载程序。请按其窗口提示操作；它会决定移除哪些内容，包括你对该程序的设置。</value></data>
+  <data name="Programs_ConfirmRestorePoint" xml:space="preserve"><value>在此之前，如果“系统保护”已开启，将先创建一个还原点。</value></data>
+  <data name="Programs_AsUser" xml:space="preserve"><value>此卸载程序将在你的当前用户账户下运行，因为它位于其他用户或程序可修改的文件夹中。如果它需要管理员权限，会自行请求。</value></data>
+  <data name="Programs_Running" xml:space="preserve"><value>卸载程序正在运行。</value></data>
+  <data name="Programs_StartedAsUser" xml:space="preserve"><value>卸载程序已启动。完成后请选择“刷新”。</value></data>
+  <data name="Programs_RemovedName" xml:space="preserve"><value>已卸载 {0}。</value></data>
+  <data name="Programs_StillThere" xml:space="preserve"><value>该程序仍在列表中（退出代码 {0}）。卸载可能已取消或需要重启才能完成。</value></data>
+  <data name="Programs_NoUninstaller" xml:space="preserve"><value>此程序没有可供 Windows 运行的卸载命令。</value></data>
+  <data name="Apps_UpdateAll" xml:space="preserve"><value>更新全部应用</value></data>
+  <data name="Apps_UpdateAllTitle" xml:space="preserve"><value>更新全部应用？</value></data>
+  <data name="Apps_UpdateAllDone" xml:space="preserve"><value>winget 已完成更新。</value></data>
+  <data name="Apps_UpdateAllUser" xml:space="preserve"><value>仅为你的账户安装的程序正在单独的 winget 窗口中更新。</value></data>
+  <data name="Apps_UpdateAllUserNotStarted" xml:space="preserve"><value>winget 无法为仅为你的账户安装的程序打开窗口。请在终端中运行 winget upgrade --all。</value></data>
+  <data name="Apps_UpdateFailed" xml:space="preserve"><value>更新失败（winget 代码 {0}）。</value></data>
+  <data name="Net_UseFastest" xml:space="preserve"><value>使用最快的：{0}</value></data>
+  <data name="Changes_OpenRestore" xml:space="preserve"><value>打开系统还原</value></data>
+  <data name="Debloat_CameBack" xml:space="preserve"><value>你此前移除的以下应用已被重新安装（例如通过 Windows 更新或电脑厂商软件）：{0}。如果你想再次移除，它们已列在下方。</value></data>
+  <data name="Drv_CleanTitle" xml:space="preserve"><value>彻底卸载显卡驱动程序</value></data>
+  <data name="Drv_CleanHint" xml:space="preserve"><value>当你更换显卡品牌或驱动程序反复出错时，Display Driver Uninstaller (DDU) 可以在安装新驱动前彻底清除旧驱动。其作者建议先进入安全模式并创建备份或还原点。Tunero 本身不会卸载驱动程序。</value></data>
+  <data name="Drv_CleanOpen" xml:space="preserve"><value>打开 DDU 页面</value></data>
+  <data name="Drv_CleanSafeModeLink" xml:space="preserve"><value>在“工具”中重启到高级启动</value></data>
+  <data name="Prio_Title" xml:space="preserve"><value>程序启动优先级</value></data>
+  <data name="Prio_Hint" xml:space="preserve"><value>Windows 每次都会以设定的 CPU 优先级启动所选程序，无需 Tunero 保持运行。适用于需要避免与繁重后台程序争抢资源的游戏，或限制备份、下载工具占用资源。</value></data>
+  <data name="Prio_Program" xml:space="preserve"><value>程序文件</value></data>
+  <data name="Prio_Warning" xml:space="preserve"><value>Microsoft 未公开记录这些设置，因此规则会带有“未经 Microsoft 文档记录”标签；在 Windows 11 虚拟机中的测试表明 Windows 会应用它们。部分反作弊系统会检查这些设置：如果为带反作弊的游戏添加规则后无法启动，请在此移除该规则。</value></data>
+  <data name="Prio_ExePlaceholder" xml:space="preserve"><value>例如 game.exe</value></data>
+  <data name="Prio_LowIoOption" xml:space="preserve"><value>低磁盘优先级</value></data>
+  <data name="Prio_LowIoHint" xml:space="preserve"><value>Windows 会优先处理其他程序的磁盘读写，再处理此程序。适用于备份或下载工具，不适用于游戏。</value></data>
+  <data name="Prio_LowMemoryOption" xml:space="preserve"><value>低内存优先级</value></data>
+  <data name="Prio_LowMemoryHint" xml:space="preserve"><value>当内存不足时，Windows 会优先从此程序回收内存，以保证其他程序的内存可用。适用于后台程序，不适用于游戏。</value></data>
+  <data name="Prio_LowMemory" xml:space="preserve"><value>低内存优先级</value></data>
+  <data name="Prio_Add" xml:space="preserve"><value>添加规则</value></data>
+  <data name="Prio_None" xml:space="preserve"><value>暂无启动优先级规则。</value></data>
+  <data name="Prio_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Prio_AboveNormal" xml:space="preserve"><value>高于正常</value></data>
+  <data name="Prio_High" xml:space="preserve"><value>高</value></data>
+  <data name="Prio_BelowNormal" xml:space="preserve"><value>低于正常</value></data>
+  <data name="Prio_Low" xml:space="preserve"><value>低</value></data>
+  <data name="Prio_LowIo" xml:space="preserve"><value>低磁盘优先级</value></data>
+  <data name="Prio_InvalidName" xml:space="preserve"><value>请仅输入程序文件名（例如 game.exe），不要包含文件夹路径。</value></data>
+  <data name="Startup_ProfilerSet" xml:space="preserve"><value>你的环境变量中设置了 .NET 诊断设置（{0}）。它可能会将程序加载到每个 .NET 应用中，因此 Tunero 不会在此状态下以管理员身份运行。请在“系统 &gt; 系统信息 &gt; 高级系统设置 &gt; 环境变量”中移除该变量，然后重新启动 Tunero。未做任何更改。</value></data>
+  <data name="Programs_RestorePointName" xml:space="preserve"><value>Tunero：卸载程序前</value></data>
+  <data name="Programs_NoRestorePointTitle" xml:space="preserve"><value>没有还原点</value></data>
+  <data name="Programs_NoRestorePointText" xml:space="preserve"><value>Windows 未创建还原点：可能是“系统保护”已关闭，或者过去 24 小时内已创建过还原点。是否在没有新还原点的情况下继续卸载？</value></data>
+  <data name="Programs_MaybeStillRunning" xml:space="preserve"><value>仍在列表中。许多卸载程序启动后会在自己的窗口中继续运行：完成后请选择“刷新”。</value></data>
+  <data name="Startup_SnapshotWait" xml:space="preserve"><value>列表仍在加载中，请在加载完成后重试。</value></data>
+  <data name="Prio_Other" xml:space="preserve"><value>优先级类 {0}，由其他程序设置</value></data>
+  <data name="Debloat_CameBackDismiss" xml:space="preserve"><value>是我自己重新安装的</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Details_CloseName" xml:space="preserve"><value>关闭详情</value></data>
+  <data name="Nav_Toggle" xml:space="preserve"><value>显示或隐藏导航</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>最小化</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Nav_GroupOptimize" xml:space="preserve"><value>优化</value></data>
+  <data name="Nav_GroupCleanUp" xml:space="preserve"><value>清理</value></data>
+  <data name="Nav_GroupMaintain" xml:space="preserve"><value>维护与检查</value></data>
+  <data name="Nav_GroupAdvanced" xml:space="preserve"><value>高级</value></data>
+  <data name="Tweaks_GroupRecommended" xml:space="preserve"><value>推荐用于此电脑</value></data>
+  <data name="Tweaks_GroupAgainstOn" xml:space="preserve"><value>已开启，但与当前配置方案冲突</value></data>
+  <data name="Tweaks_GroupAvoid" xml:space="preserve"><value>不适用于当前配置方案</value></data>
+  <data name="Tweaks_GroupCount" xml:space="preserve"><value>已设置 {1} / {0} 项</value></data>
+  <data name="Tweaks_OpenAll" xml:space="preserve"><value>全部展开</value></data>
+  <data name="Tweaks_CloseAll" xml:space="preserve"><value>全部折叠</value></data>
+  <data name="Tweaks_SectionPerformance" xml:space="preserve"><value>性能与电源</value></data>
+  <data name="Tweaks_SectionNetwork" xml:space="preserve"><value>网络</value></data>
+  <data name="Tweaks_SectionBackground" xml:space="preserve"><value>后台与通知</value></data>
+  <data name="Tweaks_SectionPrivacy" xml:space="preserve"><value>隐私</value></data>
+  <data name="Tweaks_SectionSecurity" xml:space="preserve"><value>安全与系统</value></data>
+  <data name="Tweaks_SectionDesktop" xml:space="preserve"><value>桌面与资源管理器</value></data>
+  <data name="Tweaks_SectionBrowser" xml:space="preserve"><value>浏览器</value></data>
+  <data name="Badge_TipModerate" xml:space="preserve"><value>在部分电脑上可能会有副作用，详情中已列出。</value></data>
+  <data name="Badge_TipExpert" xml:space="preserve"><value>以牺牲安全性或稳定性来换取性能。仅在“专家模式”下显示，且绝不会自动推荐。</value></data>
+  <data name="Badge_TipBoot" xml:space="preserve"><value>会更改启动配置。执行前会先创建还原点。</value></data>
+  <data name="Badge_TipAntiCheat" xml:space="preserve"><value>部分游戏的反作弊系统会检查此设置，并可能拒绝启动游戏。</value></data>
+  <data name="Badge_TipReinstall" xml:space="preserve"><value>撤销此更改需要重新安装，例如从 Microsoft Store 安装。</value></data>
+  <data name="Badge_TipPermanent" xml:space="preserve"><value>Tunero 无法撤销此更改。</value></data>
+  <data name="Badge_TipPreview" xml:space="preserve"><value>目前仅在沙盒中测试过，尚未在真实 Windows 安装环境中验证。请单独应用并检查效果。</value></data>
+  <data name="Badge_TipUndocumented" xml:space="preserve"><value>使用了 Microsoft 未公开记录的值。详情中说明了验证方式。</value></data>
+  <data name="Badge_TipDisputed" xml:space="preserve"><value>关于此项是否有效，不同测试数据存在分歧。详情中列出了相关来源。</value></data>
+  <data name="Badge_TipRestart" xml:space="preserve"><value>重启后生效。</value></data>
+  <data name="Badge_TipSignOut" xml:space="preserve"><value>注销并重新登录后生效。</value></data>
+  <data name="Net_DnsServers" xml:space="preserve"><value>DNS 服务器</value></data>
+  <data name="Net_DnsDetailsName" xml:space="preserve"><value>DNS 服务器详情</value></data>
+  <data name="Net_DnsInUse" xml:space="preserve"><value>正在使用：</value></data>
+  <data name="Net_DnsCustom" xml:space="preserve"><value>没有匹配的选项：服务器是手动设置或由其他程序设置的。</value></data>
+  <data name="Net_DnsAutomatic" xml:space="preserve"><value>自动（来自路由器）</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>详细信息</value></data>
+  <data name="Quick_GroupNetwork" xml:space="preserve"><value>网络修复</value></data>
+  <data name="Quick_GroupNetworkHint" xml:space="preserve"><value>请从上到下依次尝试：靠前的操作最快且改动最小。</value></data>
+  <data name="Quick_GroupRestart" xml:space="preserve"><value>重启 Windows 组件</value></data>
+  <data name="Quick_GroupRepair" xml:space="preserve"><value>修复 Windows</value></data>
+  <data name="Apps_Loading" xml:space="preserve"><value>正在检查已安装的应用和驱动程序</value></data>
+  <data name="Startup_SignInKinds" xml:space="preserve"><value>登录时启动的应用</value></data>
+  <data name="Cleanup_Nothing" xml:space="preserve"><value>空</value></data>
+  <data name="Settings_Hint" xml:space="preserve"><value>语言、主题、专家模式、可选在线功能和诊断。</value></data>
+  <data name="Changes_Transfer" xml:space="preserve"><value>迁移到另一台电脑</value></data>
+  <data name="Changes_TransferText" xml:space="preserve"><value>将你的优化项保存到文件，并在另一台电脑上或重装 Windows 后应用。</value></data>
+  <data name="Changes_TransferMore" xml:space="preserve"><value>导出内容还会保存你的程序启动优先级。设备设置仅保留在此电脑上；已移除的应用、服务启动类型和启动项仅在你在此处勾选时才会一并导出。</value></data>
+  <data name="NewUsers_Title" xml:space="preserve"><value>此电脑上的新账户</value></data>
+  <data name="NewUsers_Text" xml:space="preserve"><value>将你为当前账户开启的优化项（仅限修改注册表值的优化项，如资源管理器、任务栏、隐私等）复制到此电脑上之后新建的账户。现有账户将保留其原有设置。你可以在此页面撤销此操作。</value></data>
+  <data name="NewUsers_Copy" xml:space="preserve"><value>复制到新账户</value></data>
+  <data name="NewUsers_Nothing" xml:space="preserve"><value>当前已开启的优化项均无法同步到新账户：请先为你的账户开启优化项（资源管理器、任务栏、隐私）。</value></data>
+  <data name="Changes_ExportAlso" xml:space="preserve"><value>导出时一并包含</value></data>
+  <data name="Changes_ExportApps" xml:space="preserve"><value>已移除的应用</value></data>
+  <data name="Changes_ExportServices" xml:space="preserve"><value>服务启动类型</value></data>
+  <data name="Changes_ExportStartup" xml:space="preserve"><value>已关闭的启动项</value></data>
+  <data name="Changes_ExportAlsoHint" xml:space="preserve"><value>导入时，由于移除应用无法撤销，Tunero 会在移除前向你确认。只有当目标电脑上的“服务和任务”允许修改时，它才会更改服务启动类型，并且只会关闭该电脑上实际存在的启动项。</value></data>
+  <data name="Transfer_AppsTitle" xml:space="preserve"><value>要移除文件中列出的应用吗？</value></data>
+  <data name="Transfer_AppsText" xml:space="preserve"><value>文件中标记为已移除但此电脑上仍安装的应用 ({0})：{1}。移除操作在 Tunero 中无法撤销；如果 Microsoft Store 仍提供这些应用，你可以从那里重新安装。</value></data>
+  <data name="Transfer_AppsRemoved" xml:space="preserve"><value>已移除的应用：{0}。</value></data>
+  <data name="Changes_Export" xml:space="preserve"><value>导出</value></data>
+  <data name="Changes_Import" xml:space="preserve"><value>导入</value></data>
+  <data name="Transfer_FileType" xml:space="preserve"><value>Tunero 更改记录</value></data>
+  <data name="Transfer_NothingToExport" xml:space="preserve"><value>没有可导出的内容：当前没有开启任何通过 Tunero 设置的目录优化项或启动优先级。</value></data>
+  <data name="Transfer_Exported" xml:space="preserve"><value>已保存更改：{0}，位于 {1}。仅限此电脑的更改未包含：{2}。</value></data>
+  <data name="Transfer_Invalid" xml:space="preserve"><value>此文件不是 Tunero 更改记录文件、已损坏或来自更新的版本。</value></data>
+  <data name="Transfer_Nothing" xml:space="preserve"><value>此文件中没有可应用的更改。</value></data>
+  <data name="Transfer_Skipped" xml:space="preserve"><value>已跳过：{0} 项已开启，{1} 项不适用于此电脑，{2} 项此版本无法识别。</value></data>
+  <data name="Transfer_Title" xml:space="preserve"><value>导入更改</value></data>
+  <data name="Transfer_Intro" xml:space="preserve"><value>应用文件中适用于此电脑且尚未开启的更改。每项更改在应用前都会先备份，并可在此页面撤销。</value></data>
+  <data name="Transfer_LaterOneByOne" xml:space="preserve"><value>需要单独确认的更改将在之后显示：{0}。</value></data>
+  <data name="Transfer_OneByOneTitle" xml:space="preserve"><value>文件中的更多更改</value></data>
+  <data name="Transfer_OneByOneText" xml:space="preserve"><value>文件中包含预览版更改、专家模式更改或可能影响反作弊系统的更改：{0}。每项都会单独弹出确认；取消即可跳过该项。</value></data>
+  <data name="Transfer_OneByOneGo" xml:space="preserve"><value>逐项显示</value></data>
+  <data name="Settings_Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Uninstall_Setting" xml:space="preserve"><value>从此电脑移除 Tunero</value></data>
+  <data name="Uninstall_Hint" xml:space="preserve"><value>会先提示撤销已做的更改，然后删除 Tunero、包含备份和日志的数据文件夹，以及“开始”菜单快捷方式。</value></data>
+  <data name="Uninstall_Button" xml:space="preserve"><value>卸载</value></data>
+  <data name="Uninstall_Title" xml:space="preserve"><value>确定要卸载 Tunero 吗？</value></data>
+  <data name="Uninstall_Text" xml:space="preserve"><value>Tunero 将关闭并删除其可执行文件、备份、日志、设置以及“开始”菜单快捷方式。</value></data>
+  <data name="Uninstall_WarningTitle" xml:space="preserve"><value>仍有生效中的更改：{0}</value></data>
+  <data name="Uninstall_Warning" xml:space="preserve"><value>这些更改的备份会随 Tunero 一起被删除，因此你保留的更改将无法再撤销。</value></data>
+  <data name="Uninstall_Details" xml:space="preserve"><value>保留在电脑上的内容：还原点以及你通过 Tunero 安装的应用。如需移除这些应用，请前往“设置 &gt; 应用 &gt; 安装的应用”。</value></data>
+  <data name="Uninstall_DetailsPawnIo" xml:space="preserve"><value>用于传感器的 PawnIO 驱动程序也会保留。请在“设置 &gt; 应用 &gt; 安装的应用”中移除 PawnIO；如果之后其驱动程序仍留在 Windows 中，可使用 pnputil /delete-driver 配合对应的 oem 文件将其删除。</value></data>
+  <data name="Uninstall_DataFolder" xml:space="preserve"><value>数据文件夹：{0}</value></data>
+  <data name="Uninstall_UndoFirst" xml:space="preserve"><value>撤销并卸载</value></data>
+  <data name="Uninstall_Keep" xml:space="preserve"><value>卸载</value></data>
+  <data name="Uninstall_Busy" xml:space="preserve"><value>请等待当前更改完成后再进行卸载。</value></data>
+  <data name="Uninstall_UndoFailed" xml:space="preserve"><value>Tunero 未被移除。</value></data>
+  <data name="Uninstall_Failed" xml:space="preserve"><value>无法启动卸载：{0}</value></data>
+  <data name="Uninstall_PackageRunning" xml:space="preserve"><value>Tunero 关闭后，{0} 将立即将其移除。</value></data>
+  <data name="Uninstall_PackageFailed" xml:space="preserve"><value>{0} 未能移除 Tunero（见上方输出）。按 Enter 键关闭此窗口</value></data>
+  <data name="Uninstall_PackageManual" xml:space="preserve"><value>无法从 Tunero 启动 {0}。请关闭 Tunero，然后在终端中运行 {1}。</value></data>
+  <data name="Drv_NoRealDate" xml:space="preserve"><value>安装包未提供真实的发布日期</value></data>
+  <data name="Drv_AgeNew" xml:space="preserve"><value>发布不到两个月</value></data>
+  <data name="Drv_AgeMonths" xml:space="preserve"><value>发布约 {0} 个月</value></data>
+  <data name="Drv_AgeYears" xml:space="preserve"><value>发布约 {0} 年</value></data>
+  <data name="Drv_AgeOld" xml:space="preserve"><value>发布约 {0} 年，建议检查更新</value></data>
+  <data name="Drv_GroupFrom" xml:space="preserve"><value>更新来源：{0}</value></data>
+  <data name="Drv_GroupOther" xml:space="preserve"><value>无已知更新来源</value></data>
+  <data name="Drv_GroupBoard" xml:space="preserve"><value>更新来源：你的主板制造商</value></data>
+  <data name="Tweak_AlreadyOnShort" xml:space="preserve"><value>已设置</value></data>
+  <data name="Tweak_AlreadyOnTip" xml:space="preserve"><value>在 Tunero 做出任何更改之前，Windows、组策略或其他工具已经设置了此项。Tunero 没有可恢复的原始值，因此保持现状。</value></data>
+  <data name="Tweak_CannotReadTip" xml:space="preserve"><value>Tunero 无法读取此电脑上的该设置，因此无法更改它。</value></data>
+  <data name="Tweak_PolicyTip" xml:space="preserve"><value>此项由你的组织策略或其他工具设置，Tunero 不会更改它。</value></data>
+  <data name="Tweak_NotApplicableTip" xml:space="preserve"><value>此设置不适用于此电脑，因此 Tunero 不会更改它。</value></data>
+  <data name="Confirm_Blocked" xml:space="preserve"><value>暂无法执行：请查看上方的红色提示。未做任何更改。</value></data>
+  <data name="Confirm_NothingToChange" xml:space="preserve"><value>所有值均已处于此更改的目标状态，无需应用。</value></data>
+  <data name="Svc_LockTipReadOnly" xml:space="preserve"><value>Tunero 暂未收录此 Windows 服务的说明，因此不会更改它。</value></data>
+  <data name="Svc_LockTipManual" xml:space="preserve"><value>已处于“手动”状态，这是 Tunero 为此 Windows 服务提供的唯一启动类型。</value></data>
+  <data name="Svc_FromWindows" xml:space="preserve"><value>服务描述：</value></data>
+  <data name="Rec_SafetyNote" xml:space="preserve"><value>在首次更改前，Tunero 会创建一个还原点；如果“系统保护”已关闭，则会向你询问。之后的每项更改都会显示在“更改记录”页面，并可在那里撤销。</value></data>
+  <data name="Rec_NoneSelected" xml:space="preserve"><value>未勾选任何内容。请勾选你要应用的更改。</value></data>
+  <data name="Debloat_PageHint" xml:space="preserve"><value>Windows 自带的应用，以及你安装的桌面程序。</value></data>
+  <data name="Debloat_AppsLink" xml:space="preserve"><value>在“安装与更新”中安装应用</value></data>
+  <data name="Debloat_TabStore" xml:space="preserve"><value>预装应用</value></data>
+  <data name="Apps_TabApps" xml:space="preserve"><value>应用</value></data>
+  <data name="Apps_TabAppsHint" xml:space="preserve"><value>以下应用均经过审核，将使用 Windows 11 自带的包管理器 winget 从其官方来源安装。</value></data>
+  <data name="Apps_SearchTitle" xml:space="preserve"><value>查找应用</value></data>
+  <data name="Apps_SearchHint" xml:space="preserve"><value>输入关键词以筛选下方已审核列表。没找到？“搜索 winget”可在整个 winget 目录中查找。Tunero 尚未审核这些应用：请仅在信任其开发者时再行安装。</value></data>
+  <data name="Apps_SearchPlaceholder" xml:space="preserve"><value>名称，例如 Blender</value></data>
+  <data name="Apps_SearchButton" xml:space="preserve"><value>搜索 winget</value></data>
+  <data name="Apps_Category" xml:space="preserve"><value>分类</value></data>
+  <data name="Apps_AllCategories" xml:space="preserve"><value>全部分类</value></data>
+  <data name="Apps_NoMatch" xml:space="preserve"><value>已审核列表中没有匹配的应用。“搜索 winget”可在整个 winget 目录中查找。</value></data>
+  <data name="Apps_Searching" xml:space="preserve"><value>正在搜索 winget</value></data>
+  <data name="Apps_SearchInvalid" xml:space="preserve"><value>请输入 2 到 60 个字母或数字；也允许使用空格以及 . - _ +。</value></data>
+  <data name="Apps_SearchNone" xml:space="preserve"><value>未找到与“{0}”相关的内容。</value></data>
+  <data name="Apps_SearchCount" xml:space="preserve"><value>已找到：{0}。winget 最多显示 50 条结果；请输入更精确的关键词以缩小范围。</value></data>
+  <data name="Apps_SearchMeta" xml:space="preserve"><value>{0}，版本 {1}</value></data>
+  <data name="Apps_FoundConfirmTitle" xml:space="preserve"><value>安装 {0}？</value></data>
+  <data name="Apps_FoundConfirmText" xml:space="preserve"><value>{0} ({1}) 不在 Tunero 的已审核列表中。winget 将按社区软件源中的配置信息下载并安装该应用；若安装包支持，将为整台电脑安装，否则仅为你的账户安装。请仅在信任该发布商时再行安装。</value></data>
+  <data name="Quick_TabFixes" xml:space="preserve"><value>修复与故障排查</value></data>
+  <data name="Tag_Restart" xml:space="preserve"><value>重启后生效</value></data>
+  <data name="Tag_RestartsNow" xml:space="preserve"><value>立即重启电脑</value></data>
+  <data name="Scroll_Up" xml:space="preserve"><value>向上滚动</value></data>
+  <data name="Scroll_Down" xml:space="preserve"><value>向下滚动</value></data>
+  <data name="Scroll_Left" xml:space="preserve"><value>向左滚动</value></data>
+  <data name="Scroll_Right" xml:space="preserve"><value>向右滚动</value></data>
+  <data name="Quick_DnsAction" xml:space="preserve"><value>刷新</value></data>
+  <data name="Quick_WinsockAction" xml:space="preserve"><value>重置 Winsock</value></data>
+  <data name="Quick_ExplorerAction" xml:space="preserve"><value>重启</value></data>
+  <data name="Quick_IpRenewAction" xml:space="preserve"><value>续订</value></data>
+  <data name="Quick_TcpIpResetAction" xml:space="preserve"><value>重置 TCP/IP</value></data>
+  <data name="Quick_AudioRestartAction" xml:space="preserve"><value>重启</value></data>
+  <data name="Quick_BluetoothRestartAction" xml:space="preserve"><value>重启</value></data>
+  <data name="Quick_SearchRestartAction" xml:space="preserve"><value>重启</value></data>
+  <data name="Quick_GraphicsRestartAction" xml:space="preserve"><value>重启</value></data>
+  <data name="Quick_TimeSyncAction" xml:space="preserve"><value>同步</value></data>
+  <data name="Quick_PerfCountersAction" xml:space="preserve"><value>重建</value></data>
+  <data name="Quick_DiskScanAction" xml:space="preserve"><value>检查</value></data>
+  <data name="Quick_RecoveryEnableAction" xml:space="preserve"><value>开启</value></data>
+  <data name="Quick_IconCache" xml:space="preserve"><value>重建图标缓存</value></data>
+  <data name="Quick_IconCacheHint" xml:space="preserve"><value>用于解决桌面、“开始”菜单和任务栏图标空白或显示异常的问题。资源管理器将会关闭，删除图标缓存，并在重新启动后建立新的缓存。</value></data>
+  <data name="Quick_IconCacheAction" xml:space="preserve"><value>重建</value></data>
+  <data name="Quick_IconCacheConfirm" xml:space="preserve"><value>任务栏、“开始”菜单以及已打开的资源管理器窗口将短暂关闭并重新打开；资源管理器中正在进行的复制和移动操作会中止。图标可能需要片刻才会重新显示。</value></data>
+  <data name="Quick_IconCacheDone" xml:space="preserve"><value>已删除图标缓存并重启资源管理器。Windows 正在重新生成图标。</value></data>
+  <data name="Quick_IconCacheSkipped" xml:space="preserve"><value>部分文件保留在原位，通常是因为其他程序正在占用它们：{0}。</value></data>
+  <data name="Quick_IconCacheNoProfile" xml:space="preserve"><value>未找到当前登录用户的文件夹，因此无法访问其图标缓存。</value></data>
+  <data name="Quick_DefenderUpdate" xml:space="preserve"><value>更新 Microsoft Defender</value></data>
+  <data name="Quick_DefenderUpdateHint" xml:space="preserve"><value>立即下载最新的病毒定义库（Update-MpSignature），与“Windows 安全中心”中的“检查更新”相同。需要联网。</value></data>
+  <data name="Quick_DefenderUpdateAction" xml:space="preserve"><value>更新</value></data>
+  <data name="Quick_DefenderUpdateDone" xml:space="preserve"><value>完成：Microsoft Defender 已更新至最新病毒定义。</value></data>
+  <data name="Quick_WingetSourceReset" xml:space="preserve"><value>重置 winget 源</value></data>
+  <data name="Quick_WingetSourceResetHint" xml:space="preserve"><value>当“安装与更新”无法连接 winget 目录时使用：恢复 winget 的默认源（winget source reset）。你自己添加的源将被移除。</value></data>
+  <data name="Quick_WingetSourceResetAction" xml:space="preserve"><value>重置</value></data>
+  <data name="Quick_WingetSourceResetConfirm" xml:space="preserve"><value>移除除 winget 默认源（msstore、winget、winget-font）之外的所有源并重新配置默认源。你或你的公司添加的源需要重新添加。下次使用时，winget 会再次要求同意源协议。</value></data>
+  <data name="Quick_WingetSourceResetDone" xml:space="preserve"><value>winget 源已重置。winget 返回信息：</value></data>
+  <data name="Quick_AdvancedStartup" xml:space="preserve"><value>重启进入高级启动</value></data>
+  <data name="Quick_AdvancedStartupHint" xml:space="preserve"><value>用于进入安全模式（例如使用 DDU 彻底卸载显卡驱动程序）：重启进入蓝色的“高级启动”菜单。在其中选择“疑难解答 &gt; 高级选项 &gt; 启动设置 &gt; 重启”，然后按 4 进入安全模式。不会修改任何启动设置，因此下一次启动将恢复正常。</value></data>
+  <data name="Quick_AdvancedStartupAction" xml:space="preserve"><value>立即重启</value></data>
+  <data name="Quick_AdvancedStartupConfirm" xml:space="preserve"><value>电脑将立即重启。请先保存你的工作并关闭所有程序。如果开启了 BitLocker 或设备加密，请准备好恢复密钥，以防菜单提示输入。</value></data>
+  <data name="Quick_AdvancedStartupDone" xml:space="preserve"><value>正在重启进入高级启动。</value></data>
+  <data name="Prio_Browse" xml:space="preserve"><value>浏览</value></data>
+  <data name="Prio_ProgramFiles" xml:space="preserve"><value>程序</value></data>
+  <data name="Tweaks_GroupApply" xml:space="preserve"><value>开启 {0}</value></data>
+  <data name="Tweaks_GroupApplyTip" xml:space="preserve"><value>开启此组中当前关闭且可安全批量应用的优化项：安全风险等级、完全可逆且非预览版。互斥的选项（如电源计划）会留给你自行选择。应用前你可以先查看每项更改。</value></data>
+  <data name="Tweaks_GroupApplyTitle" xml:space="preserve"><value>开启：{0}</value></data>
+  <data name="Tweaks_GroupApplyIntro" xml:space="preserve"><value>此组中当前关闭且可安全批量应用的优化项。每项都可在“更改记录”页面撤销。</value></data>
+  <data name="Tweaks_ExpertHidden" xml:space="preserve"><value>已隐藏有风险的更改：{0}。</value></data>
+  <data name="Tweaks_ExpertLink" xml:space="preserve"><value>“设置”中的专家模式</value></data>
+  <data name="Vt_AddKey" xml:space="preserve"><value>使用 VirusTotal 检查：在“设置”中添加密钥</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>开启</value></data>
+  <data name="Startup_Disabled" xml:space="preserve"><value>关闭</value></data>
+  <data name="Startup_ServiceSwitchTip" xml:space="preserve"><value>手动：该服务不再随 Windows 启动，但需要它的程序仍可将其启动。</value></data>
+  <data name="Cleanup_RunClean" xml:space="preserve"><value>清理</value></data>
+  <data name="Settings_ShowInFolder" xml:space="preserve"><value>在文件夹中显示</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="Settings_ShowLogName" xml:space="preserve"><value>在文件夹中显示：日志文件</value></data>
+  <data name="Settings_OpenDataName" xml:space="preserve"><value>打开文件夹：数据文件夹</value></data>
+  <data name="Changes_OtherPcs" xml:space="preserve"><value>其他电脑与新账户</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>搜索应用内功能 (Ctrl+F)</value></data>
+  <data name="Search_Empty" xml:space="preserve"><value>未找到任何内容。请尝试其他关键词，例如设置、程序或服务。</value></data>
+  <data name="Search_Results" xml:space="preserve"><value>搜索结果</value></data>
+  <data name="Search_NotIncluded" xml:space="preserve"><value>未包含在 Tunero 中</value></data>
+  <data name="Search_NoResultHere" xml:space="preserve"><value>此检查不适用于此电脑，因此此处没有结果。</value></data>
+  <data name="Intro_Text" xml:space="preserve"><value>扫描仅执行读取操作：在你确认前不会有任何更改，且已更改的设置可在“更改记录”页面撤销。</value></data>
+  <data name="Intro_Dismiss" xml:space="preserve"><value>知道了</value></data>
+  <data name="Settings_Technical" xml:space="preserve"><value>技术详细信息</value></data>
+  <data name="Settings_TechnicalHint" xml:space="preserve"><value>在“启动项”、“清理”、“服务和任务”和“移除应用”页面显示路径、注册表位置和包名称，并在“系统信息”中显示 ID 和原始值。关闭后界面更简洁；详细信息窗格和每次确认窗口中仍会显示这些内容。</value></data>
+  <data name="TweakView_Label" xml:space="preserve"><value>显示</value></data>
+  <data name="TweakView_Profile" xml:space="preserve"><value>与此配置方案相关</value></data>
+  <data name="TweakView_Recommended" xml:space="preserve"><value>推荐用于此电脑</value></data>
+  <data name="TweakView_Changed" xml:space="preserve"><value>已由 Tunero 更改</value></data>
+  <data name="TweakView_Applicable" xml:space="preserve"><value>所有适用于此电脑的项</value></data>
+  <data name="TweakView_Everything" xml:space="preserve"><value>全部（包括不适用的项）</value></data>
+  <data name="TweakImpact_Label" xml:space="preserve"><value>影响</value></data>
+  <data name="TweakImpact_Any" xml:space="preserve"><value>任意影响</value></data>
+  <data name="TweakImpact_AtLeast" xml:space="preserve"><value>影响 {0} 及以上</value></data>
+  <data name="TweakImpact_Five" xml:space="preserve"><value>影响 5</value></data>
+  <data name="TweakImpact_Tip" xml:space="preserve"><value>仅显示针对当前配置方案目标评级不低于此值的优化项，如每行标记所示。</value></data>
+  <data name="Tweaks_Select" xml:space="preserve"><value>选择</value></data>
+  <data name="Tweaks_SelectTip" xml:space="preserve"><value>使用复选框勾选多个优化项，然后一并开启或撤销。</value></data>
+  <data name="Tweaks_Picked" xml:space="preserve"><value>已选择：{0}</value></data>
+  <data name="Tweaks_PickedTurnOn" xml:space="preserve"><value>开启 ({0})</value></data>
+  <data name="Tweaks_PickedUndo" xml:space="preserve"><value>撤销 ({0})</value></data>
+  <data name="Tweaks_PickedTurnOnTip" xml:space="preserve"><value>应用前会在同一确认窗口中列出所有更改。</value></data>
+  <data name="Tweaks_PickedTurnOnTitle" xml:space="preserve"><value>开启所选优化项</value></data>
+  <data name="Tweaks_PickedTurnOnIntro" xml:space="preserve"><value>你所选优化项中当前关闭的条目。每项都可在“更改记录”页面撤销。</value></data>
+  <data name="Tweaks_PickedUndoTitle" xml:space="preserve"><value>撤销所选更改</value></data>
+  <data name="Tweaks_PickAll" xml:space="preserve"><value>全选当前显示项</value></data>
+  <data name="Tweaks_PickAllTip" xml:space="preserve"><value>选中列表中所有可选的优化项（包括已折叠分组中的条目），但不包括不适用于此配置方案的条目。对于电源计划等互斥选项，仅选中第一项。</value></data>
+  <data name="Tweaks_PickNone" xml:space="preserve"><value>清除选择</value></data>
+  <data name="Tweaks_PickAlone" xml:space="preserve"><value>请使用其自身的开关开启此项：它需要单独确认。</value></data>
+  <data name="Tweaks_PickAlreadySet" xml:space="preserve"><value>已在 Tunero 之外设置：无需开启或撤销。</value></data>
+  <data name="Tweaks_PickPartly" xml:space="preserve"><value>已在 Tunero 之外部分设置：请在详细信息中开启。</value></data>
+  <data name="Tweaks_PickLocked" xml:space="preserve"><value>无法在此电脑上更改。</value></data>
+  <data name="Work_UndoPicked" xml:space="preserve"><value>正在撤销所选更改</value></data>
+  <data name="Advisor_SummaryGood" xml:space="preserve"><value>没有需要手动检查或更改的项目</value></data>
+  <data name="Advisor_SummaryProblems" xml:space="preserve"><value>需要手动检查或更改：{0}</value></data>
+  <data name="Advisor_SummaryCounts" xml:space="preserve"><value>已检查 {0} 项</value></data>
+  <data name="Advisor_SummaryShowPassed" xml:space="preserve"><value>开启“显示已通过的检查”即可查看。</value></data>
+  <data name="Meta_Affects" xml:space="preserve"><value>影响范围：{0}</value></data>
+  <data name="Result_ViewChanges" xml:space="preserve"><value>查看更改记录</value></data>
+  <data name="Tweak_SwitchOn" xml:space="preserve"><value>已应用</value></data>
+  <data name="Tweak_SwitchOff" xml:space="preserve"><value>未应用</value></data>
+  <data name="Tweaks_ProfileLink" xml:space="preserve"><value>配置方案：{0}（可在“概览”中更改）</value></data>
+  <data name="Rec_EmptyButExcluded" xml:space="preserve"><value>目前没有可一键应用的项目。以下列出了有助于优化的更改，并附有它们的前置条件。</value></data>
+  <data name="Debloat_TabNote" xml:space="preserve"><value>仅提供经审核列表中的应用，绝不包含 Windows 组件。</value></data>
+  <data name="Debloat_CannotUndo" xml:space="preserve"><value>在此移除应用后无法撤销。仍在 Microsoft Store 中的应用可从列表末尾的“已移除的应用”部分重新安装。</value></data>
+  <data name="Debloat_AdminToRemove" xml:space="preserve"><value>移除应用需要管理员权限。请以管理员身份启动 Tunero。</value></data>
+  <data name="Debloat_RemoveName" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="Programs_UninstallName" xml:space="preserve"><value>卸载 {0}</value></data>
+  <data name="Programs_SelectName" xml:space="preserve"><value>选择 {0}</value></data>
+  <data name="Programs_UninstallSelected" xml:space="preserve"><value>卸载所选项</value></data>
+  <data name="Programs_SelectHint" xml:space="preserve"><value>勾选多个程序以依次卸载</value></data>
+  <data name="Programs_Quiet" xml:space="preserve"><value>尽可能静默卸载</value></data>
+  <data name="Programs_QuietHint" xml:space="preserve"><value>使用程序提供的静默卸载方式（Windows Installer 或厂商自带的静默命令），按默认选项自动应答卸载程序。不支持的程序将显示其卸载窗口。</value></data>
+  <data name="Programs_BulkConfirmTitle" xml:space="preserve"><value>要卸载程序吗？</value></data>
+  <data name="Programs_BulkConfirmText" xml:space="preserve"><value>将依次卸载以下程序：{0}。每个卸载程序将自行决定移除哪些内容，包括你在该程序中的设置。</value></data>
+  <data name="Programs_BulkQuiet" xml:space="preserve"><value>静默卸载，不提示确认：{0}</value></data>
+  <data name="Programs_BulkWindow" xml:space="preserve"><value>通过卸载程序窗口卸载：{0}</value></data>
+  <data name="Programs_QueueProgress" xml:space="preserve"><value>正在卸载第 {0} 项（共 {1} 项）：{2}</value></data>
+  <data name="Programs_QueueWaiting" xml:space="preserve"><value>正在等待程序从列表中消失。如果其窗口已完成或已关闭，请选择“继续”。</value></data>
+  <data name="Programs_QueueContinue" xml:space="preserve"><value>继续</value></data>
+  <data name="Programs_QueueContinueHint" xml:space="preserve"><value>不等待当前程序，直接启动下一个卸载程序。</value></data>
+  <data name="Programs_QueueStop" xml:space="preserve"><value>停止</value></data>
+  <data name="Programs_QueueStopHint" xml:space="preserve"><value>不再启动后续卸载程序。已在运行的卸载程序会在其自身窗口中完成。</value></data>
+  <data name="Programs_BulkDone" xml:space="preserve"><value>已卸载程序：{0}/{1}。</value></data>
+  <data name="Leftovers_Title" xml:space="preserve"><value>残留项</value></data>
+  <data name="Leftovers_Hint" xml:space="preserve"><value>已卸载程序仍留存的文件夹和快捷方式。仅列出没有任何已安装程序或服务正在使用的文件夹。请核对列表：所有项目都将移至回收站，你可在那里还原。</value></data>
+  <data name="Leftovers_FolderMeta" xml:space="preserve"><value>文件夹，{0}，来自 {1}</value></data>
+  <data name="Leftovers_ShortcutMeta" xml:space="preserve"><value>快捷方式，来自 {0}</value></data>
+  <data name="Leftovers_Recycle" xml:space="preserve"><value>移至回收站</value></data>
+  <data name="Leftovers_Dismiss" xml:space="preserve"><value>全部保留</value></data>
+  <data name="Leftovers_Failed" xml:space="preserve"><value>未移动：正在使用中、已更改或被 Windows 拒绝。</value></data>
+  <data name="Leftovers_Recycled" xml:space="preserve"><value>已移至回收站：{0}</value></data>
+  <data name="Leftovers_ConfirmTitle" xml:space="preserve"><value>要移至回收站吗？</value></data>
+  <data name="Leftovers_ConfirmText" xml:space="preserve"><value>将把已勾选的项目移至回收站（可在其中还原）：{0}。移动前会再次检查每个文件夹：若当前有已安装程序、服务、自启动项或正在运行的程序在使用，则会保留。</value></data>
+  <data name="Leftovers_NowInUse" xml:space="preserve"><value>未移动：当前有已安装程序、服务、自启动项或正在运行的程序正在使用。</value></data>
+  <data name="Orphans_Find" xml:space="preserve"><value>查找未使用的程序文件夹</value></data>
+  <data name="Orphans_FindHint" xml:space="preserve"><value>在 Program Files 中查找属于已卸载程序的文件夹：Tunero 未发现任何已安装程序、服务、自启动项、正在运行的程序、快捷方式、任务栏固定项或 PATH 等环境变量在使用它们，且其中内容已 30 天未更改。Tunero 无法识别的程序仍可能需要某个文件夹（例如其他程序的设置），因此它们会以未勾选状态列在“残留项”下：请逐一核对。</value></data>
+  <data name="Orphans_None" xml:space="preserve"><value>未找到未使用的程序文件夹。</value></data>
+  <data name="Orphans_Found" xml:space="preserve"><value>未使用的程序文件夹：{0}。它们已以未勾选状态列在“残留项”下；移动前请逐一核对。</value></data>
+  <data name="Leftovers_OrphanMeta" xml:space="preserve"><value>文件夹，{0}，无已安装程序使用，上次更改于 {1}</value></data>
+  <data name="Apps_InstallName" xml:space="preserve"><value>安装 {0}</value></data>
+  <data name="Storage_Drive" xml:space="preserve"><value>驱动器</value></data>
+  <data name="Prio_Priority" xml:space="preserve"><value>CPU 优先级</value></data>
+  <data name="Prio_PriorityHint" xml:space="preserve"><value>游戏可设为“高于正常”，备份或下载工具可设为“低于正常”。</value></data>
+  <data name="Feature_On" xml:space="preserve"><value>开</value></data>
+  <data name="Feature_Off" xml:space="preserve"><value>关</value></data>
+  <data name="Cleanup_EmptyList" xml:space="preserve"><value>以下位置没有可清理的内容：{0}</value></data>
+  <data name="Startup_OnlyAttention" xml:space="preserve"><value>仅显示需要注意的条目</value></data>
+  <data name="Startup_KindFilter" xml:space="preserve"><value>位置类型</value></data>
+  <data name="Svc_StartTypeName" xml:space="preserve"><value>{0} 的启动类型</value></data>
+  <data name="Net_DnsRouter" xml:space="preserve"><value>你的路由器 ({0})</value></data>
+  <data name="Net_FixesLink" xml:space="preserve"><value>“工具”中的网络修复</value></data>
+  <data name="Net_ExpertLink" xml:space="preserve"><value>设备中断在专家模式（设置）中显示</value></data>
+  <data name="Bench_Step1" xml:space="preserve"><value>启动游戏，然后在下方列表中选择它。</value></data>
+  <data name="Bench_Step2" xml:space="preserve"><value>在同一场景中捕获 A（更改前）三次。已完成：{0}/3。</value></data>
+  <data name="Bench_Step3" xml:space="preserve"><value>应用你想测试的更改，然后回到同一场景。</value></data>
+  <data name="Bench_Step4" xml:space="preserve"><value>在该场景中捕获 B（更改后）三次。已完成：{0}/3。</value></data>
+  <data name="Bench_StepDone" xml:space="preserve"><value>结果如下所示。两边运行次数越多，结果越可靠。</value></data>
+  <data name="Bench_Game" xml:space="preserve"><value>游戏</value></data>
+  <data name="Bench_Duration" xml:space="preserve"><value>持续时间</value></data>
+  <data name="Bench_PerRun" xml:space="preserve"><value>每次运行</value></data>
+  <data name="Settings_ReportShort" xml:space="preserve"><value>“报告问题”会在 GitHub 上打开错误报告页面，并在链接中附带应用版本和 Windows 内部版本，因此打开页面时 GitHub 会收到这两项信息；只有在你在该页面提交后，报告本身才会被发送。</value></data>
+  <data name="About_Shortcuts" xml:space="preserve"><value>键盘快捷键：Ctrl+F 在应用内搜索，F5 重新读取页面或电脑信息，Esc 关闭详情。</value></data>
+  <data name="Startup_TagUnsigned" xml:space="preserve"><value>未签名</value></data>
+  <data name="Startup_TagUnsignedTip" xml:space="preserve"><value>发布者未对此文件签名，因此 Windows 无法确认其制作者。许多小型或旧款工具都未签名：仅凭这一点并不意味着是恶意软件。</value></data>
+  <data name="Startup_TagBadSignature" xml:space="preserve"><value>无效签名</value></data>
+  <data name="Startup_TagBadSignatureTip" xml:space="preserve"><value>签名与文件不匹配或不受信任。除非你清楚原因，否则请关闭此条目。</value></data>
+  <data name="Startup_TagScript" xml:space="preserve"><value>运行脚本</value></data>
+  <data name="Startup_TagScriptTip" xml:space="preserve"><value>启动 PowerShell、cmd 或 mshta 等脚本宿主：实际运行的内容取决于命令行，而不取决于宿主由谁签名。</value></data>
+  <data name="Startup_TagUnusual" xml:space="preserve"><value>非常规位置</value></data>
+  <data name="Startup_TagUnusualTip" xml:space="preserve"><value>注册在应用极少使用的位置或方式中，或者设置方式与 Windows 默认方式不同。恶意软件常利用这类位置，部分工具也会使用。</value></data>
+  <data name="Apps_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="Apps_UpdateName" xml:space="preserve"><value>更新 {0}</value></data>
+  <data name="Apps_Updating" xml:space="preserve"><value>正在更新</value></data>
+  <data name="Apps_UpToDate" xml:space="preserve"><value>已是最新</value></data>
+  <data name="Apps_Updated" xml:space="preserve"><value>已更新</value></data>
+  <data name="Apps_CheckUpdates" xml:space="preserve"><value>检查更新</value></data>
+  <data name="Apps_CheckUpdatesHint" xml:space="preserve"><value>winget 会从 Microsoft 读取其目录并与已安装的应用进行比较。不会安装任何内容。</value></data>
+  <data name="Apps_CheckingUpdates" xml:space="preserve"><value>winget 正在检查更新</value></data>
+  <data name="Apps_CheckUpdatesFailed" xml:space="preserve"><value>检查更新失败：{0}</value></data>
+  <data name="Apps_NoUpdates" xml:space="preserve"><value>winget 没有针对已安装应用的更新。</value></data>
+  <data name="Apps_UpdatesFound" xml:space="preserve"><value>可用更新：{0}，其中在此列表中的有：{1}。“更新所有应用”将安装全部更新。</value></data>
+  <data name="Apps_UpdateAvailable" xml:space="preserve"><value>更新：{0} 到 {1}</value></data>
+  <data name="Cli_NotElevated" xml:space="preserve"><value>Tunero 需要管理员权限才能更改或撤销任何内容。</value></data>
+  <data name="Cli_Busy" xml:space="preserve"><value>另一个 Tunero 窗口或命令行进程已在 5 分钟内对这台电脑进行更改，因此本次未做任何修改。请在其完成后重新运行命令。</value></data>
+  <data name="Cli_ShutdownBlocked" xml:space="preserve"><value>Tunero 仍在运行中。请等待其完成。</value></data>
+  <data name="Cli_Error" xml:space="preserve"><value>由于意外错误，运行已停止：{0}</value></data>
+  <data name="Cli_FileUnreadable" xml:space="preserve"><value>无法读取 {0}：{1}</value></data>
+  <data name="Cli_FileInvalid" xml:space="preserve"><value>{0} 不是 Tunero 更改记录文件，或者它来自较新版本的应用。</value></data>
+  <data name="Cli_NoRestorePoint" xml:space="preserve"><value>无法创建还原点，因此未做任何更改。请开启系统保护，或添加 --no-restore-point 以在无还原点的情况下继续。</value></data>
+  <data name="Cli_NotAppliedNamed" xml:space="preserve"><value>未应用：{0}。{1}</value></data>
+  <data name="Cli_FailedNamed" xml:space="preserve"><value>未应用：{0}。未留下半成品更改。原因：{1}</value></data>
+  <data name="Cli_NeedsApp" xml:space="preserve"><value>未应用，需要在应用内单独确认：{0}</value></data>
+  <data name="Cli_Summary" xml:space="preserve"><value>已应用：{0}。失败：{1}。未应用：{2}。已处于目标状态：{3}。不适用于此电脑：{4}。此版本未知：{5}。</value></data>
+  <data name="Cli_UnknownProfile" xml:space="preserve"><value>未知的配置方案“{0}”，或此电脑不提供该配置方案。当前可用配置方案：{1}</value></data>
+  <data name="Cli_Profile" xml:space="preserve"><value>配置方案：{0}</value></data>
+  <data name="Cli_RecommendedSummary" xml:space="preserve"><value>已应用：{0}。失败：{1}。留待应用内处理：{2}。</value></data>
+  <data name="Cli_FileUnwritable" xml:space="preserve"><value>无法写入 {0}：{1}</value></data>
+  <data name="Cli_Exported" xml:space="preserve"><value>更改已导出至 {1}：{0}。因仅属于此电脑而未包含：{2}。</value></data>
+  <data name="Cli_UndoSummary" xml:space="preserve"><value>已撤销：{0}。未完全撤销：{1}。</value></data>
+  <data name="Cli_NothingReset" xml:space="preserve"><value>未重置任何内容：没有需要重新应用的更改。</value></data>
+  <data name="Cli_ReapplySummary" xml:space="preserve"><value>已重新应用：{0}。失败：{1}。</value></data>
+  <data name="Cli_UnknownSection" xml:space="preserve"><value>--include 无法识别“{0}”，因此未导出任何内容。可用部分：{1}</value></data>
+  <data name="Cli_AppsInApp" xml:space="preserve"><value>文件中包含已移除的应用，但此处未予移除，因为移除操作无法撤销（在应用内导入时会询问）：{0}</value></data>
+  <data name="Cli_ExitCode" xml:space="preserve"><value>退出代码：{0}</value></data>
+  <data name="Crash_Title" xml:space="preserve"><value>要报告此错误吗？</value></data>
+  <data name="Crash_Text" xml:space="preserve"><value>Tunero 遇到了意外错误。提交报告有助于修复此问题：将在 GitHub 上打开报告页面，并预填应用版本、Windows 内部版本和错误详情，不包含你的用户名或计算机名。在你提交前不会发送任何内容（需要 GitHub 账号）。</value></data>
+  <data name="Crash_TextLastSession" xml:space="preserve"><value>Tunero 上次因意外错误而退出。提交报告有助于修复此问题：将在 GitHub 上打开报告页面，并预填应用版本、Windows 内部版本和错误详情，不包含你的用户名或计算机名。在你提交前不会发送任何内容（需要 GitHub 账号）。</value></data>
+  <data name="Crash_Report" xml:space="preserve"><value>打开报告</value></data>
+  <data name="Crash_What" xml:space="preserve"><value>Tunero 因错误停止运行。我此前刚执行的操作：</value></data>
+  <data name="Crash_OpenFailed" xml:space="preserve"><value>无法打开浏览器。你可以在“设置 &gt; 诊断”中报告此错误。</value></data>
+  <data name="ChangeLog_Apply" xml:space="preserve"><value>{0}，{1}：从 {2} 改为 {3}</value></data>
+  <data name="ChangeLog_Undo" xml:space="preserve"><value>{0}，{1}：已撤销，恢复为 {2}</value></data>
+  <data name="Scan_Failed" xml:space="preserve"><value>扫描因错误停止。详情请查看日志（设置 &gt; 诊断）。</value></data>
+  <data name="Debloat_UnreviewedSwitch" xml:space="preserve"><value>显示未经审核的应用</value></data>
+  <data name="Debloat_UnreviewedHint" xml:space="preserve"><value>这台电脑上其他可移除的应用。尚未有人核查它们的用途：请仅移除你了解的应用，因为某个程序或设备可能需要其中之一。</value></data>
+  <data name="Debloat_UnreviewedEmpty" xml:space="preserve"><value>未找到其他可移除的应用。</value></data>
+  <data name="Debloat_UnreviewedMeta" xml:space="preserve"><value>未经审核，版本 {0}</value></data>
+  <data name="Debloat_UnreviewedConfirm" xml:space="preserve"><value>{0} 不在已审核列表中，因此没有人核查过它的作用或哪些组件依赖它。它将被为所有用户移除，并连同每个账户中的数据一并删除（对于 WSL 的 Linux 发行版：删除其所有文件），且 Tunero 无法撤销此操作；如果以后需要，请从 Microsoft Store 或其开发商处重新安装。</value></data>
+  <data name="Tweaks_CountByApp" xml:space="preserve"><value>{0} 项由 Tunero 更改</value></data>
+  <data name="Tweaks_CountAlreadySet" xml:space="preserve"><value>{0} 项已处于目标状态</value></data>
+  <data name="Tweaks_CountRecommended" xml:space="preserve"><value>{0} 项推荐用于此电脑</value></data>
+  <data name="Net_TweaksLink" xml:space="preserve"><value>网络优化项</value></data>
+  <data name="Net_Related" xml:space="preserve"><value>相关设置</value></data>
+  <data name="Net_GameSearch" xml:space="preserve"><value>搜索游戏</value></data>
+  <data name="Net_NoGameMatch" xml:space="preserve"><value>没有匹配搜索条件的游戏。</value></data>
+  <data name="Net_ShowAllGames" xml:space="preserve"><value>显示全部 {0} 款游戏</value></data>
+  <data name="Startup_ServicesHint" xml:space="preserve"><value>各服务的启动类型和用途位于“服务和任务”页面。</value></data>
+  <data name="Startup_TasksHint" xml:space="preserve"><value>所有计划任务（不仅限于这些）均位于“服务和任务”页面。</value></data>
+  <data name="Startup_ServicesLink" xml:space="preserve"><value>打开“服务和任务”</value></data>
+  <data name="Startup_Groups" xml:space="preserve"><value>启动组</value></data>
+  <data name="Startup_TabTasks" xml:space="preserve"><value>其他计划任务</value></data>
+  <data name="Startup_TabServices" xml:space="preserve"><value>服务</value></data>
+  <data name="Startup_TabDrivers" xml:space="preserve"><value>驱动程序</value></data>
+  <data name="Startup_TabAdvanced" xml:space="preserve"><value>高级</value></data>
+  <data name="Startup_AdvancedHint" xml:space="preserve"><value>Windows 和程序加载代码的其他位置，例如文件资源管理器加载项和登录时的安装步骤。大多数仅作展示：请在所属程序中进行更改。</value></data>
+  <data name="Startup_DriversHint" xml:space="preserve"><value>驱动程序仅作展示：如果某个驱动程序未加载，设备可能会停止工作或 Windows 可能无法启动。请在设备管理器或使用设备自带的安装程序更新或移除驱动程序。</value></data>
+  <data name="Startup_MoreOptions" xml:space="preserve"><value>更多选项</value></data>
+  <data name="Startup_MoreOptionsName" xml:space="preserve"><value>{0} 的更多选项</value></data>
+  <data name="Startup_More" xml:space="preserve"><value>更多</value></data>
+  <data name="Startup_PlainFolder" xml:space="preserve"><value>启动文件夹</value></data>
+  <data name="Startup_PlainTask" xml:space="preserve"><value>登录时的计划任务</value></data>
+  <data name="Startup_PlainTaskAtBoot" xml:space="preserve"><value>启动时的计划任务</value></data>
+  <data name="Startup_PlainPolicy" xml:space="preserve"><value>由组策略设置</value></data>
+  <data name="Startup_PlainRunOnce" xml:space="preserve"><value>仅运行一次</value></data>
+  <data name="Startup_CountSignInOne" xml:space="preserve"><value>1 个应用在登录时启动</value></data>
+  <data name="Startup_CountSignIn" xml:space="preserve"><value>{0} 个应用在登录时启动</value></data>
+  <data name="Startup_CountTasksOne" xml:space="preserve"><value>1 个其他程序的任务按其自身计划运行</value></data>
+  <data name="Startup_CountTasks" xml:space="preserve"><value>{0} 个其他程序的任务按其自身计划运行</value></data>
+  <data name="Startup_CountServicesOne" xml:space="preserve"><value>1 个服务随 Windows 启动</value></data>
+  <data name="Startup_CountServices" xml:space="preserve"><value>{0} 个服务随 Windows 启动</value></data>
+  <data name="Startup_CountDriversOne" xml:space="preserve"><value>1 个驱动程序随 Windows 加载</value></data>
+  <data name="Startup_CountDrivers" xml:space="preserve"><value>{0} 个驱动程序随 Windows 加载</value></data>
+  <data name="Startup_CountAdvancedOne" xml:space="preserve"><value>1 个条目位于其他代码加载位置</value></data>
+  <data name="Startup_CountAdvanced" xml:space="preserve"><value>{0} 个条目位于其他代码加载位置</value></data>
+  <data name="Startup_SummaryCount" xml:space="preserve"><value>{0}。</value></data>
+  <data name="Startup_SummaryCountOff" xml:space="preserve"><value>{0}（已关闭）。</value></data>
+  <data name="Startup_SummaryCountSomeOff" xml:space="preserve"><value>{0}，其中 {1} 个已关闭。</value></data>
+  <data name="Startup_OffOne" xml:space="preserve"><value>在全部 {0} 个中，有 1 个已关闭。</value></data>
+  <data name="Startup_Off" xml:space="preserve"><value>在全部 {1} 个中，有 {0} 个已关闭。</value></data>
+  <data name="Startup_AttentionOne" xml:space="preserve"><value>1 个需要注意。</value></data>
+  <data name="Startup_Attention" xml:space="preserve"><value>{0} 个需要注意。</value></data>
+  <data name="Startup_AttentionHelp" xml:space="preserve"><value>“需要注意”表示未签名、通过脚本启动或注册在非常规位置。这是值得检查的原因，本身并非恶意软件的标志：许多小型或旧款工具都未签名。你不认识的条目可以先关闭，需要时再重新开启。</value></data>
+  <data name="Startup_Showing" xml:space="preserve"><value>正在显示 {0}/{1}。</value></data>
+  <data name="Bench_StepOf" xml:space="preserve"><value>第 {0} 步，共 4 步</value></data>
+  <data name="Bench_StepLabelDone" xml:space="preserve"><value>完成</value></data>
+  <data name="Bench_PickGame" xml:space="preserve"><value>选择游戏</value></data>
+  <data name="Bench_RefreshGames" xml:space="preserve"><value>刷新游戏列表</value></data>
+  <data name="Advisor_CountPassed" xml:space="preserve"><value>{0} 项已通过</value></data>
+  <data name="Advisor_CountProblems" xml:space="preserve"><value>{0} 项存在问题</value></data>
+  <data name="Advisor_CountUnknown" xml:space="preserve"><value>{0} 项无法检查</value></data>
+  <data name="Advisor_CountNotes" xml:space="preserve"><value>{0} 项带有说明</value></data>
+  <data name="Debloat_OtherApps" xml:space="preserve"><value>这台电脑上的其他应用</value></data>
+  <data name="Dash_VerdictNone" xml:space="preserve"><value>未发现拖慢这台电脑的问题。</value></data>
+  <data name="Dash_VerdictOne" xml:space="preserve"><value>发现 1 个拖慢这台电脑的问题。</value></data>
+  <data name="Dash_VerdictMany" xml:space="preserve"><value>发现 {0} 个拖慢这台电脑的问题。</value></data>
+  <data name="Dash_VerdictManualOne" xml:space="preserve"><value>发现 1 个问题，位于“手动检查”下。</value></data>
+  <data name="Dash_VerdictManualMany" xml:space="preserve"><value>发现 {0} 个问题，位于“手动检查”下。</value></data>
+  <data name="Dash_VerdictPending" xml:space="preserve"><value>扫描正在读取这台电脑的信息。</value></data>
+  <data name="Dash_VerdictFailed" xml:space="preserve"><value>扫描未能完成。</value></data>
+  <data name="Details_NoPage" xml:space="preserve"><value>此检查项在当前版本中没有说明页面。</value></data>
+  <data name="Dash_Readiness" xml:space="preserve"><value>{0} 的就绪度：{1}/100，其中 100 表示未发现影响此配置方案的问题。已通过检查：{2}。</value></data>
+  <data name="Dash_ReadinessUnknown" xml:space="preserve"><value>{0} 的就绪度：{1}/100，其中 100 表示未发现影响此配置方案的问题。已通过检查：{2}，无法检查：{3}。</value></data>
+  <data name="Dash_ReadinessAgainst" xml:space="preserve"><value>{0} 的就绪度：{1}/100，其中 100 表示未发现影响此配置方案的问题；与该方案冲突的设置不计入在内。已通过检查：{2}。</value></data>
+  <data name="Dash_ReadinessAgainstUnknown" xml:space="preserve"><value>{0} 的就绪度：{1}/100，其中 100 表示未发现影响此配置方案的问题；与该方案冲突的设置不计入在内。已通过检查：{2}，无法检查：{3}。</value></data>
+  <data name="Dash_AdvisorLink" xml:space="preserve"><value>如需手动检查或更改：{0}</value></data>
+  <data name="Dash_VerdictNoneOneChange" xml:space="preserve"><value>未发现问题。仍有 1 项推荐更改可进一步优化。</value></data>
+  <data name="Dash_VerdictNoneChanges" xml:space="preserve"><value>未发现问题。仍有 {0} 项推荐更改可进一步优化。</value></data>
+  <data name="Dash_VerdictNoneOneAgainst" xml:space="preserve"><value>有 1 项设置与 {0} 配置方案冲突。无需其他修复。</value></data>
+  <data name="Dash_VerdictNoneAgainst" xml:space="preserve"><value>有 {1} 项设置与 {0} 配置方案冲突。无需其他修复。</value></data>
+  <data name="Dash_OtherResults" xml:space="preserve"><value>其他结果</value></data>
+  <data name="Work_Count" xml:space="preserve"><value>{0}/{1}</value></data>
+  <data name="Work_Stopping" xml:space="preserve"><value>将在当前步骤后停止</value></data>
+  <data name="Work_RestorePoint" xml:space="preserve"><value>正在创建还原点</value></data>
+  <data name="Work_Apply" xml:space="preserve"><value>正在应用更改</value></data>
+  <data name="Work_ApplyOne" xml:space="preserve"><value>正在应用一项更改</value></data>
+  <data name="Work_UndoOne" xml:space="preserve"><value>正在撤销一项更改</value></data>
+  <data name="Work_UndoAll" xml:space="preserve"><value>正在撤销所有更改</value></data>
+  <data name="Work_Cleanup" xml:space="preserve"><value>正在清理</value></data>
+  <data name="Work_Recycle" xml:space="preserve"><value>正在移至回收站</value></data>
+  <data name="Work_Uninstall" xml:space="preserve"><value>正在卸载程序</value></data>
+  <data name="Work_UpdateApps" xml:space="preserve"><value>正在更新应用</value></data>
+  <data name="Work_StorageScan" xml:space="preserve"><value>正在分析存储</value></data>
+  <data name="Work_Sfc" xml:space="preserve"><value>正在检查系统文件 (SFC)</value></data>
+  <data name="Work_DismScan" xml:space="preserve"><value>正在检查 Windows 映像 (DISM)</value></data>
+  <data name="Work_DismRestore" xml:space="preserve"><value>正在修复 Windows 映像 (DISM)</value></data>
+  <data name="Hint_TakesMinutes" xml:space="preserve"><value>可能需要几分钟</value></data>
+  <data name="Hint_TakesMinutesServicing" xml:space="preserve"><value>可能需要几分钟，Windows 安装更新期间耗时更长</value></data>
+  <data name="Hint_TakesMinutesServicingSentence" xml:space="preserve"><value>这可能需要几分钟，Windows 安装更新期间耗时更长。</value></data>
+  <data name="Hint_TakesMinutesSentence" xml:space="preserve"><value>这可能需要几分钟。</value></data>
+  <data name="Hint_TakesHalfHour" xml:space="preserve"><value>可能需要半小时或更长时间</value></data>
+  <data name="Badge_TipMinutes" xml:space="preserve"><value>开启或关闭此功能可能需要几分钟，Windows 安装更新期间耗时更长。顶部横幅会显示它仍在运行。</value></data>
+  <data name="Result_BatchStopped" xml:space="preserve"><value>已停止。已应用 {0} 项，失败 {1} 项，已跳过 {2} 项，未开始 {3} 项。</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>设置 Tunero</value></data>
+  <data name="Setup_Location" xml:space="preserve"><value>Tunero 当前从 {0} 运行。</value></data>
+  <data name="Setup_ProgramFiles" xml:space="preserve"><value>将 Tunero 放入 Program Files</value></data>
+  <data name="Setup_ProgramFilesHint" xml:space="preserve"><value>推荐。只有管理员才能更改该位置中的 Tunero，Windows 会将其列在“已安装的应用”中，且在 Windows 更新后重新应用更改的设置也需要它。{0} 中的副本将被移除。</value></data>
+  <data name="Setup_StartMenu" xml:space="preserve"><value>将 Tunero 添加到“开始”菜单</value></data>
+  <data name="Setup_StartMenuHint" xml:space="preserve"><value>之后 Windows 搜索即可找到 Tunero。你随时可以在“设置”中移除此条目。</value></data>
+  <data name="Setup_Install" xml:space="preserve"><value>安装</value></data>
+  <data name="Setup_RunHere" xml:space="preserve"><value>在此处运行</value></data>
+  <data name="Setup_Failed" xml:space="preserve"><value>未能安装 Tunero（{0}）。它将继续从此处运行。详细信息：{1}</value></data>
+  <data name="Setup_StepFolder" xml:space="preserve"><value>Program Files 中的文件夹</value></data>
+  <data name="Setup_StepCopy" xml:space="preserve"><value>复制 exe 文件</value></data>
+  <data name="Setup_StepCheck" xml:space="preserve"><value>副本的签名检查</value></data>
+  <data name="Setup_StepEntry" xml:space="preserve"><value>“已安装的应用”中的条目</value></data>
+  <data name="Setup_StepStart" xml:space="preserve"><value>启动已安装的副本</value></data>
+  <data name="Setup_Installed" xml:space="preserve"><value>Tunero 已安装在 {0}。</value></data>
+  <data name="Setup_OldCopyKept" xml:space="preserve"><value>Tunero 已安装在 {0}。未能移除下载的副本 {1}：你可以自行删除它。</value></data>
+  <data name="Settings_Install" xml:space="preserve"><value>安装到 Program Files</value></data>
+  <data name="Settings_InstallHint" xml:space="preserve"><value>将 Tunero 复制到 Program Files，并添加到“开始”菜单和“已安装的应用”。之后即可使用重新应用任务。</value></data>
+  <data name="Settings_InstallButton" xml:space="preserve"><value>开始设置</value></data>
+  <data name="Setup_Busy" xml:space="preserve"><value>请等待当前正在进行的更改、扫描或更新完成后再安装。</value></data>
+  <data name="Setup_StepStartMenu" xml:space="preserve"><value>“开始”菜单条目</value></data>
+  <data name="Uninstall_CloseFirst" xml:space="preserve"><value>Tunero 处于打开状态。请前往“设置 &gt; 卸载”进行卸载。</value></data>
+  <data name="Reapply_UserFolderManual" xml:space="preserve"><value>当 Tunero 位于只有管理员才能更改的文件夹（Program Files，或者为所有用户安装的 winget 或 Chocolatey 目录）中时可用：该任务无需询问即可使用管理员权限启动它。</value></data>
+  <data name="Nav_InstallMedia" xml:space="preserve"><value>Windows 安装介质</value></data>
+  <data name="Media_Title" xml:space="preserve"><value>Windows 安装介质</value></data>
+  <data name="Media_Intro" xml:space="preserve"><value>用于重装 Windows 或设置另一台电脑：为 U 盘构建 Windows 11 ISO，预装应用更少、跳过账户询问，并在首次登录时应用 Tunero 的配置方案。日常使用当前电脑不需要此功能。</value></data>
+  <data name="Media_SourceTitle" xml:space="preserve"><value>来源</value></data>
+  <data name="Media_UseDownload" xml:space="preserve"><value>从 Microsoft 下载最新的 Windows 11</value></data>
+  <data name="Media_UseDownloadHint" xml:space="preserve"><value>Tunero 会向 Microsoft 的介质目录查询最新版本，并在构建时从 Microsoft 服务器下载 Windows 映像（约 6 GB）。Tunero 会对照 Microsoft 的校验和 (SHA-256) 检查每个文件，因此可以发现损坏的下载。</value></data>
+  <data name="Media_CheckCatalog" xml:space="preserve"><value>检查最新版本</value></data>
+  <data name="Media_CatalogStep_search" xml:space="preserve"><value>搜索目录</value></data>
+  <data name="Media_CatalogStep_cab" xml:space="preserve"><value>下载目录</value></data>
+  <data name="Media_CatalogStep_unpack" xml:space="preserve"><value>解包目录</value></data>
+  <data name="Media_CatalogFound" xml:space="preserve"><value>Windows 11，内部版本 {0}，x64，下载 {1}</value></data>
+  <data name="Media_CatalogFailed" xml:space="preserve"><value>无法读取 Microsoft 目录（{0}）。请稍后重试，或使用你自己的 ISO 文件。</value></data>
+  <data name="Media_Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Media_UseIso" xml:space="preserve"><value>使用我的 ISO 文件</value></data>
+  <data name="Media_UseIsoHint" xml:space="preserve"><value>现有的适用于 x64 电脑的 Windows 11 ISO。Tunero 会复制它，原文件保持不变。</value></data>
+  <data name="Media_UseIsoDetail" xml:space="preserve"><value>Tunero 会先读取该 ISO 并显示其中包含的内容。其中的应答文件会被移除，并替换为本页中的选择；你的 ISO 向 Windows 添加的其他文件会保留。</value></data>
+  <data name="Media_PickIso" xml:space="preserve"><value>选择 ISO</value></data>
+  <data name="Media_IsoFiles" xml:space="preserve"><value>ISO 文件</value></data>
+  <data name="Media_X64Only" xml:space="preserve"><value>此电脑使用 ARM 处理器。Tunero 仅构建适用于 Intel 或 AMD 处理器的 x64 介质。</value></data>
+  <data name="Media_EditionTitle" xml:space="preserve"><value>版本</value></data>
+  <data name="Media_Edition" xml:space="preserve"><value>Windows 版本</value></data>
+  <data name="Media_EditionHint" xml:space="preserve"><value>你的产品密钥或数字许可证对应的版本。如果提供此电脑的版本，Tunero 会预先选中它，否则默认选择专业版。使用你自己的 ISO 时，你可以从其中包含的版本中选择。</value></data>
+  <data name="Media_Edition_Core" xml:space="preserve"><value>Windows 11 家庭版</value></data>
+  <data name="Media_Edition_CoreN" xml:space="preserve"><value>Windows 11 家庭版 N</value></data>
+  <data name="Media_Edition_Professional" xml:space="preserve"><value>Windows 11 专业版</value></data>
+  <data name="Media_Edition_ProfessionalN" xml:space="preserve"><value>Windows 11 专业版 N</value></data>
+  <data name="Media_Edition_Education" xml:space="preserve"><value>Windows 11 教育版</value></data>
+  <data name="Media_Edition_EducationN" xml:space="preserve"><value>Windows 11 教育版 N</value></data>
+  <data name="Media_Edition_ProfessionalEducation" xml:space="preserve"><value>Windows 11 专业教育版</value></data>
+  <data name="Media_Edition_ProfessionalEducationN" xml:space="preserve"><value>Windows 11 专业教育版 N</value></data>
+  <data name="Media_Edition_ProfessionalWorkstation" xml:space="preserve"><value>Windows 11 专业工作站版</value></data>
+  <data name="Media_Edition_ProfessionalWorkstationN" xml:space="preserve"><value>Windows 11 专业工作站版 N</value></data>
+  <data name="Media_ChangesTitle" xml:space="preserve"><value>更改</value></data>
+  <data name="Media_RemoveAppsTitle" xml:space="preserve"><value>移除预装应用</value></data>
+  <data name="Media_RemoveAppsText" xml:space="preserve"><value>勾选的应用将不会包含在映像中。Windows 或 Microsoft Store 之后可能会将部分应用重新安装回来。</value></data>
+  <data name="Media_RemoveAppsDetail" xml:space="preserve"><value>新电脑上的任何账户都不会获得你勾选的应用。新电脑联网后，Windows 或 Microsoft Store 可能会再次安装其中部分应用；Tunero 中的“移除应用”页面可以再次将它们移除。</value></data>
+  <data name="Media_AppsChosen" xml:space="preserve"><value>已选择 {0} / {1} 项</value></data>
+  <data name="Media_AppsGroupAll" xml:space="preserve"><value>全选：{0}</value></data>
+  <data name="Media_PartsTitle" xml:space="preserve"><value>移除可选 Windows 组件</value></data>
+  <data name="Media_PartsText" xml:space="preserve"><value>勾选的组件会在映像中被移除或关闭；你之后可以重新添加它们。</value></data>
+  <data name="Media_PartsDetail" xml:space="preserve"><value>安装后，大多数组件可通过命令 DISM /Add-Capability 恢复（它会从 Windows 更新下载），Recall 可通过 Enable-WindowsOptionalFeature 恢复。</value></data>
+  <data name="Media_PartsSummary" xml:space="preserve"><value>要移除的 Windows 组件：{0}</value></data>
+  <data name="Media_AppsFromDownload" xml:space="preserve"><value>列出 Microsoft 映像可能包含的所有应用：Tunero 目前尚不知道本次下载包含其中哪些应用。它会在构建时读取映像并跳过其中没有的应用，因此你在此处未勾选的应用在新电脑上也可能不存在。属于 Windows 一部分的应用（例如 Microsoft Store）永远不会列出且始终保留。</value></data>
+  <data name="Media_AppsReading" xml:space="preserve"><value>正在读取你的 ISO 中此版本包含的应用</value></data>
+  <data name="Media_AppsFromIso" xml:space="preserve"><value>你的 ISO 中此版本包含的应用：{0}。其中不包含的应用未列出。属于 Windows 一部分的应用（例如 Microsoft Store）永远不会列出且始终保留。</value></data>
+  <data name="Media_AppsIsoFailed" xml:space="preserve"><value>无法读取此版本的应用。列表显示 Microsoft 映像可能包含的内容；构建时会跳过你的 ISO 中没有的应用。</value></data>
+  <data name="Media_AppsIsoNotRead" xml:space="preserve"><value>读取你的 ISO 后，列表会显示其版本包含的应用。</value></data>
+  <data name="Media_AppStore" xml:space="preserve"><value>Microsoft Store 仍提供此应用。</value></data>
+  <data name="Media_AppNoStore" xml:space="preserve"><value>此应用无法重新安装。</value></data>
+  <data name="Media_SkipSetupTitle" xml:space="preserve"><value>跳过账户和设置问题</value></data>
+  <data name="Media_SkipSetupText" xml:space="preserve"><value>安装程序会使用你选择的名称创建一个本地管理员账户，并以最注重隐私的选项回答隐私问题。</value></data>
+  <data name="Media_SkipSetupDetail" xml:space="preserve"><value>ISO 中不会保存任何密码：Windows 会在下次登录时要求设置新密码。安装程序仍会显示产品密钥、许可条款和驱动器选择页面。</value></data>
+  <data name="Media_AccountName" xml:space="preserve"><value>账户名称</value></data>
+  <data name="Media_Region" xml:space="preserve"><value>区域格式</value></data>
+  <data name="Media_Keyboard" xml:space="preserve"><value>键盘</value></data>
+  <data name="Media_RegionNote" xml:space="preserve"><value>已根据此电脑预先选择区域格式和键盘。</value></data>
+  <data name="Media_NameEmpty" xml:space="preserve"><value>请输入账户名称。</value></data>
+  <data name="Media_NameTooLong" xml:space="preserve"><value>名称最多只能包含 20 个字符。</value></data>
+  <data name="Media_NameInvalid" xml:space="preserve"><value>名称不能以句点结尾，也不能包含以下任何字符：" / \ [ ] : ; | = , + * ? &lt; &gt; @ % &amp; ^</value></data>
+  <data name="Media_NameReserved" xml:space="preserve"><value>Windows 已将此名称用于某个账户或组。</value></data>
+  <data name="Media_NameNotAscii" xml:space="preserve"><value>Windows 安装程序无法创建名称中包含变音符号或重音字符的账户。例如，请写 Juergen 而不是 Jürgen。</value></data>
+  <data name="Media_ProfileTitle" xml:space="preserve"><value>应用 Tunero 配置方案</value></data>
+  <data name="Media_ProfileText" xml:space="preserve"><value>Tunero 会被复制到 ISO 中，并在首次登录时打开。它会扫描该电脑并应用配置方案的推荐项；在那里，每项更改都会列在 Tunero 的“更改记录”页面上，并且可以撤销。</value></data>
+  <data name="Media_Profile" xml:space="preserve"><value>配置方案</value></data>
+  <data name="Media_ProfileNeedsRelease" xml:space="preserve"><value>只有正式发布的 Tunero.exe 才能复制到 ISO 中。当前副本是开发版本。</value></data>
+  <data name="Media_UnsupportedTitle" xml:space="preserve"><value>允许不受支持的电脑</value></data>
+  <data name="Media_PreviewTag" xml:space="preserve"><value>尚未测试</value></data>
+  <data name="Media_PreviewTip" xml:space="preserve"><value>尚未在测试安装中验证。</value></data>
+  <data name="Media_UnsupportedText" xml:space="preserve"><value>安装程序会跳过 TPM 2.0、安全启动、处理器和内存检查。Microsoft 不保证此类电脑能获得更新，包括安全更新。</value></data>
+  <data name="Media_UnsupportedDetail" xml:space="preserve"><value>Tunero 会将安装程序为此读取的值添加到应答文件中。Microsoft 还表示此类电脑不会获得 Microsoft 的支持。Microsoft 未公开记录这些值。</value></data>
+  <data name="Media_CompressionTitle" xml:space="preserve"><value>安装映像</value></data>
+  <data name="Media_CompressionFaster" xml:space="preserve"><value>更快构建</value></data>
+  <data name="Media_CompressionFasterText" xml:space="preserve"><value>构建速度更快，生成的 ISO 更大 (install.wim)。</value></data>
+  <data name="Media_CompressionSmaller" xml:space="preserve"><value>更小 ISO</value></data>
+  <data name="Media_CompressionSmallerText" xml:space="preserve"><value>生成的 ISO 更小；构建耗时更长，且在运行时需要同时容纳两个映像的空间 (install.esd)。</value></data>
+  <data name="Media_UnsupportedSourceSupport" xml:space="preserve"><value>Microsoft：在不符合最低系统要求的设备上安装 Windows 11</value></data>
+  <data name="Media_UnsupportedSourceSpecs" xml:space="preserve"><value>Microsoft：Windows 11 规格和系统要求</value></data>
+  <data name="Media_EncryptionTitle" xml:space="preserve"><value>保持关闭设备加密</value></data>
+  <data name="Media_EncryptionText" xml:space="preserve"><value>使用此 ISO 安装的每台电脑都会保持关闭自动设备加密：任何取出硬盘的人都可以读取其中的数据。</value></data>
+  <data name="Media_EncryptionDetail" xml:space="preserve"><value>除非你开启 BitLocker，否则驱动器不会加密。Microsoft 建议在支持的电脑上保持开启设备加密。</value></data>
+  <data name="Media_EncryptionSource" xml:space="preserve"><value>Microsoft：BitLocker 概述，禁用设备加密</value></data>
+  <data name="Media_ReservedTitle" xml:space="preserve"><value>不使用保留存储</value></data>
+  <data name="Media_ReservedText" xml:space="preserve"><value>使用此 ISO 安装的电脑不会为更新预留空间，因此驱动器已满时更新可能会失败。</value></data>
+  <data name="Media_ReservedDetail" xml:space="preserve"><value>Microsoft 未公开记录此值，且尚未在测试安装中验证。</value></data>
+  <data name="Media_UpgradesTitle" xml:space="preserve"><value>允许在不受支持的电脑上进行后续升级</value></data>
+  <data name="Media_UpgradesText" xml:space="preserve"><value>使用此 ISO 安装的电脑可直接通过更新版本 ISO 中的 setup.exe 接受后续升级，而无需进行硬件检查。</value></data>
+  <data name="Media_UpgradesDetail" xml:space="preserve"><value>这对当前直接启动此 ISO 中 setup.exe 的电脑不起作用。Microsoft 已不再记录此值；Tunero 尚未对此进行测试。</value></data>
+  <data name="Media_Field_preventDeviceEncryption" xml:space="preserve"><value>保持关闭设备加密</value></data>
+  <data name="Media_Field_noReservedStorage" xml:space="preserve"><value>不使用保留存储</value></data>
+  <data name="Media_Field_allowUnsupportedUpgrades" xml:space="preserve"><value>允许在不受支持的电脑上进行后续升级</value></data>
+  <data name="Media_SettingsFailed" xml:space="preserve"><value>Tunero 无法将设置写入 Windows 映像。</value></data>
+  <data name="Media_BuildTitle" xml:space="preserve"><value>构建</value></data>
+  <data name="Media_Output" xml:space="preserve"><value>ISO 文件</value></data>
+  <data name="Media_PickOutput" xml:space="preserve"><value>更改</value></data>
+  <data name="Media_PickOutputName" xml:space="preserve"><value>更改 ISO 文件的保存位置</value></data>
+  <data name="Media_Needed" xml:space="preserve"><value>构建需要此驱动器上至少有 {0} 可用空间；当前有 {1} 可用。</value></data>
+  <data name="Media_NeededOnly" xml:space="preserve"><value>构建需要 ISO 文件所在驱动器上大约有 {0} 可用空间。</value></data>
+  <data name="Media_SecureBootNote" xml:space="preserve"><value>该 ISO 使用与 Microsoft 官方 Windows 11 ISO 相同的启动文件进行引导。</value></data>
+  <data name="Media_UpgradeNote" xml:space="preserve"><value>在 Windows 内启动时，此 ISO 上的 setup.exe 会像 Microsoft 的 ISO 一样升级 Windows，并可保留文件和应用。仅当电脑从该 ISO 或由其制作的 U 盘启动时，Tunero 为安装程序和首次登录设置的应答才会生效。</value></data>
+  <data name="Media_BuildButton" xml:space="preserve"><value>构建 ISO</value></data>
+  <data name="Media_Building" xml:space="preserve"><value>正在构建 Windows ISO</value></data>
+  <data name="Media_NeedsAdmin" xml:space="preserve"><value>构建安装介质需要管理员权限。</value></data>
+  <data name="Media_NeedsCatalog" xml:space="preserve"><value>请先检查最新版本，或选择你自己的 ISO 文件。</value></data>
+  <data name="Media_NoImage" xml:space="preserve"><value>Microsoft 目录中没有适用于此语言和版本的映像。</value></data>
+  <data name="Media_NeedsIso" xml:space="preserve"><value>请选择一个 ISO 文件。</value></data>
+  <data name="Media_NeedsRegion" xml:space="preserve"><value>请选择区域格式和键盘。</value></data>
+  <data name="Media_OpenFolder" xml:space="preserve"><value>在文件夹中显示</value></data>
+  <data name="Media_OpenLog" xml:space="preserve"><value>显示日志</value></data>
+  <data name="Media_Done" xml:space="preserve"><value>ISO 已就绪：{0} ({1})。</value></data>
+  <data name="Media_Failed" xml:space="preserve"><value>构建在“{0}”处停止：{1}</value></data>
+  <data name="Media_FailedBar" xml:space="preserve"><value>上次构建失败。</value></data>
+  <data name="Media_ShowFailure" xml:space="preserve"><value>查看原因</value></data>
+  <data name="Media_ErrorCode" xml:space="preserve"><value>错误代码：{0}。</value></data>
+  <data name="Media_LogAt" xml:space="preserve"><value>日志：{0}</value></data>
+  <data name="Media_FinishedTitle" xml:space="preserve"><value>ISO 已就绪</value></data>
+  <data name="Media_Sha256Hint" xml:space="preserve"><value>将文件复制到其他位置后，可将其与此值对比，以确认文件传输后未发生变化。</value></data>
+  <data name="Media_CopyHash" xml:space="preserve"><value>复制</value></data>
+  <data name="Media_NextStepTitle" xml:space="preserve"><value>下一步</value></data>
+  <data name="Media_NextStepVm" xml:space="preserve"><value>先从该 ISO 启动虚拟机进行试用。</value></data>
+  <data name="Media_NextStepVmLink" xml:space="preserve"><value>在 Hyper-V 中创建虚拟机</value></data>
+  <data name="Media_NextStepUsb" xml:space="preserve"><value>或者使用 Rufus 等工具将其写入容量大于该 ISO 的 U 盘。U 盘中的数据会被清空。</value></data>
+  <data name="Media_NextStepUsbRufus" xml:space="preserve"><value>Rufus</value></data>
+  <data name="Media_NextStepUsbMicrosoft" xml:space="preserve"><value>Microsoft：从 U 盘安装 Windows</value></data>
+  <data name="Media_ShowStage" xml:space="preserve"><value>显示阶段</value></data>
+  <data name="Media_FailedUnknown" xml:space="preserve"><value>发生意外错误。</value></data>
+  <data name="Media_FailedRequest" xml:space="preserve"><value>无法使用所选配置：{0}</value></data>
+  <data name="Media_Stopped" xml:space="preserve"><value>构建已停止。ISO 文件未被更改。</value></data>
+  <data name="Media_Stage_Catalog" xml:space="preserve"><value>目录</value></data>
+  <data name="Media_Stage_Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Media_Stage_Check" xml:space="preserve"><value>检查下载</value></data>
+  <data name="Media_Stage_Unpack" xml:space="preserve"><value>解包映像</value></data>
+  <data name="Media_Stage_Apps" xml:space="preserve"><value>移除应用</value></data>
+  <data name="Media_Stage_Parts" xml:space="preserve"><value>移除 Windows 组件</value></data>
+  <data name="Media_Stage_Settings" xml:space="preserve"><value>将设置写入映像</value></data>
+  <data name="Media_Stage_Shrink" xml:space="preserve"><value>清理映像</value></data>
+  <data name="Media_Stage_Compress" xml:space="preserve"><value>压缩映像</value></data>
+  <data name="Media_Stage_Files" xml:space="preserve"><value>添加安装文件</value></data>
+  <data name="Media_Stage_Iso" xml:space="preserve"><value>写入 ISO</value></data>
+  <data name="Media_Stage_Verify" xml:space="preserve"><value>检查 ISO</value></data>
+  <data name="Media_Stage_Cleanup" xml:space="preserve"><value>清理</value></data>
+  <data name="Media_CleanupRunning" xml:space="preserve"><value>正在先清理之前的构建。当前构建会等待其完成。</value></data>
+  <data name="Media_OutputInvalid" xml:space="preserve"><value>请在现有文件夹中选择一个 .iso 文件；它不能与源 ISO 相同。</value></data>
+  <data name="Media_OutputLink" xml:space="preserve"><value>输出文件夹或文件指向另一个位置（链接）。</value></data>
+  <data name="Media_OutputReadOnly" xml:space="preserve"><value>输出路径中的现有文件为只读。</value></data>
+  <data name="Media_OutputInUse" xml:space="preserve"><value>输出路径中的现有文件正在被其他程序打开，例如已在文件资源管理器中装载。请先在那里弹出，然后再试。</value></data>
+  <data name="Media_OutputNotLocal" xml:space="preserve"><value>ISO 文件必须位于此电脑的本地驱动器上，而不能位于网络驱动器或可移动驱动器上。</value></data>
+  <data name="Media_OutputMoveFailed" xml:space="preserve"><value>无法将完成的 ISO 移动到输出路径。</value></data>
+  <data name="Media_SourceMissing" xml:space="preserve"><value>你选择的 ISO 文件已不存在。</value></data>
+  <data name="Media_WorkFolderFailed" xml:space="preserve"><value>Tunero 无法在输出驱动器上创建受保护的工作文件夹。</value></data>
+  <data name="Media_NotEnoughSpace" xml:space="preserve"><value>输出驱动器上的可用空间不足。</value></data>
+  <data name="Media_NotWindows11" xml:space="preserve"><value>该映像不是 Windows 11 安装介质。</value></data>
+  <data name="Media_NotX64" xml:space="preserve"><value>该映像不适用于 x64 电脑。Tunero 仅构建 x64 介质。</value></data>
+  <data name="Media_NoUefiBoot" xml:space="preserve"><value>该介质没有 UEFI 启动文件。</value></data>
+  <data name="Media_EditionMissing" xml:space="preserve"><value>该映像不包含所选版本。</value></data>
+  <data name="Media_ImageCheckFailed" xml:space="preserve"><value>Windows 映像检查失败。</value></data>
+  <data name="Media_Unhealthy" xml:space="preserve"><value>DISM 报告 Windows 映像存在损坏；更改未保存。</value></data>
+  <data name="Media_FilesCheckFailed" xml:space="preserve"><value>写入介质的某个文件回读时与写入内容不一致。</value></data>
+  <data name="Media_BootImageAnswerFile" xml:space="preserve"><value>此 ISO 的启动映像会指示 Windows 安装程序使用其自带的应答文件。请使用未经修改的 Microsoft 官方 ISO。</value></data>
+  <data name="Media_IsoInUse" xml:space="preserve"><value>该 ISO 文件正在被其他程序打开，例如已在文件资源管理器中装载。请先在那里弹出，然后再试。</value></data>
+  <data name="Media_VerifyFailed" xml:space="preserve"><value>写入的 ISO 与准备好的文件不一致。</value></data>
+  <data name="Media_CloseTitle" xml:space="preserve"><value>停止构建？</value></data>
+  <data name="Media_CloseText" xml:space="preserve"><value>Tunero 正在构建安装介质。关闭会先停止构建并移除其工作文件；这可能需要一点时间。</value></data>
+  <data name="Media_CloseStop" xml:space="preserve"><value>停止并关闭</value></data>
+  <data name="Media_IsoFound" xml:space="preserve"><value>Windows 11，内部版本 {0}，{1}，{2}</value></data>
+  <data name="Media_ReadingIso" xml:space="preserve"><value>正在读取 ISO 文件。</value></data>
+  <data name="Media_Preparing" xml:space="preserve"><value>正在检查所选项。</value></data>
+  <data name="Media_IsoReadFailed" xml:space="preserve"><value>无法打开该 ISO 文件。请选择另一个文件，或检查文件是否已损坏。</value></data>
+  <data name="Media_CatalogStepUnknown" xml:space="preserve"><value>意外错误</value></data>
+  <data name="Media_Progress" xml:space="preserve"><value>{0}（已耗时 {1}）</value></data>
+  <data name="Media_StagesTitle" xml:space="preserve"><value>构建进度</value></data>
+  <data name="Media_StagesCount" xml:space="preserve"><value>第 {0} 阶段，共 {1} 阶段，{2}</value></data>
+  <data name="Media_StageStopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Media_StageNotRun" xml:space="preserve"><value>未运行</value></data>
+  <data name="Media_ResumeInvalid" xml:space="preserve"><value>已保存的构建不再适用：其所选项、文件或文件夹已更改，或者正被另一个 Tunero 实例使用。请丢弃它并重新构建。</value></data>
+  <data name="Media_ResumeDownloaded" xml:space="preserve"><value>有一个构建在下载完成后停止。点击“继续”将从该处接着进行，且需保持相同的所选项。已保存的构建占用了驱动器 {1} 上的 {0} 空间。</value></data>
+  <data name="Media_ResumeImageReady" xml:space="preserve"><value>有一个构建在 Windows 映像完成后停止。点击“继续”将从该处接着进行，且需保持相同的所选项。已保存的构建占用了驱动器 {1} 上的 {0} 空间。</value></data>
+  <data name="Media_ResumeButton" xml:space="preserve"><value>继续</value></data>
+  <data name="Media_DiscardButton" xml:space="preserve"><value>丢弃</value></data>
+  <data name="Media_StageSaved" xml:space="preserve"><value>来自已保存的构建</value></data>
+  <data name="Media_DiscardTitle" xml:space="preserve"><value>丢弃已保存的构建？</value></data>
+  <data name="Media_DiscardText" xml:space="preserve"><value>Tunero 将删除已保存的构建，并在驱动器 {1} 上释放 {0} 空间。之后的构建将从头开始。</value></data>
+  <data name="Media_DiscardFirstText" xml:space="preserve"><value>已保存的构建占用了驱动器 {1} 上的 {0} 空间。全新构建将从头开始，因此会先删除已保存的构建；选择“继续”则会从该构建接着进行。</value></data>
+  <data name="Media_DiscardAndBuild" xml:space="preserve"><value>丢弃并构建</value></data>
+  <data name="Media_DiscardFailed" xml:space="preserve"><value>暂时无法删除已保存的构建。请在下次启动 Tunero 后重试。</value></data>
+  <data name="Media_SavedBuildSize" xml:space="preserve"><value>已保存的构建占用了驱动器 {1} 上的 {0} 空间。</value></data>
+  <data name="Media_StageDone" xml:space="preserve"><value>完成</value></data>
+  <data name="Media_StageRunning" xml:space="preserve"><value>正在运行</value></data>
+  <data name="Media_StageFailed" xml:space="preserve"><value>失败</value></data>
+  <data name="Media_StageWaiting" xml:space="preserve"><value>等待中</value></data>
+  <data name="Media_AppsSummary" xml:space="preserve"><value>要移除的应用：{0}</value></data>
+  <data name="Media_SetupSummary" xml:space="preserve"><value>账户 {0}，格式 {1}</value></data>
+  <data name="Media_ChoicesButton" xml:space="preserve"><value>所选项</value></data>
+  <data name="Media_SaveChoices" xml:space="preserve"><value>保存所选项</value></data>
+  <data name="Media_LoadChoices" xml:space="preserve"><value>加载所选项</value></data>
+  <data name="Media_ResetChoices" xml:space="preserve"><value>重置为默认</value></data>
+  <data name="Media_ChoicesFiles" xml:space="preserve"><value>Tunero 安装介质所选项</value></data>
+  <data name="Media_SaveChoicesTitle" xml:space="preserve"><value>保存所选项：该文件包含账户名称和 ISO 文件路径</value></data>
+  <data name="Media_ChoicesSaved" xml:space="preserve"><value>所选项已保存到 {0}。</value></data>
+  <data name="Media_ChoicesSaveFailed" xml:space="preserve"><value>无法将所选项保存到 {0}。</value></data>
+  <data name="Media_ChoicesLoaded" xml:space="preserve"><value>已从 {0} 加载所选项。</value></data>
+  <data name="Media_ChoicesUnreadable" xml:space="preserve"><value>无法读取文件 {0}。</value></data>
+  <data name="Media_ChoicesNotRequest" xml:space="preserve"><value>未加载该文件，也未做任何更改。它不是 Tunero 安装介质所选项文件。</value></data>
+  <data name="Media_ChoicesRefused" xml:space="preserve"><value>未加载该文件，也未做任何更改。以下项存在问题：{0}。</value></data>
+  <data name="Media_ChoicesDropped" xml:space="preserve"><value>以下已保存的选项不再适用，将继续保持默认值：{0}。</value></data>
+  <data name="Media_IsoEditionGone" xml:space="preserve"><value>更改后的 ISO 文件不包含之前选择的版本 {0}。请在构建前检查所选版本。</value></data>
+  <data name="Media_ChoicesReset" xml:space="preserve"><value>所选项已恢复为默认值，已记住的选项已删除。</value></data>
+  <data name="Media_Field_appLanguage" xml:space="preserve"><value>应用语言</value></data>
+  <data name="Media_Field_theme" xml:space="preserve"><value>主题</value></data>
+  <data name="Media_Field_source" xml:space="preserve"><value>来源</value></data>
+  <data name="Media_Field_language" xml:space="preserve"><value>语言</value></data>
+  <data name="Media_Field_edition" xml:space="preserve"><value>版本</value></data>
+  <data name="Media_Field_removeApps" xml:space="preserve"><value>要移除的应用</value></data>
+  <data name="Media_Field_removeParts" xml:space="preserve"><value>要移除的 Windows 组件</value></data>
+  <data name="Media_Field_skipSetup" xml:space="preserve"><value>账户和安装设置问题</value></data>
+  <data name="Media_Field_profile" xml:space="preserve"><value>Tunero 配置方案</value></data>
+  <data name="Media_Field_allowUnsupported" xml:space="preserve"><value>允许不受支持的电脑</value></data>
+  <data name="Media_Field_output" xml:space="preserve"><value>ISO 文件</value></data>
+  <data name="Media_Field_installApps" xml:space="preserve"><value>要安装的应用</value></data>
+  <data name="Media_Field_removeUnreviewed" xml:space="preserve"><value>要移除的其他应用</value></data>
+  <data name="Media_Field_compression" xml:space="preserve"><value>安装映像</value></data>
+  <data name="Media_IsoFacts" xml:space="preserve"><value>Windows，内部版本 {0}，{1}，{2}</value></data>
+  <data name="Media_SetupSummaryNoName" xml:space="preserve"><value>尚未设置账户名称，格式 {0}</value></data>
+  <data name="Media_SetupSummaryNoRegion" xml:space="preserve"><value>账户 {0}</value></data>
+  <data name="Media_SetupSummaryNothing" xml:space="preserve"><value>尚未设置账户名称</value></data>
+  <data name="Media_FirstSignInTitle" xml:space="preserve"><value>正在使用“{0}”配置方案设置此电脑</value></data>
+  <data name="Media_FirstSignInDone" xml:space="preserve"><value>Tunero 已使用“{0}”配置方案设置此电脑。已应用：{1}。失败：{2}。未应用：{3}（需要单独确认的更改位于“概览”页面）。每项更改都可在此撤销。由于这是全新安装的 Windows，未创建还原点。</value></data>
+  <data name="Media_FirstSignInNoProfile" xml:space="preserve"><value>为安装介质选择的配置方案“{0}”在此电脑上不可用，因此 Tunero 未做任何更改。请在“概览”中选择一个配置方案并在该处应用其推荐设置。</value></data>
+  <data name="Media_FirstSignInScanFailed" xml:space="preserve"><value>扫描此电脑失败，因此 Tunero 未做任何更改。请重新扫描，然后在“概览”中应用推荐设置。</value></data>
+  <data name="Media_FirstSignInBusy" xml:space="preserve"><value>当时有另一项更改正在运行，因此 Tunero 在此次首次登录时未做任何更改。待其完成后，请在“概览”中使用“应用推荐设置”。</value></data>
+  <data name="Media_FirstSignInError" xml:space="preserve"><value>使用“{0}”配置方案设置此电脑时出错并停止：{1}。此前所做的更改列在此处，每项都可撤销。请在“概览”中使用“应用推荐设置”来应用其余项。</value></data>
+  <data name="Apps_UpdateAllRuns" xml:space="preserve"><value>将按顺序依次运行：{0}。</value></data>
+  <data name="Apps_UpdateAllWinget" xml:space="preserve"><value>winget 会更新其源中有新版本的每个程序，不会逐个询问。为整台电脑安装的程序在此处更新；仅为你的账户安装的程序会在独立的 winget 窗口中更新。</value></data>
+  <data name="Apps_UpdateAllChoco" xml:space="preserve"><value>Chocolatey 会在此处以管理员权限更新所有过时的包。Tunero 本身除外：它通过“设置”中的“立即更新”进行更新。</value></data>
+  <data name="Apps_UpdateAllScoop" xml:space="preserve"><value>Scoop 会在独立窗口中先更新自身，再更新每个应用，无需管理员权限。</value></data>
+  <data name="Apps_UpdateAllStore" xml:space="preserve"><value>Microsoft Store 将打开其更新页面；请在那里选择“获取更新”。</value></data>
+  <data name="Apps_UpdateAllRestart" xml:space="preserve"><value>当前打开的程序可能需要重启。</value></data>
+  <data name="Apps_ChocoDone" xml:space="preserve"><value>Chocolatey 已完成更新。</value></data>
+  <data name="Apps_ChocoUpdateFailed" xml:space="preserve"><value>Chocolatey 更新失败（代码 {0}）。</value></data>
+  <data name="Apps_ScoopStarted" xml:space="preserve"><value>Scoop 正在独立窗口中以你的账户身份进行更新。</value></data>
+  <data name="Apps_ScoopNotStarted" xml:space="preserve"><value>无法启动 Scoop。请在终端中运行 scoop update *。</value></data>
+  <data name="Apps_ScoopWindowDone" xml:space="preserve"><value>Scoop 已完成。按 Enter 键关闭此窗口。</value></data>
+  <data name="Apps_StoreOpened" xml:space="preserve"><value>Microsoft Store 已显示其更新页面：请在那里选择“获取更新”。</value></data>
+  <data name="Apps_StoreNotOpened" xml:space="preserve"><value>无法打开 Microsoft Store。</value></data>
+  <data name="Apps_ManagersTitle" xml:space="preserve"><value>包管理器</value></data>
+  <data name="Apps_ManagersHint" xml:space="preserve"><value>“更新全部应用”会按顺序运行标记为“已包含”的包管理器，然后打开 Microsoft Store 的更新页面。每个包管理器都会从各自的数据源下载。</value></data>
+  <data name="Apps_ManagerVersion" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="Apps_ManagerIncluded" xml:space="preserve"><value>已包含</value></data>
+  <data name="Apps_ManagerExcluded" xml:space="preserve"><value>未包含</value></data>
+  <data name="Apps_HowWinget" xml:space="preserve"><value>为整台电脑安装的程序在 Tunero 内更新，为你的账户安装的程序在独立窗口中更新。</value></data>
+  <data name="Apps_HowWingetUser" xml:space="preserve"><value>在独立窗口中更新为你的账户安装的程序。</value></data>
+  <data name="Apps_HowChoco" xml:space="preserve"><value>在 Tunero 内以管理员权限更新所有过时的包。</value></data>
+  <data name="Apps_HowChocoUntrusted" xml:space="preserve"><value>其文件夹或它加载脚本的文件夹无需管理员权限即可被更改，因此 Tunero 不会以管理员权限运行它。如果你信任它，请在终端中自行运行 choco upgrade all。</value></data>
+  <data name="Apps_HowScoop" xml:space="preserve"><value>在独立窗口中更新自身及其应用，无需管理员权限。</value></data>
+  <data name="Apps_HowStore" xml:space="preserve"><value>打开 Microsoft Store 的更新页面；请在那里选择“获取更新”。</value></data>
+  <data name="Apps_DevToolsTitle" xml:space="preserve"><value>开发工具</value></data>
+  <data name="Apps_DevToolsHint" xml:space="preserve"><value>Tunero 不会运行这些命令。请复制命令并在你自己的终端中运行。</value></data>
+  <data name="Apps_DevNpm" xml:space="preserve"><value>在主版本范围内更新全局 npm 包。如需升级到新的主版本，请使用 npm install -g 加上包名。</value></data>
+  <data name="Apps_DevPip" xml:space="preserve"><value>列出有新版本的 Python 包。使用 pip install --upgrade 加上包名来更新你想更新的包。</value></data>
+  <data name="Apps_DevDotnet" xml:space="preserve"><value>将每个全局 .NET 工具更新到最新版本。</value></data>
+  <data name="Apps_DevCargoUpdate" xml:space="preserve"><value>更新每个有新版本的已安装 crate（cargo-update）。</value></data>
+  <data name="Apps_DevCargo" xml:space="preserve"><value>当存在新版本时，从 crates.io 重新安装每个 crate；已是最新版本的 crate 保持不变。</value></data>
+  <data name="Apps_CopyCommand" xml:space="preserve"><value>复制</value></data>
+  <data name="Apps_CopyCommandName" xml:space="preserve"><value>复制 {0} 的命令</value></data>
+  <data name="Apps_Copied" xml:space="preserve"><value>已复制</value></data>
+  <data name="Apps_ChocoCheck" xml:space="preserve"><value>检查 Chocolatey 更新</value></data>
+  <data name="Apps_ChocoChecking" xml:space="preserve"><value>正在向 Chocolatey 查询更新</value></data>
+  <data name="Apps_ChocoNone" xml:space="preserve"><value>Chocolatey：所有包均为最新版本。</value></data>
+  <data name="Apps_ChocoCount" xml:space="preserve"><value>来自 Chocolatey 的更新：{0}</value></data>
+  <data name="Apps_ChocoCheckFailed" xml:space="preserve"><value>Chocolatey 无法检查更新。</value></data>
+  <data name="Apps_ChocoMeta" xml:space="preserve"><value>Chocolatey，{0} 至 {1}</value></data>
+  <data name="Apps_UpdateAllWingetMachine" xml:space="preserve"><value>winget 会在此处直接更新所有为整台电脑安装且其源中有新版本的程序，不会逐个询问。</value></data>
+  <data name="Apps_UpdateAllWingetUser" xml:space="preserve"><value>winget 会在独立窗口中更新为你的账户安装的程序。</value></data>
+  <data name="Apps_HowWingetMachine" xml:space="preserve"><value>在 Tunero 内更新为整台电脑安装的程序。</value></data>
+  <data name="Apps_ChocoTimeout" xml:space="preserve"><value>Chocolatey 在 2 分钟内未响应。请稍后重试。</value></data>
+  <data name="Apps_DevInCommandPrompt" xml:space="preserve"><value>请在命令提示符中运行。</value></data>
+  <data name="Apps_ManagerOpensPage" xml:space="preserve"><value>打开其页面</value></data>
+  <data name="Apps_PythonVersion" xml:space="preserve"><value>Python {0}</value></data>
+  <data name="Apps_ManagersSummary" xml:space="preserve"><value>{0}；开发工具：{1}</value></data>
+  <data name="Apps_DevToolsSummary" xml:space="preserve"><value>开发工具：{0}</value></data>
+  <data name="Apps_HowChocoTooOld" xml:space="preserve"><value>此版本低于 2.1.0。Tunero 仅在忽略下载缓存的情况下运行 Chocolatey（该选项自 2.1.0 起提供），因为用户可能会向该缓存添加文件。请在管理员终端中运行 choco upgrade chocolatey 更新 Chocolatey。</value></data>
+  <data name="Apps_ManagersHintNoStore" xml:space="preserve"><value>“更新全部应用”会按顺序运行标记为“已包含”的包管理器。每个包管理器都会从各自的数据源下载。</value></data>
+  <data name="Media_InstallTitle" xml:space="preserve"><value>安装应用</value></data>
+  <data name="Media_InstallText" xml:space="preserve"><value>首次登录且应用配置方案后，Tunero 会通过 winget 安装你勾选的应用，列表与“安装与更新”中的相同。仅针对单个账户安装的应用（如 Discord 或 Spotify）将安装到首次登录的账户中。届时新电脑需要联网；无法安装的应用会在结果中列出，你可稍后在“安装与更新”中进行安装。</value></data>
+  <data name="Media_InstallNeedsProfile" xml:space="preserve"><value>需要在 ISO 中包含 Tunero：请开启上方的配置方案。</value></data>
+  <data name="Media_InstallSummary" xml:space="preserve"><value>要安装的应用：{0}</value></data>
+  <data name="Media_ExpertTitle" xml:space="preserve"><value>专家选项</value></data>
+  <data name="Media_ExpertText" xml:space="preserve"><value>面向清楚自身操作影响的用户提供的更改选项。每一项都可能导致新电脑缺少所需组件。</value></data>
+  <data name="Media_UnreviewedTitle" xml:space="preserve"><value>移除未经审核的应用</value></data>
+  <data name="Media_UnreviewedText" xml:space="preserve"><value>你的 ISO 版本中包含的、超出已审核列表的其他应用。尚未核查其用途：请仅移除你了解的应用。</value></data>
+  <data name="Media_UnreviewedDetail" xml:space="preserve"><value>某些程序或设备可能需要其中某个应用。Windows 组件以及游戏和 Microsoft Store 所需的项目绝不会在此列出。</value></data>
+  <data name="Media_UnreviewedRow" xml:space="preserve"><value>未经审核：尚未核查此应用的用途。</value></data>
+  <data name="Media_UnreviewedDownload" xml:space="preserve"><value>仅适用于你自己的 ISO：Tunero 仅在构建过程中读取下载映像中的应用。</value></data>
+  <data name="Media_UnreviewedOnlyIso" xml:space="preserve"><value>仅适用于你自己的 ISO</value></data>
+  <data name="Media_UnreviewedNone" xml:space="preserve"><value>你的 ISO 版本中没有超出已审核列表的应用。</value></data>
+  <data name="Media_UnreviewedFound" xml:space="preserve"><value>你的 ISO 版本中超出已审核列表的应用：{0}</value></data>
+  <data name="Media_FirstSignInInstalling" xml:space="preserve"><value>正在安装 {0}</value></data>
+  <data name="Media_FirstSignInAppsDone" xml:space="preserve"><value>已安装的应用：{0}。</value></data>
+  <data name="Media_FirstSignInAppsMissing" xml:space="preserve"><value>未安装：{0}。待电脑联网后，可在“安装与更新”中安装它们。</value></data>
+  <data name="Media_AppsFromDownloadMeasured" xml:space="preserve"><value>此下载映像版本包含的应用：{0}。未包含的应用不会列出。属于 Windows 组件的应用（如 Microsoft Store）绝不会列出，且始终保留。</value></data>
+  <data name="Media_UnreviewedNoneDownload" xml:space="preserve"><value>Microsoft 提供的此版本映像中没有超出已审核列表的应用：此项适用于你自己的 ISO，例如电脑制造商提供的 ISO。</value></data>
+  <data name="Media_Summary_Edition" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Media_Summary_Language" xml:space="preserve"><value>语言 {0}</value></data>
+  <data name="Media_Summary_Apps" xml:space="preserve"><value>要移除的应用：{0}</value></data>
+  <data name="Media_Summary_Unreviewed" xml:space="preserve"><value>要移除的未经审核应用：{0}</value></data>
+  <data name="Media_Summary_Account" xml:space="preserve"><value>账户 {0}</value></data>
+  <data name="Media_Summary_Profile" xml:space="preserve"><value>配置方案 {0}</value></data>
+  <data name="Media_Summary_Parts" xml:space="preserve"><value>要移除的 Windows 组件：{0}</value></data>
+  <data name="Media_Summary_Install" xml:space="preserve"><value>要安装的应用：{0}</value></data>
+  <data name="Media_Summary_Smaller" xml:space="preserve"><value>精简体积的 ISO</value></data>
+  <data name="Media_Summary_Unsupported" xml:space="preserve"><value>允许不受支持的电脑</value></data>
+  <data name="Media_Summary_Upgrades" xml:space="preserve"><value>允许在不受支持的电脑上进行后续升级</value></data>
+  <data name="Media_Summary_Encryption" xml:space="preserve"><value>保持关闭设备加密</value></data>
+  <data name="Media_Summary_Reserved" xml:space="preserve"><value>无保留存储空间</value></data>
+  <data name="Media_Review_Title" xml:space="preserve"><value>构建此 ISO？</value></data>
+  <data name="Media_Review_Summary" xml:space="preserve"><value>来源：{0}。输出文件：{1}</value></data>
+  <data name="Media_Review_SourceDownload" xml:space="preserve"><value>从 Microsoft 下载</value></data>
+  <data name="Media_Review_Warning" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="Media_Review_AppsGroup" xml:space="preserve"><value>移除应用：{0}</value></data>
+  <data name="Media_Review_AppsOther" xml:space="preserve"><value>其他应用</value></data>
+  <data name="Media_Review_Footer" xml:space="preserve"><value>在你选择“构建 ISO”之前，不会开始构建。</value></data>
+  <data name="Debloat_ReinstallName" xml:space="preserve"><value>重新安装 {0}</value></data>
+  <data name="Prio_RemoveName" xml:space="preserve"><value>移除 {0} 的规则</value></data>
+  <data name="Changes_UndoName" xml:space="preserve"><value>撤销 {0}</value></data>
+  <data name="Changes_ApplyAgainName" xml:space="preserve"><value>重新应用 {0}</value></data>
+  <data name="Common_DetailsName" xml:space="preserve"><value>{0} 的详细信息</value></data>
+  <data name="Common_OptionsFor" xml:space="preserve"><value>{0} 的选项</value></data>
+  <data name="Export_LinkedFolder" xml:space="preserve"><value>{0} 是通过链接（联接点或符号链接）访问的，因此 Tunero 不会保存到该位置：程序可能曾在此处放置了链接。请选择它指向的目标文件夹或其他文件夹。</value></data>
+</root>

@@ -220,8 +220,9 @@ public static class Program
     private static string Text(string key)
     {
         var resources = new ResourceManager("Optimizer.App.Resources.Strings", typeof(Program).Assembly);
-        var german = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de";
-        return resources.GetString(key, new System.Globalization.CultureInfo(german ? "de" : "en")) ?? key;
+        var two = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var name = two == "de" ? "de" : two == "zh" ? "zh-Hans" : "en";
+        return resources.GetString(key, new System.Globalization.CultureInfo(name)) ?? key;
     }
 
     private static void ShowError(string text) => MessageBoxW(IntPtr.Zero, text, "Tunero", 0x10 /* MB_ICONERROR */);

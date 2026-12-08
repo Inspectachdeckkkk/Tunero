@@ -27,7 +27,7 @@ public sealed class Loc : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
     public event EventHandler? LanguageChanged;
 
-    /// <summary>"en" or "de": also the language of the explanation pages.</summary>
+    /// <summary>"en", "de" or "zh": also the language of the explanation pages.</summary>
     public string Language => _culture.TwoLetterISOLanguageName;
 
     public string this[string key] => Resources.GetString(key, _culture) ?? key;
@@ -50,7 +50,12 @@ public sealed class Loc : INotifyPropertyChanged
         LanguageChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    private static CultureInfo Pick(string language) => language == "de" ? new CultureInfo("de") : new CultureInfo("en");
+    private static CultureInfo Pick(string language) => language switch
+    {
+        "de" => new CultureInfo("de"),
+        "zh" => new CultureInfo("zh-Hans"),
+        _ => new CultureInfo("en"),
+    };
 }
 
 /// <summary>

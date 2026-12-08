@@ -16,7 +16,7 @@ public partial class SettingsPage : UserControl
             _loading = true;
             var theme = (Application.Current as App)?.ThemeSetting ?? "System";
             ThemeBox.SelectedIndex = theme switch { "Light" => 1, "Dark" => 2, _ => 0 };
-            LanguageBox.SelectedIndex = Services.Loc.Instance.Language == "de" ? 1 : 0;
+            LanguageBox.SelectedIndex = Services.Loc.Instance.Language switch { "de" => 1, "zh" => 2, _ => 0 };
             _loading = false;
         };
     }

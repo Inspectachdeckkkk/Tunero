@@ -46,13 +46,13 @@ public static class FirstSignIn
     public static string Serialize(FirstSignInFile f) => JsonSerializer.Serialize(f, Json);
 
     /// <summary>
-    /// A known profile id, language en or de, theme System, Dark or Light, and apps (if any) that the page offers, each
+    /// A known profile id, language en, de or zh, theme System, Dark or Light, and apps (if any) that the page offers, each
     /// once: what <see cref="Read"/> accepts.
     /// </summary>
     public static bool IsValid(FirstSignInFile file) =>
         file.Profile is not null && file.Language is not null && file.Theme is not null
         && CatalogData.Current.Profiles.Profiles.Any(p => p.Id == file.Profile)
-        && (file.Language is "en" or "de")
+        && (file.Language is "en" or "de" or "zh")
         && (file.Theme is "System" or "Dark" or "Light")
         && (file.Apps is null || ValidApps(file.Apps));
 

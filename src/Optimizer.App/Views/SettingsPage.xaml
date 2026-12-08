@@ -21,6 +21,7 @@
                 <ComboBox x:Name="LanguageBox" MinWidth="200" SelectionChanged="Language_Changed" AutomationProperties.Name="{l:Tr Settings_Language}">
                     <ComboBoxItem Content="{l:Tr Lang_En}" Tag="en" />
                     <ComboBoxItem Content="{l:Tr Lang_De}" Tag="de" />
+                    <ComboBoxItem Content="{l:Tr Lang_Zh}" Tag="zh" />
                 </ComboBox>
             </ui:CardControl>
             <ui:CardControl Padding="{StaticResource CardPadding}" Margin="{StaticResource CardRowMargin}">

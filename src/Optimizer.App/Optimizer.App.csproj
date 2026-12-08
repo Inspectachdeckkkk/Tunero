@@ -19,7 +19,7 @@
          release version. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;de;zh-Hans</SatelliteResourceLanguages>
     <!-- Release: always elevated. Debug: asInvoker so the scanner can be run without UAC during development. -->
     <ApplicationManifest Condition="'$(Configuration)' == 'Release'">app.manifest</ApplicationManifest>
     <ApplicationManifest Condition="'$(Configuration)' != 'Release'">app.debug.manifest</ApplicationManifest>

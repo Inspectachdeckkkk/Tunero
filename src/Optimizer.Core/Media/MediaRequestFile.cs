@@ -33,7 +33,7 @@ public sealed record MediaDroppedValue(string Field, string? Item = null);
 /// { "source": "download" or "C:\\path\\Win11.iso", "language": "de-de" (download only), "edition": "Professional",
 ///   "removeApps": "consumer" or ["Microsoft.BingNews", ...], "skipSetup": { "accountName": "Anna", "region": "de-AT",
 ///   "keyboard": "0407:00000407" } or null, "profile": "gaming" or null, "allowUnsupported": false, "output": "C:\\out\\Win11.iso",
-///   optional: "appLanguage": "en" or "de", "theme": "System", "Light" or "Dark" (absent or null: the app's),
+///   optional: "appLanguage": "en", "de" or "zh", "theme": "System", "Light" or "Dark" (absent or null: the app's),
 ///   "installApps": ["Mozilla.Firefox", ...] (app catalog ids, needs a profile), "removeUnreviewed": ["Contoso.App", ...],
 ///   "removeParts": ["wordpad", "recall", ...] (mediaparts.json ids; none by default),
 ///   "compression": "wim" (default, faster build) or "recovery" (install.esd, smaller ISO, longer build),
@@ -89,7 +89,7 @@ public sealed record MediaRequestFile(
     public static IReadOnlyList<string> FieldNames => Fields;
 
     private static readonly string[] Fields = ["source", "language", "edition", "removeApps", "skipSetup", "profile", "allowUnsupported", "output", "appLanguage", "theme", "installApps", "removeUnreviewed", "removeParts", "compression", "preventDeviceEncryption", "noReservedStorage", "allowUnsupportedUpgrades"];
-    private static readonly string[] AppLanguages = ["en", "de"];
+    private static readonly string[] AppLanguages = ["en", "de", "zh"];
     private static readonly string[] Themes = ["System", "Light", "Dark"];
     private static readonly string[] SetupFields = ["accountName", "region", "keyboard"];
 

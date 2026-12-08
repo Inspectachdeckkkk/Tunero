@@ -62,6 +62,7 @@
   <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
   <data name="Lang_En" xml:space="preserve"><value>English</value></data>
   <data name="Lang_De" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="Lang_Zh" xml:space="preserve"><value>简体中文</value></data>
   <data name="Impact_Critical" xml:space="preserve"><value>Critical</value></data>
   <data name="Dash_Title" xml:space="preserve"><value>Overview</value></data>
   <data name="Theme_System" xml:space="preserve"><value>System</value></data>

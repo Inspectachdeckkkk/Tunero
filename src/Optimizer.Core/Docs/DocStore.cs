@@ -21,20 +21,22 @@ public static class DocHeadings
     {
         ["en"] = ["Summary", "Why it matters", "How we detected it", "How to fix", "How to check the fix"],
         ["de"] = ["Zusammenfassung", "Warum das wichtig ist", "Wie wir es erkennen", "So behebst du es", "So prüfst du die Behebung"],
+        ["zh"] = ["摘要", "为什么重要", "我们如何检测", "如何修复", "如何验证修复"],
     };
 
-    public static readonly IReadOnlyDictionary<string, string> Sources = new Dictionary<string, string> { ["en"] = "Sources", ["de"] = "Quellen" };
+    public static readonly IReadOnlyDictionary<string, string> Sources = new Dictionary<string, string> { ["en"] = "Sources", ["de"] = "Quellen", ["zh"] = "来源" };
 
-    public static readonly IReadOnlyDictionary<string, string> Generated = new Dictionary<string, string> { ["en"] = "What we found", ["de"] = "Was wir gefunden haben" };
+    public static readonly IReadOnlyDictionary<string, string> Generated = new Dictionary<string, string> { ["en"] = "What we found", ["de"] = "Was wir gefunden haben", ["zh"] = "检测到的情况" };
 
     public static readonly IReadOnlyDictionary<string, string[]> TweakRequired = new Dictionary<string, string[]>
     {
         ["en"] = ["Summary", "How it works", "Why it can help", "Evidence", "Trade-offs & risks", "When not to use it"],
         ["de"] = ["Zusammenfassung", "So funktioniert es", "Warum es helfen kann", "Belege", "Nachteile & Risiken", "Wann du es nicht nutzen solltest"],
+        ["zh"] = ["摘要", "工作原理", "为什么可能有帮助", "依据", "权衡与风险", "何时不应使用"],
     };
 
-    public static readonly IReadOnlyDictionary<string, string> GeneratedChanges = new Dictionary<string, string> { ["en"] = "What changes", ["de"] = "Was sich ändert" };
-    public static readonly IReadOnlyDictionary<string, string> GeneratedUndo = new Dictionary<string, string> { ["en"] = "Undo", ["de"] = "Rückgängig machen" };
+    public static readonly IReadOnlyDictionary<string, string> GeneratedChanges = new Dictionary<string, string> { ["en"] = "What changes", ["de"] = "Was sich ändert", ["zh"] = "将要更改的内容" };
+    public static readonly IReadOnlyDictionary<string, string> GeneratedUndo = new Dictionary<string, string> { ["en"] = "Undo", ["de"] = "Rückgängig machen", ["zh"] = "撤销" };
 
     public static string Summary(string lang) => FindingRequired[lang][0];
 }
