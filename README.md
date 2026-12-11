@@ -4,6 +4,17 @@
 
 **Built to be the only PC optimizer you need on Windows 11.**
 
+> **简体中文汉化版说明 (Unofficial Simplified Chinese Fork)**
+>
+> 本仓库是 [jozuern/Tunero](https://github.com/jozuern/Tunero) 的非官方**简体中文 (`zh-Hans`) 汉化分支**，沿用上游 **GPL-3.0-only** 开源协议独立维护。已完整汉化全部界面文案、动态标签、应用/服务目录描述以及 307 篇检测与优化说明文档。
+>
+> - **下载汉化版**：前往本仓库 [Releases](https://github.com/Inspectachdeckkkk/Tunero/releases) 下载单文件版程序（中文版 Windows 启动即默认简体中文；也可在 **设置 > 语言 > 简体中文** 切换，或通过命令行参数 `--lang zh` 启动）。
+> - **使用提醒**：本分支自行编译的可执行文件不包含上游作者的代码签名，首次运行可能触发 Windows SmartScreen 提示，且需要管理员权限；请保持设置里的**自动检查更新**关闭（默认关闭），否则在线更新会将汉化版替换为无中文的官方原版。
+> - **从源码编译**：安装 .NET 10 SDK (`10.0.404` 或更高补丁版) 后执行 `dotnet publish src/Optimizer.App -p:PublishProfile=SingleFile`，生成文件位于 `artifacts\publish\Tunero.exe`。
+> - **英文原版与官方站点**：下方为上游原版英文说明；官方最新签名版请访问 [jozuern/Tunero](https://github.com/jozuern/Tunero) 或 [tunero.dev](https://tunero.dev)。
+
+---
+
 **Website: [tunero.dev](https://tunero.dev)**, in English and German: a demo PC to try the scan and the fixes on, how every tweak rates for games, every check the scan runs, the download and why you can trust it.
 
 Tunero finds what really costs your games frame rate, fixes what it can and tells you how to fix the rest. It brings the useful settings of the popular tweak tools, debloat scripts and system utilities into one app (privacy, debloat, cleanup, startup, services, Windows Update) and leaves out the placebo. Every finding and every change comes with an explanation and sources, and every setting it changes is backed up first and can be undone. Gaming first, with profiles for laptops, battery, office, quiet and older PCs. One exe for Windows 11 25H2 or newer (x64), in English and German.
