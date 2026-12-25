@@ -70,6 +70,27 @@ public sealed class OverviewTweaksRowsTests
     }
 
     /// <summary>
+    /// "Set back to Windows default" only for a setting made outside the app whose every value has a sourced default: one
+    /// the app made has Undo, and a tweak without defaults has nothing to write.
+    /// </summary>
+    [Fact]
+    public void OnlyASettingMadeOutsideWithDefaultsOffersTheWindowsDefault()
+    {
+        var withDefaults = TweakCatalog.Current.Tweaks.First(t => WindowsDefaults.Offers(t));
+        var without = TweakCatalog.Current.Tweaks.First(t => !t.Hidden && !WindowsDefaults.Offers(t));
+        TweakItemViewModel Row(TweakDefinition t, TweakState state, bool backup) =>
+            new(new TweakStatus(t, state, 0, [], null, false, [], backup), Loc.Instance.Language, null!, null);
+
+        Assert.True(Row(withDefaults, TweakState.Applied, false).OffersWindowsDefault);
+        // The note under "Already set" no longer says Tunero leaves it as it is.
+        Assert.Equal(Loc.Instance["Tweak_AlreadyOnTipDefault"], Row(withDefaults, TweakState.Applied, false).Note);
+        Assert.Equal(Loc.Instance["Tweak_AlreadyOnTip"], Row(without, TweakState.Applied, false).Note);
+        Assert.False(Row(withDefaults, TweakState.Applied, true).OffersWindowsDefault);
+        Assert.False(Row(withDefaults, TweakState.NotApplied, false).OffersWindowsDefault);
+        Assert.False(Row(without, TweakState.Applied, false).OffersWindowsDefault);
+    }
+
+    /// <summary>
     /// After a rebuild the pane keeps the row of the open page: an NVIDIA setting is a row on Graphics &amp; DNS and on
     /// Tweaks, and the Graphics card marks its own row as selected (by reference), not the Tweaks page's.
     /// </summary>
@@ -151,6 +172,18 @@ public sealed class OverviewTweaksRowsTests
         Assert.Equal(0, MainViewModel.HiddenExpertCount(inView, expertMode: false, _ => false));
     }
 
+    /// <summary>The link from the verdict to the recommended changes counts them, and is gone with nothing to apply in one click.</summary>
+    [Fact]
+    public void TheLinkToTheRecommendedChangesCountsThemAndIsGoneWithNone()
+    {
+        Assert.Null(MainViewModel.RecommendedLink(0));
+        Assert.EndsWith(": 5", MainViewModel.RecommendedLink(5));
+        var strings = new System.Resources.ResourceManager("Optimizer.App.Resources.Strings", typeof(Loc).Assembly);
+        foreach (var culture in new[] { System.Globalization.CultureInfo.InvariantCulture, System.Globalization.CultureInfo.GetCultureInfo("de") })
+            foreach (var key in new[] { "Dash_RecommendedLink", "Dash_RecommendedLinkHint" })
+                Assert.False(string.IsNullOrWhiteSpace(strings.GetResourceSet(culture, createIfNotExists: true, tryParents: false)?.GetString(key)), $"{key} ({culture.Name})");
+    }
+
     /// <summary>The line under the score names settings against the profile and unanswered checks, each in both languages.</summary>
     [Theory]
     [InlineData(false, false, "Dash_Readiness")]
@@ -195,8 +228,9 @@ public sealed class OverviewTweaksRowsTests
         Assert.Equal(Text("Dash_VerdictNoneAgainst", "Office", 2), MainViewModel.VerdictText(0, 0, 2, 0, "Office"));
         Assert.Equal(Text("Dash_VerdictNoneChanges", 2), MainViewModel.VerdictText(0, 0, 0, 2, "Office"));
         Assert.Equal(Text("Dash_VerdictNone"), MainViewModel.VerdictText(0, 0, 0, 0, "Office"));
-        // Problems listed on the Overview itself come first.
-        Assert.Equal(Text("Dash_VerdictOne"), MainViewModel.VerdictText(1, 2, 1, 0, "Office"));
+        // Problems on both pages: one count of all, and how many are under Manual checks.
+        Assert.Equal(Text("Dash_VerdictSplit", 3, 2), MainViewModel.VerdictText(1, 2, 1, 0, "Office"));
+        Assert.Equal(Text("Dash_VerdictOne"), MainViewModel.VerdictText(1, 0, 1, 0, "Office"));
         Assert.Equal(Text("Dash_VerdictMany", 2), MainViewModel.VerdictText(2, 0, 0, 0, "Office"));
     }
 

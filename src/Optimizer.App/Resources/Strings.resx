@@ -16,7 +16,7 @@
   <data name="Dash_GameAccess" xml:space="preserve"><value>Game access</value></data>
   <data name="Dash_GameAccessHint" xml:space="preserve"><value>Security features that strict anti-cheats of games such as Valorant, FACEIT or Call of Duty check before the game starts. If one is missing, those games can refuse to start. Not counted in the readiness score.</value></data>
   <data name="Advisor_Title" xml:space="preserve"><value>Manual checks</value></data>
-  <data name="Advisor_Hint" xml:space="preserve"><value>Things Tunero cannot change itself, in Windows, in the BIOS or on the hardware, such as BIOS settings, memory slots, firmware updates and unexpected shutdowns. Select an item to read what to do.</value></data>
+  <data name="Advisor_Hint" xml:space="preserve"><value>Things Tunero cannot change itself: in Windows, in the BIOS or on the hardware.</value></data>
   <data name="Hw_Title" xml:space="preserve"><value>System info</value></data>
   <data name="Hw_Hint" xml:space="preserve"><value>Everything the scanner read. Nothing was changed.</value></data>
   <data name="Hw_Os" xml:space="preserve"><value>Windows</value></data>
@@ -56,6 +56,10 @@
   <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="Settings_TextSizeHint" xml:space="preserve"><value>Makes text, buttons and spacing below the title bar bigger. As in Windows follows Settings &gt; Accessibility &gt; Text size, up to 150 %.</value></data>
+  <data name="TextSize_Windows" xml:space="preserve"><value>As in Windows ({0} %)</value></data>
+  <data name="TextSize_Percent" xml:space="preserve"><value>{0} %</value></data>
   <data name="Settings_Logs" xml:space="preserve"><value>Log file</value></data>
   <data name="Settings_About" xml:space="preserve"><value>About</value></data>
   <data name="About_Text" xml:space="preserve"><value>Version {0}. No telemetry. Network requests only for features you start or turn on.</value></data>
@@ -76,9 +80,10 @@
   <data name="Nav_Tweaks" xml:space="preserve"><value>Tweaks</value></data>
   <data name="Nav_Changes" xml:space="preserve"><value>Changes</value></data>
   <data name="Tweaks_Title" xml:space="preserve"><value>Tweaks</value></data>
-  <data name="Tweaks_Hint" xml:space="preserve"><value>Windows settings Tunero can change for you. Click a row to see what it changes and whether it can be undone, then use its switch.</value></data>
-  <data name="Tweaks_ImpactLegend" xml:space="preserve"><value>The number and the bars show how much a tweak helps your profile, from 0 (none) to 5 (large), as far as the evidence goes.</value></data>
+  <data name="Tweaks_Hint" xml:space="preserve"><value>Windows settings Tunero can change for you.</value></data>
+  <data name="Tweaks_ImpactLegend" xml:space="preserve"><value>The number and the bars show how much a tweak helps your profile, from 0 (none) to 5 (large), as far as the evidence goes. Pale bars: the effect is disputed.</value></data>
   <data name="Tweaks_Summary" xml:space="preserve"><value>{0} tweaks</value></data>
+  <data name="Tweaks_SummaryShown" xml:space="preserve"><value>{0} of {1} tweaks shown</value></data>
   <data name="Tweaks_SummaryOne" xml:space="preserve"><value>1 tweak</value></data>
   <data name="Tweak_TurnOn" xml:space="preserve"><value>Turn on</value></data>
   <data name="Tweak_Undo" xml:space="preserve"><value>Undo</value></data>
@@ -97,19 +102,23 @@
   <data name="Result_UndoneSkippedOne" xml:space="preserve"><value>Undone: {0}. Windows had already changed one of its values, so that one was left as it is.</value></data>
   <data name="Result_UndoAll" xml:space="preserve"><value>Changes undone: {0}.</value></data>
   <data name="Changes_Title" xml:space="preserve"><value>Changes</value></data>
-  <data name="Changes_Hint" xml:space="preserve"><value>Everything Tunero changed, with the original values it keeps. Undo restores them.</value></data>
-  <data name="Changes_Empty" xml:space="preserve"><value>No changes yet. Turn something on under Overview or Tweaks and it shows up here.</value></data>
+  <data name="Changes_Hint" xml:space="preserve"><value>Every setting Tunero changed, with the original values that Undo restores.</value></data>
+  <data name="Changes_Empty" xml:space="preserve"><value>No changes yet. What you turn on under Overview, Tweaks or Startup shows up here.</value></data>
   <data name="Changes_UndoAll" xml:space="preserve"><value>Undo all</value></data>
-  <data name="Changes_Entries" xml:space="preserve"><value>Values: {0}</value></data>
+  <data name="Changes_Entries" xml:space="preserve"><value>{0} values</value></data>
+  <data name="Changes_EntriesOne" xml:space="preserve"><value>1 value</value></data>
   <data name="Changes_Safety" xml:space="preserve"><value>Safety net</value></data>
   <data name="Changes_RestorePoints" xml:space="preserve"><value>System Protection</value></data>
+  <data name="Changes_OwnBackup" xml:space="preserve"><value>Tunero's own backup</value></data>
+  <data name="Changes_BackupsText" xml:space="preserve"><value>The original values of every setting Tunero changed, one JSON file per tweak (per-user settings in a subfolder per account). Undo restores them from here.</value></data>
+  <data name="Changes_BackupsOpenName" xml:space="preserve"><value>Open folder: Tunero's backup</value></data>
   <data name="Changes_EnableRp" xml:space="preserve"><value>Turn on (5 % of the drive)</value></data>
   <data name="Changes_Backups" xml:space="preserve"><value>Changes you can undo</value></data>
   <data name="Changes_Log" xml:space="preserve"><value>Change log (this session)</value></data>
   <data name="Rp_On" xml:space="preserve"><value>On. A restore point is created before the first change of each session.</value></data>
   <data name="Rp_Off" xml:space="preserve"><value>Off. Without it, no restore point can be created. Tunero's own backup still works.</value></data>
   <data name="Rp_Unknown" xml:space="preserve"><value>Unknown (needs administrator rights).</value></data>
-  <data name="Banner_Restart" xml:space="preserve"><value>Changes that take effect after a restart: {0}.</value></data>
+  <data name="Banner_Restart" xml:space="preserve"><value>Restart Windows so that these changes take effect: {0}.</value></data>
   <data name="Settings_Expert" xml:space="preserve"><value>Expert mode</value></data>
   <data name="Settings_SectionTweaks" xml:space="preserve"><value>Tweaks</value></data>
   <data name="Settings_SectionInstall" xml:space="preserve"><value>Installation</value></data>
@@ -137,14 +146,14 @@
   <data name="Confirm_AntiCheatAck" xml:space="preserve"><value>I understand that games using this anti-cheat may not start.</value></data>
   <data name="Confirm_Backup" xml:space="preserve"><value>The original values are saved first; undo any change on the Changes page.</value></data>
   <data name="Confirm_UndoKeeps" xml:space="preserve"><value>Values that cannot be restored stay on the Changes page.</value></data>
-  <data name="Rp_AskTitle" xml:space="preserve"><value>System Protection is off</value></data>
-  <data name="Rp_AskText" xml:space="preserve"><value>Windows cannot create a restore point because System Protection is off for the system drive. Tunero's own backup still restores every value it changes. Turn System Protection on now? Windows then uses up to 5 % of the system drive for restore points.</value></data>
-  <data name="Rp_Enable" xml:space="preserve"><value>Turn on</value></data>
-  <data name="Rp_Continue" xml:space="preserve"><value>Continue without it</value></data>
+  <data name="Rp_AskTitle" xml:space="preserve"><value>Create a restore point as well?</value></data>
+  <data name="Rp_AskText" xml:space="preserve"><value>Tunero backs up every value it changes itself, so Undo on the Changes page works either way. Windows can create a restore point as well, a second backup for emergencies. That needs System Protection, which is off for the system drive; turned on, it uses up to 5 % of that drive.</value></data>
+  <data name="Rp_Enable" xml:space="preserve"><value>Turn on System Protection</value></data>
+  <data name="Rp_Continue" xml:space="preserve"><value>Continue without</value></data>
   <data name="Rp_FailedTitle" xml:space="preserve"><value>No restore point</value></data>
-  <data name="Rp_FailedText" xml:space="preserve"><value>Windows did not create a restore point, although System Protection is on. Tunero's own backup still restores every value it changes. Continue without it?</value></data>
+  <data name="Rp_FailedText" xml:space="preserve"><value>Windows did not create a restore point this time, although System Protection is on. Tunero's own backup still restores every value it changes. Continue without a restore point?</value></data>
   <data name="UndoAll_Title" xml:space="preserve"><value>Undo all changes?</value></data>
-  <data name="UndoAll_Text" xml:space="preserve"><value>Changes to undo: {0}. Values Windows has changed since are left as they are.</value></data>
+  <data name="UndoAll_Text" xml:space="preserve"><value>Every change below goes back to its original value. Values Windows has changed since are left as they are.</value></data>
   <data name="Busy" xml:space="preserve"><value>Working</value></data>
   <data name="Banner_AdminToApply" xml:space="preserve"><value>Changes need administrator rights. Start Tunero as administrator to apply or undo them.</value></data>
   <data name="Nav_Network" xml:space="preserve">
@@ -208,7 +217,7 @@
     <value>Nothing to recommend right now. Safe, reversible changes that fit this PC and profile show up here.</value>
   </data>
   <data name="Rec_AllSet" xml:space="preserve">
-    <value>This PC is already set up well for {0}: there is nothing to apply. A later scan shows new suggestions here.</value>
+    <value>This PC is already set up well for the {0} profile: there is nothing to apply. A later scan shows new suggestions here.</value>
   </data>
   <data name="Rec_None" xml:space="preserve">
     <value>There is nothing recommended to apply.</value>
@@ -225,14 +234,11 @@
   <data name="Rec_Count" xml:space="preserve">
     <value>Changes: {0}</value>
   </data>
-  <data name="Result_Batch" xml:space="preserve">
-    <value>{0} applied, {1} failed, {2} skipped.</value>
-  </data>
   <data name="Net_Title" xml:space="preserve">
     <value>Graphics &amp; DNS</value>
   </data>
   <data name="Net_Hint" xml:space="preserve">
-    <value>Pick the DNS servers that look up website addresses for this PC. On a PC with an NVIDIA card, its driver settings and per-game profiles are here too. You do not have to change anything on this page.</value>
+    <value>DNS servers, and on a PC with an NVIDIA card its driver settings and game profiles.</value>
   </data>
   <data name="Net_NvidiaGlobal" xml:space="preserve">
     <value>NVIDIA driver settings</value>
@@ -262,7 +268,7 @@
     <value>DNS benchmark</value>
   </data>
   <data name="Net_BenchmarkHint" xml:space="preserve">
-    <value>Sends 20 small DNS queries to each server (your current ones, Cloudflare, Google, Quad9) and measures the response time. Runs only when you start it.</value>
+    <value>Sends 20 small DNS queries to each server (your current ones, Cloudflare, Google, Quad9, OpenDNS and AdGuard DNS) and measures the response time. Runs only when you start it.</value>
   </data>
   <data name="Net_RunBenchmark" xml:space="preserve">
     <value>Run test</value>
@@ -308,19 +314,18 @@ The app is removed for all users and new accounts. You can install it again from
   <data name="Debloat_ConfirmTextNoStore" xml:space="preserve">
     <value>{0}
 
-The app is removed for all users and new accounts. No Microsoft Store listing is confirmed for it, so you may not be able to install it again.</value>
+The app is removed for all users and new accounts. We did not find it in the Microsoft Store, so you may not be able to get it back.</value>
   </data>
   <data name="Debloat_Removed" xml:space="preserve">
     <value>{0} was removed.</value>
   </data>
   <data name="Debloat_RemoveSelected" xml:space="preserve"><value>Remove selected</value></data>
-  <data name="Debloat_SelectHint" xml:space="preserve"><value>Tick apps to remove several at once</value></data>
   <data name="Debloat_SelectedCount" xml:space="preserve"><value>Selected: {0}</value></data>
   <data name="Debloat_ConfirmSelectedTitle" xml:space="preserve"><value>Remove the selected apps?</value></data>
   <data name="Debloat_ConfirmSelected" xml:space="preserve"><value>{0}
 
 These apps are removed for all users and new accounts. Apps the Microsoft Store offers can be installed again from there.</value></data>
-  <data name="Debloat_ConfirmSelectedNoStore" xml:space="preserve"><value>No Microsoft Store listing is confirmed for these, so you may not be able to install them again: {0}</value></data>
+  <data name="Debloat_ConfirmSelectedNoStore" xml:space="preserve"><value>We did not find these in the Microsoft Store, so you may not be able to get them back: {0}</value></data>
   <data name="Debloat_Removing" xml:space="preserve"><value>Removing apps</value></data>
   <data name="Debloat_RemovedCount" xml:space="preserve"><value>Apps removed: {0}.</value></data>
   <data name="Debloat_RemovedSome" xml:space="preserve"><value>Apps removed: {0}. Not removed: {1}. The log has the reason.</value></data>
@@ -372,7 +377,7 @@ These apps are removed for all users and new accounts. Apps the Microsoft Store 
     <value>Cleanup</value>
   </data>
   <data name="Cleanup_Hint" xml:space="preserve">
-    <value>Temporary files and caches with their size. Nothing is deleted until you choose it. Files in use and links to other folders are always skipped.</value>
+    <value>Leftover working files of Windows and programs, deleted for good once you confirm.</value>
   </data>
   <data name="Cleanup_Size" xml:space="preserve">
     <value>{0} in {1:N0} files</value>
@@ -388,9 +393,9 @@ These apps are removed for all users and new accounts. Apps the Microsoft Store 
     <value>Delete these files?</value>
   </data>
   <data name="Cleanup_ConfirmText" xml:space="preserve">
-    <value>{0}
+    <value>These files are deleted for good, not moved to the Recycle Bin. Your Documents, Pictures and Downloads folders are not touched, and files in use are skipped.
 
-The files are deleted permanently. Files in use are skipped.</value>
+{0}</value>
   </data>
   <data name="Cleanup_Done" xml:space="preserve">
     <value>{0} freed. Files skipped because they were in use: {1}.</value>
@@ -425,7 +430,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Startup_Title" xml:space="preserve">
     <value>Startup</value>
   </data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Everything that starts by itself with Windows. Turn off apps you do not need right after sign-in: they stay installed and still open when you start them yourself. The switch works like the one in Task Manager, and every change can be undone on the Changes page.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Everything that starts by itself with Windows. Every change can be undone.</value></data>
   <data name="Startup_AllKinds" xml:space="preserve">
     <value>All locations</value>
   </data>
@@ -477,7 +482,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Services &amp; tasks</value>
   </data>
   <data name="Svc_Hint" xml:space="preserve">
-    <value>Background programs without a window: services, and tasks that run at set times or events. Most people never need to change anything here. Every change shows its exact effect first and can be undone.</value>
+    <value>Services, and tasks that run at set times or events. Most people never need to change them.</value>
   </data>
   <data name="Svc_TabServices" xml:space="preserve">
     <value>Services</value>
@@ -501,7 +506,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Svc_Warn" xml:space="preserve">
     <value>Read the note on the left first.</value>
   </data>
-  <data name="Svc_AlreadyManual" xml:space="preserve"><value>Already on Manual, nothing to change</value></data>
+  <data name="Svc_AlreadyManual" xml:space="preserve"><value>Already on Manual</value></data>
   <data name="Svc_Running" xml:space="preserve">
     <value>running</value>
   </data>
@@ -587,7 +592,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Tools</value>
   </data>
   <data name="Tools_Hint" xml:space="preserve">
-    <value>Fixes for when something stops working, optional Windows features and program start priorities. A PC that works fine needs none of the fixes: pick the card that matches your problem.</value>
+    <value>Fixes for when something stops working, Windows features and program start priorities.</value>
   </data>
   <data name="Storage_Progress" xml:space="preserve">
     <value>Files: {0}, {1}</value>
@@ -598,9 +603,6 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Storage_WaitForScan" xml:space="preserve">
     <value>Wait until the PC scan has finished: it finds the game folders that the analysis never offers for deletion.</value>
   </data>
-  <data name="Storage_DuplicateOf" xml:space="preserve">
-    <value>{0} identical copies; keep at least one</value>
-  </data>
   <data name="Storage_Recycle" xml:space="preserve">
     <value>Move to Recycle Bin</value>
   </data>
@@ -609,18 +611,22 @@ The files are deleted permanently. Files in use are skipped.</value>
   </data>
   <data name="Storage_RecycleText" xml:space="preserve">
     <value>Items: {0} ({1} in total)
-{2}</value>
+{2}
+
+You can restore them from the Recycle Bin. The space is freed when you empty the Recycle Bin.</value>
   </data>
   <data name="Storage_KeepOneCopy" xml:space="preserve">
     <value>Every copy of {0} is selected. Keep at least one: clear the check box of one copy.</value>
   </data>
   <data name="Storage_Recycled" xml:space="preserve">
-    <value>Moved to the Recycle Bin: {0}. Failed: {1}.</value>
+    <value>Moved to the Recycle Bin: {0}. Failed: {1}. The space is freed when you empty the Recycle Bin.</value>
   </data>
   <data name="Nav_Storage" xml:space="preserve"><value>Storage</value></data>
   <data name="Storage_PageTitle" xml:space="preserve"><value>Storage</value></data>
-  <data name="Storage_PageHint" xml:space="preserve"><value>Shows what takes up space on a drive: folders, file types, the largest files and duplicate files. Windows, program and game folders are never offered for deletion, and deleted files go to the Recycle Bin.</value></data>
-  <data name="Storage_CleanupLink" xml:space="preserve"><value>Delete temporary files in Cleanup</value></data>
+  <data name="Storage_PageHint" xml:space="preserve"><value>What takes up space on a drive: folders, file types, the largest and duplicate files.</value></data>
+  <data name="Storage_CleanupLink" xml:space="preserve"><value>Delete temporary files or empty the Recycle Bin in Cleanup</value></data>
+  <data name="Storage_DuplicateGroup" xml:space="preserve"><value>{0} identical copies of {1} each: {2} can be freed. Keep at least one.</value></data>
+  <data name="Storage_RecycledAll" xml:space="preserve"><value>Moved to the Recycle Bin: {0} ({1}). The space is freed when you empty the Recycle Bin, for example in Cleanup.</value></data>
   <data name="Storage_Analyze" xml:space="preserve"><value>Analyze</value></data>
   <data name="Storage_CloseResult" xml:space="preserve"><value>Close result</value></data>
   <data name="Storage_Result" xml:space="preserve"><value>{0} in {1:N0} files, read {2} in {3:0.0} s</value></data>
@@ -629,6 +635,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Storage_ReaderFolders" xml:space="preserve"><value>folder by folder</value></data>
   <data name="Storage_ResultLost" xml:space="preserve"><value>{0}. {1:N0} folders or entries could not be read</value></data>
   <data name="Storage_ResultLostOne" xml:space="preserve"><value>{0}. 1 folder or entry could not be read</value></data>
+  <data name="Storage_ResultCloud" xml:space="preserve"><value>{0}. Not counted: {1} in {2:N0} files that are online only in OneDrive or another cloud folder and take no space on this PC</value></data>
   <data name="Storage_TabFolders" xml:space="preserve"><value>Folders</value></data>
   <data name="Storage_TabTypes" xml:space="preserve"><value>File types</value></data>
   <data name="Storage_TabLargest" xml:space="preserve"><value>Largest files</value></data>
@@ -686,7 +693,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Storage_BlockUnreadable" xml:space="preserve"><value>This folder could not be read, so it cannot be checked before a move.</value></data>
   <data name="Storage_LinkRow" xml:space="preserve"><value>Link</value></data>
   <data name="Storage_UnreadableRow" xml:space="preserve"><value>Not readable</value></data>
-  <data name="Storage_BlockCloud" xml:space="preserve"><value>In OneDrive or another cloud folder: remove it in File Explorer.</value></data>
+  <data name="Storage_BlockCloud" xml:space="preserve"><value>In OneDrive or another cloud folder: in the Recycle Bin it would be gone from the cloud too. To free space on this PC and keep it online, right-click it in File Explorer and choose Free up space.</value></data>
   <data name="Storage_BlockReparse" xml:space="preserve"><value>This item, or a folder above it, is a special Windows item (a reparse point, such as a compressed file): remove it in File Explorer.</value></data>
   <data name="Storage_Missing" xml:space="preserve"><value>{0} no longer exists. Analyze again to update the result.</value></data>
   <data name="Storage_OpenFailed" xml:space="preserve"><value>File Explorer did not start. Copy path gives you the path: {0}</value></data>
@@ -761,7 +768,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Health</value>
   </data>
   <data name="Health_Hint" xml:space="preserve">
-    <value>Shows how this PC is doing: drive health and live temperatures. Plus two tests for games: whether the PC slows itself down under load, and whether a change made a game faster.</value>
+    <value>Drive health and live temperatures, plus two tests for games.</value>
   </data>
   <data name="Health_HardwareLink" xml:space="preserve"><value>Hardware details in System info</value></data>
   <data name="Health_AdvisorLink" xml:space="preserve"><value>Advice on BIOS and hardware in Manual checks</value></data>
@@ -769,7 +776,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Throttle check</value>
   </data>
   <data name="Throttle_Hint" xml:space="preserve">
-    <value>Throttling means the processor or graphics card slows itself down, for example because it gets too hot or reaches a power limit. Start the check, then play a demanding game for the chosen time: Tunero reads the limits once per second. Nothing is changed.</value>
+    <value>Shows whether the processor or graphics card slows itself down while you play. Nothing is changed.</value>
   </data>
   <data name="Throttle_Start" xml:space="preserve">
     <value>Start check</value>
@@ -805,7 +812,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Frame rate benchmark</value>
   </data>
   <data name="Bench_Hint" xml:space="preserve">
-    <value>Shows whether a change made a game faster: Tunero measures the frame rate (FPS) with Intel PresentMon before (A) and after (B) the change. Capture at least three runs each in the same scene. A difference only counts when the ranges of the runs do not overlap.</value>
+    <value>Shows whether a change made a game faster: the frame rate before (A) and after (B) the change.</value>
   </data>
   <data name="Bench_Before" xml:space="preserve">
     <value>Capture A (before)</value>
@@ -874,7 +881,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Live readings</value>
   </data>
   <data name="Sensors_Hint" xml:space="preserve">
-    <value>Temperatures, load, clocks, power and fans every two seconds (LibreHardwareMonitor), and which programs use the processor, memory, graphics card and each drive. Peak is the highest value since you switched this on.</value>
+    <value>Temperatures, load, clocks, power and fans every two seconds, and which programs use the hardware.</value>
   </data>
   <data name="Sensors_PawnIoOn" xml:space="preserve">
     <value>PawnIO driver installed: processor and mainboard sensors are available.</value>
@@ -1183,7 +1190,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>The profile was set to {0} to match this PC. You can change it under Profile below.</value>
   </data>
   <data name="Findings_HiddenByProfile" xml:space="preserve">
-    <value>Problems that only matter for other profiles: {0}. Switch the profile to see them.</value>
+    <value>Other results that only matter for other profiles: {0}. You see them when you switch the profile below.</value>
   </data>
   <data name="Findings_Ignore" xml:space="preserve"><value>Ignore this result</value></data>
   <data name="Findings_StopIgnoring" xml:space="preserve"><value>Stop ignoring</value></data>
@@ -1199,7 +1206,7 @@ The files are deleted permanently. Files in use are skipped.</value>
     <value>Impact on {0}: {1} of 5</value>
   </data>
   <data name="Impact_LegendGoal" xml:space="preserve">
-    <value>The number and the bars rate the impact on {0}, from 0 (none) to 5 (large).</value>
+    <value>The number and the bars rate the impact on {0}, from 0 (none) to 5 (large). Pale bars: the effect is disputed.</value>
   </data>
   <data name="Impact_Against" xml:space="preserve">
     <value>Works against this profile</value>
@@ -1219,7 +1226,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Rec_AgainstIgnore" xml:space="preserve"><value>Ignore this setting</value></data>
   <data name="Rec_AgainstIgnoreName" xml:space="preserve"><value>Ignore {0}</value></data>
   <data name="Dash_ScoreHintGoal" xml:space="preserve">
-    <value>Counts the problems the scan found, weighted by their impact on {0}. It rises when you fix them; turning on tweaks adds no points by itself, and settings that work against the profile take none away.</value>
+    <value>100 of 100 means the scan found no problem that counts for this profile. The score weighs the problems by their impact on {0} and rises when you fix them; turning on tweaks adds no points by itself, and settings that work against the profile take none away.</value>
   </data>
   <data name="Dash_ScoreHelp" xml:space="preserve">
     <value>How the readiness is counted</value>
@@ -1282,7 +1289,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Result_Error" xml:space="preserve"><value>Did not work: {0}</value></data>
   <data name="Page_LoadFailed" xml:space="preserve"><value>{0} could not be read. Opening the page again tries again. Reason: {1}</value></data>
   <data name="Result_UndoIncomplete" xml:space="preserve"><value>Undo incomplete: {0}. Not restored: {1}. What is left stays on the Changes page.</value></data>
-  <data name="Result_UndoAllIncomplete" xml:space="preserve"><value>Changes undone: {0}. Not fully undone: {1}. They stay on the Changes page with the reason.</value></data>
+  <data name="Result_UndoAllIncomplete" xml:space="preserve"><value>Changes undone: {0}. Not fully undone: {1}. They stay on the Changes page; Undo there tries again.</value></data>
   <data name="Result_FailedPartly" xml:space="preserve"><value>Not applied: {0}. Part of it could not be put back and is still changed, so it is listed on the Changes page; use Undo there. Reason: {1}</value></data>
   <data name="Quick_ExplorerTitle" xml:space="preserve"><value>Restart File Explorer?</value></data>
   <data name="Quick_ExplorerText" xml:space="preserve"><value>The taskbar, the Start menu and open File Explorer windows close for a moment and open again. Copy and move operations that are still running in File Explorer stop. Other users signed in to this PC are not affected.</value></data>
@@ -1343,11 +1350,13 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Startup_CopyLocation" xml:space="preserve"><value>Copy entry location</value></data>
   <data name="Startup_Delete" xml:space="preserve"><value>Delete entry</value></data>
   <data name="Startup_DeleteName" xml:space="preserve"><value>Delete {0}</value></data>
-  <data name="Startup_DeleteHint" xml:space="preserve"><value>Removes this entry (the registry value, the file in the Startup folder or the task), as Autoruns does. It is backed up first: Undo on the Changes page puts it back.</value></data>
+  <data name="Startup_DeleteHint" xml:space="preserve"><value>Removes this entry (the registry value or key, the file in the Startup folder or the task), as Autoruns does. It is backed up first: Undo on the Changes page puts it back.</value></data>
   <data name="Startup_FileMissing" xml:space="preserve"><value>The file of this entry does not exist.</value></data>
   <data name="Programs_Title" xml:space="preserve"><value>Installed programs</value></data>
-  <data name="Programs_Hint" xml:space="preserve"><value>Desktop programs from the Windows uninstall list. Uninstall runs the program's own uninstaller; afterwards Tunero shows what it left behind.</value></data>
+  <data name="Programs_Hint" xml:space="preserve"><value>Programs installed on this PC, from the Windows uninstall list. Uninstall runs the program's own uninstaller; afterwards Tunero shows what it left behind. Leave what you do not know: entries with Driver, Runtime or Redistributable in the name belong to devices or to other programs.</value></data>
   <data name="Programs_Search" xml:space="preserve"><value>Search programs</value></data>
+  <data name="Programs_SizeUnknown" xml:space="preserve"><value>Size unknown</value></data>
+  <data name="Hw_StorageLink" xml:space="preserve"><value>See what takes up space in Storage</value></data>
   <data name="Programs_Count" xml:space="preserve"><value>{0} programs.</value></data>
   <data name="Programs_CountOne" xml:space="preserve"><value>1 program.</value></data>
   <data name="Programs_Sort" xml:space="preserve"><value>Sort programs</value></data>
@@ -1434,8 +1443,8 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Badge_TipBoot" xml:space="preserve"><value>Changes the boot configuration. A restore point is created first.</value></data>
   <data name="Badge_TipAntiCheat" xml:space="preserve"><value>The anti-cheat of some games checks this setting and can refuse to start the game.</value></data>
   <data name="Badge_TipReinstall" xml:space="preserve"><value>Undo needs a reinstall, for example from the Microsoft Store.</value></data>
-  <data name="Badge_TipPermanent" xml:space="preserve"><value>Cannot be undone by Tunero.</value></data>
-  <data name="Badge_TipPreview" xml:space="preserve"><value>Tested only in a sandbox so far, not yet on a real Windows installation. Apply it on its own and check the result.</value></data>
+  <data name="Badge_TipPermanent" xml:space="preserve"><value>Undo restores the settings, but not the data this change deletes. The details say what is lost.</value></data>
+  <data name="Badge_TipPreview" xml:space="preserve"><value>Checked only by automated tests against a test registry so far, not yet on a real Windows installation. Apply it on its own and compare the values under What changes afterwards.</value></data>
   <data name="Badge_TipUndocumented" xml:space="preserve"><value>Uses a value Microsoft does not document. The details say how it was checked.</value></data>
   <data name="Badge_TipDisputed" xml:space="preserve"><value>Measurements disagree on whether this helps. The details show the sources.</value></data>
   <data name="Badge_TipRestart" xml:space="preserve"><value>Takes effect after a restart.</value></data>
@@ -1446,6 +1455,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Net_DnsCustom" xml:space="preserve"><value>None of the choices matches: the servers were set by hand or by another program.</value></data>
   <data name="Net_DnsAutomatic" xml:space="preserve"><value>Automatic (from the router)</value></data>
   <data name="Common_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Card_DetailsName" xml:space="preserve"><value>{0}, Details</value></data>
   <data name="Quick_GroupNetwork" xml:space="preserve"><value>Network fixes</value></data>
   <data name="Quick_GroupNetworkHint" xml:space="preserve"><value>Try them from top to bottom: the first ones are the quickest and change the least.</value></data>
   <data name="Quick_GroupRestart" xml:space="preserve"><value>Restart a part of Windows</value></data>
@@ -1485,10 +1495,10 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Transfer_OneByOneGo" xml:space="preserve"><value>Show them</value></data>
   <data name="Settings_Uninstall" xml:space="preserve"><value>Uninstall</value></data>
   <data name="Uninstall_Setting" xml:space="preserve"><value>Remove Tunero from this PC</value></data>
-  <data name="Uninstall_Hint" xml:space="preserve"><value>Offers to undo its changes first, then deletes Tunero, its data folder with backups and logs, and its Start menu entry.</value></data>
+  <data name="Uninstall_Hint" xml:space="preserve"><value>Offers to undo its changes first, then deletes Tunero, its data folder with backups and logs, its Start menu entry and its scheduled task.</value></data>
   <data name="Uninstall_Button" xml:space="preserve"><value>Uninstall</value></data>
   <data name="Uninstall_Title" xml:space="preserve"><value>Uninstall Tunero?</value></data>
-  <data name="Uninstall_Text" xml:space="preserve"><value>Tunero closes and deletes its exe, its backups, logs and settings, and its Start menu entry.</value></data>
+  <data name="Uninstall_Text" xml:space="preserve"><value>Tunero closes and deletes its exe, its backups, logs and settings, its Start menu entry and its scheduled task.</value></data>
   <data name="Uninstall_WarningTitle" xml:space="preserve"><value>Changes still active: {0}</value></data>
   <data name="Uninstall_Warning" xml:space="preserve"><value>Their backups are deleted with Tunero, so changes you keep can no longer be undone.</value></data>
   <data name="Uninstall_Details" xml:space="preserve"><value>Stays on the PC: restore points and apps you installed through Tunero. Remove those apps under Settings &gt; Apps &gt; Installed apps.</value></data>
@@ -1512,12 +1522,17 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Drv_GroupOther" xml:space="preserve"><value>No known update source</value></data>
   <data name="Drv_GroupBoard" xml:space="preserve"><value>Update source: your mainboard maker</value></data>
   <data name="Tweak_AlreadyOnShort" xml:space="preserve"><value>Already set</value></data>
-  <data name="Tweak_AlreadyOnTip" xml:space="preserve"><value>Windows, a policy or another tool set this before Tunero changed anything. Tunero has no original value to restore, so it leaves it as it is.</value></data>
+  <data name="Tweak_PartlyOnTip" xml:space="preserve"><value>Some of its values are already set, the others are not. Turn on in the details sets the rest; Undo then restores the values it changed.</value></data>
+  <data name="Tweak_AlreadyOnTip" xml:space="preserve"><value>This was already set before Tunero changed anything, by Windows, a policy or another program. Tunero has no earlier value to restore, so it leaves it as it is.</value></data>
+  <data name="Tweak_AlreadyOnTipDefault" xml:space="preserve"><value>This was already set before Tunero changed anything, by Windows, a policy or another program. Tunero has no earlier value to restore, but it can set it back to the Windows default.</value></data>
   <data name="Tweak_CannotReadTip" xml:space="preserve"><value>Tunero could not read this setting on this PC, so it cannot change it.</value></data>
   <data name="Tweak_PolicyTip" xml:space="preserve"><value>A policy of your organization or another tool sets this. Tunero does not change it.</value></data>
   <data name="Tweak_NotApplicableTip" xml:space="preserve"><value>This setting does not apply to this PC, so Tunero does not change it.</value></data>
-  <data name="Confirm_Blocked" xml:space="preserve"><value>Not possible yet: see the red note above. Nothing was changed.</value></data>
+  <data name="Confirm_Blocked" xml:space="preserve"><value>Not possible yet: see the note above. Nothing was changed.</value></data>
   <data name="Confirm_NothingToChange" xml:space="preserve"><value>Every value is already set as this change would set it. There is nothing to apply.</value></data>
+  <data name="Confirm_RestorePointFirst" xml:space="preserve"><value>With System Protection on, Tunero first creates a restore point for this first change of the session, which can take a minute. For it, Tunero lifts Windows' limit of one restore point a day; that shows on the Changes page as a change of its own.</value></data>
+  <data name="Confirm_ItemsHeader" xml:space="preserve"><value>What changes: {0}</value></data>
+  <data name="Confirm_ShowChanges" xml:space="preserve"><value>Show the exact values ({0})</value></data>
   <data name="Svc_LockTipReadOnly" xml:space="preserve"><value>Tunero has no explanation for this Windows service, so it does not change it.</value></data>
   <data name="Svc_LockTipManual" xml:space="preserve"><value>Already on Manual, the only start type Tunero offers for this Windows service.</value></data>
   <data name="Svc_FromWindows" xml:space="preserve"><value>Service description:</value></data>
@@ -1527,9 +1542,9 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Debloat_AppsLink" xml:space="preserve"><value>Install apps in Install &amp; update</value></data>
   <data name="Debloat_TabStore" xml:space="preserve"><value>Preinstalled apps</value></data>
   <data name="Apps_TabApps" xml:space="preserve"><value>Apps</value></data>
-  <data name="Apps_TabAppsHint" xml:space="preserve"><value>The apps below are reviewed and install with winget, the package manager that comes with Windows 11, from their official sources.</value></data>
+  <data name="Apps_TabAppsHint" xml:space="preserve"><value>Reviewed apps, installed from their official sources with winget, which comes with Windows 11.</value></data>
   <data name="Apps_SearchTitle" xml:space="preserve"><value>Find an app</value></data>
-  <data name="Apps_SearchHint" xml:space="preserve"><value>Type to filter the reviewed list below. Not in it? Search winget looks through the whole winget catalog. Tunero has not reviewed those apps: install one only if you trust its maker.</value></data>
+  <data name="Apps_SearchHint" xml:space="preserve"><value>Filters the reviewed list below. Search winget looks through the whole winget catalog.</value></data>
   <data name="Apps_SearchPlaceholder" xml:space="preserve"><value>Name, for example Blender</value></data>
   <data name="Apps_SearchButton" xml:space="preserve"><value>Search winget</value></data>
   <data name="Apps_Category" xml:space="preserve"><value>Category</value></data>
@@ -1537,7 +1552,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Apps_NoMatch" xml:space="preserve"><value>No app of the reviewed list matches. Search winget looks through the whole winget catalog.</value></data>
   <data name="Apps_Searching" xml:space="preserve"><value>Searching winget</value></data>
   <data name="Apps_SearchInvalid" xml:space="preserve"><value>Enter 2 to 60 letters or digits; spaces and . - _ + are allowed too.</value></data>
-  <data name="Apps_SearchNone" xml:space="preserve"><value>Nothing found for "{0}".</value></data>
+  <data name="Apps_SearchNone" xml:space="preserve"><value>Nothing found for “{0}”.</value></data>
   <data name="Apps_SearchCount" xml:space="preserve"><value>Found: {0}. winget shows at most 50; search more precisely to narrow it down.</value></data>
   <data name="Apps_SearchMeta" xml:space="preserve"><value>{0}, version {1}</value></data>
   <data name="Apps_FoundConfirmTitle" xml:space="preserve"><value>Install {0}?</value></data>
@@ -1602,7 +1617,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Settings_OpenDataName" xml:space="preserve"><value>Open folder: the data folder</value></data>
   <data name="Changes_OtherPcs" xml:space="preserve"><value>Other PCs and new accounts</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Search the app (Ctrl+F)</value></data>
-  <data name="Search_Empty" xml:space="preserve"><value>Nothing found. Try another word, for example a setting, a program or a service.</value></data>
+  <data name="Search_Empty" xml:space="preserve"><value>Nothing found. Try another word, for example startup, recycle bin or the name of a program.</value></data>
   <data name="Search_Results" xml:space="preserve"><value>Search results</value></data>
   <data name="Search_NotIncluded" xml:space="preserve"><value>Not included in Tunero</value></data>
   <data name="Search_NoResultHere" xml:space="preserve"><value>This check does not apply to this PC, so it has no result here.</value></data>
@@ -1647,8 +1662,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Tweak_SwitchOff" xml:space="preserve"><value>Not applied</value></data>
   <data name="Tweaks_ProfileLink" xml:space="preserve"><value>Profile: {0} (change it on the Overview)</value></data>
   <data name="Rec_EmptyButExcluded" xml:space="preserve"><value>Nothing can be applied in one click right now. The changes that would help are listed below, with what they need first.</value></data>
-  <data name="Debloat_TabNote" xml:space="preserve"><value>Only apps from a reviewed list are offered, never parts of Windows.</value></data>
-  <data name="Debloat_CannotUndo" xml:space="preserve"><value>Removing an app cannot be undone here. Apps that are still in the Microsoft Store can be installed again from the Removed apps section at the end of the list.</value></data>
+  <data name="Debloat_CannotUndo" xml:space="preserve"><value>Removing an app cannot be undone here.</value></data>
   <data name="Debloat_AdminToRemove" xml:space="preserve"><value>Removing apps needs administrator rights. Start Tunero as administrator.</value></data>
   <data name="Debloat_RemoveName" xml:space="preserve"><value>Remove {0}</value></data>
   <data name="Programs_UninstallName" xml:space="preserve"><value>Uninstall {0}</value></data>
@@ -1706,7 +1720,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Bench_Duration" xml:space="preserve"><value>Duration</value></data>
   <data name="Bench_PerRun" xml:space="preserve"><value>Per run</value></data>
   <data name="Settings_ReportShort" xml:space="preserve"><value>Report a problem opens a bug report on GitHub with the app version and Windows build in its link, so GitHub receives both when the page opens; the report itself is sent only when you submit it there.</value></data>
-  <data name="About_Shortcuts" xml:space="preserve"><value>Keyboard: Ctrl+F searches the app, F5 reads the page or the PC again, Esc closes the details.</value></data>
+  <data name="About_Shortcuts" xml:space="preserve"><value>Keyboard: Ctrl+F searches the app, F5 reads the page or the PC again, F6 moves between the page and the details, Esc closes the details. In the navigation the arrow keys move between pages.</value></data>
   <data name="Startup_TagUnsigned" xml:space="preserve"><value>Not signed</value></data>
   <data name="Startup_TagUnsignedTip" xml:space="preserve"><value>The publisher did not sign this file, so Windows cannot confirm who made it. Many small or old tools are not signed: by itself that is no sign of malware.</value></data>
   <data name="Startup_TagBadSignature" xml:space="preserve"><value>Invalid signature</value></data>
@@ -1808,6 +1822,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Startup_AttentionOne" xml:space="preserve"><value>1 needs attention.</value></data>
   <data name="Startup_Attention" xml:space="preserve"><value>{0} need attention.</value></data>
   <data name="Startup_AttentionHelp" xml:space="preserve"><value>Needs attention means not signed, started through a script or registered in an unusual place. That is a reason to look, not a sign of malware by itself: many small or old tools are not signed. An entry you do not know can be turned off and on again.</value></data>
+  <data name="Startup_AttentionHelpShort" xml:space="preserve"><value>Needs attention is a reason to look, not a sign of malware: many small programs are not signed.</value></data>
   <data name="Startup_Showing" xml:space="preserve"><value>Showing {0} of {1}.</value></data>
   <data name="Bench_StepOf" xml:space="preserve"><value>Step {0} of 4</value></data>
   <data name="Bench_StepLabelDone" xml:space="preserve"><value>Done</value></data>
@@ -1823,14 +1838,51 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Dash_VerdictMany" xml:space="preserve"><value>{0} problems hold this PC back.</value></data>
   <data name="Dash_VerdictManualOne" xml:space="preserve"><value>One problem found, under Manual checks.</value></data>
   <data name="Dash_VerdictManualMany" xml:space="preserve"><value>{0} problems found, under Manual checks.</value></data>
+  <data name="Dash_VerdictSplit" xml:space="preserve"><value>{0} problems hold this PC back, {1} of them under Manual checks.</value></data>
+  <data name="Fix_OpenPage" xml:space="preserve"><value>Open page</value></data>
+  <data name="Debloat_RowReinstall" xml:space="preserve"><value>Can be installed again from the Microsoft Store.</value></data>
+  <data name="Debloat_RowNoReinstall" xml:space="preserve"><value>May not come back: we did not find it in the Microsoft Store.</value></data>
+  <data name="About_PrivacyTip" xml:space="preserve"><value>Opens the privacy page on github.com in your browser.</value></data>
+  <data name="About_SourceTip" xml:space="preserve"><value>Opens the source code on github.com in your browser.</value></data>
+  <data name="About_SupportTip" xml:space="preserve"><value>Opens ko-fi.com in your browser.</value></data>
+  <data name="Changes_Values" xml:space="preserve"><value>Values</value></data>
+  <data name="Changes_ValuesName" xml:space="preserve"><value>Values of {0}</value></data>
+  <data name="Changes_ValuesSummary" xml:space="preserve"><value>What this change wrote, and the original values that Undo writes back.</value></data>
+  <data name="Changes_ValuesFooter" xml:space="preserve"><value>Changed on {0}. Nothing is changed here.</value></data>
+  <data name="Confirm_SetByTunero" xml:space="preserve"><value>Set by Tunero</value></data>
+  <data name="Confirm_Original" xml:space="preserve"><value>Original</value></data>
+  <data name="Docs_SourceName" xml:space="preserve"><value>Source {0}: {1}</value></data>
+  <data name="Startup_MoreName" xml:space="preserve"><value>More: snapshot, export, VirusTotal</value></data>
+  <data name="Media_ChoicesName" xml:space="preserve"><value>Choices: save, load or reset</value></data>
+  <data name="Startup_AttentionSpoken" xml:space="preserve"><value>Needs attention: {0}</value></data>
+  <data name="Startup_AttentionIcon" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="Scan_Announce" xml:space="preserve"><value>Scan finished. {0}</value></data>
+  <data name="Search_Announce" xml:space="preserve"><value>Results: {0}. Down arrow opens the list.</value></data>
+  <data name="Impact_TooltipDisputed" xml:space="preserve"><value>{0}. Pale bars: measurements disagree on whether it helps.</value></data>
+  <data name="Device_MsiRow" xml:space="preserve"><value>MSI mode: {0}</value></data>
+  <data name="Device_AffinityRow" xml:space="preserve"><value>Interrupt affinity: {0} on logical processor {1}</value></data>
+  <data name="Device_AffinityRowPlain" xml:space="preserve"><value>Interrupt affinity: {0}</value></data>
+  <data name="Dash_SpaceTitle" xml:space="preserve"><value>Free up space and start faster</value></data>
+  <data name="Dash_CardCleanup" xml:space="preserve"><value>{1} of {2} free on {0}. Delete temporary files and empty the Recycle Bin.</value></data>
+  <data name="Dash_CardCleanupPlain" xml:space="preserve"><value>Delete temporary files and empty the Recycle Bin.</value></data>
+  <data name="Dash_CardStartupPlain" xml:space="preserve"><value>See what starts with Windows and turn off what you do not need right away.</value></data>
+  <data name="Dash_CardDebloat" xml:space="preserve"><value>Remove preinstalled apps and programs you do not use.</value></data>
+  <data name="Rec_Applied" xml:space="preserve"><value>Tunero made {0} changes on this PC; each can be undone.</value></data>
+  <data name="Rec_AppliedOne" xml:space="preserve"><value>Tunero made one change on this PC; it can be undone.</value></data>
+  <data name="Result_BatchApplied" xml:space="preserve"><value>Applied: {0}.</value></data>
+  <data name="Result_BatchNotNeeded" xml:space="preserve"><value>Not needed or not possible here: {0}.</value></data>
+  <data name="Result_BatchFailedNames" xml:space="preserve"><value>Failed: {0}. The log in Settings &gt; Diagnostics has the reason.</value></data>
   <data name="Dash_VerdictPending" xml:space="preserve"><value>The scan is reading this PC.</value></data>
   <data name="Dash_VerdictFailed" xml:space="preserve"><value>The scan could not finish.</value></data>
   <data name="Details_NoPage" xml:space="preserve"><value>This check has no explanation page in this version.</value></data>
-  <data name="Dash_Readiness" xml:space="preserve"><value>Readiness for {0}: {1} of 100, where 100 means no problems found that count for this profile. Checks passed: {2}.</value></data>
-  <data name="Dash_ReadinessUnknown" xml:space="preserve"><value>Readiness for {0}: {1} of 100, where 100 means no problems found that count for this profile. Checks passed: {2}, could not be checked: {3}.</value></data>
-  <data name="Dash_ReadinessAgainst" xml:space="preserve"><value>Readiness for {0}: {1} of 100, where 100 means no problems found that count for this profile; settings that work against it do not count. Checks passed: {2}.</value></data>
-  <data name="Dash_ReadinessAgainstUnknown" xml:space="preserve"><value>Readiness for {0}: {1} of 100, where 100 means no problems found that count for this profile; settings that work against it do not count. Checks passed: {2}, could not be checked: {3}.</value></data>
+  <data name="Dash_Readiness" xml:space="preserve"><value>Readiness for {0}: {1} of 100. Checks passed: {2}.</value></data>
+  <data name="Dash_ReadinessUnknown" xml:space="preserve"><value>Readiness for {0}: {1} of 100. Checks passed: {2}, could not be checked: {3}.</value></data>
+  <data name="Dash_ReadinessAgainst" xml:space="preserve"><value>Readiness for {0}: {1} of 100, without the settings against it. Checks passed: {2}.</value></data>
+  <data name="Dash_ReadinessAgainstUnknown" xml:space="preserve"><value>Readiness for {0}: {1} of 100, without the settings against it. Checks passed: {2}, could not be checked: {3}.</value></data>
   <data name="Dash_AdvisorLink" xml:space="preserve"><value>To check or change by hand: {0}</value></data>
+  <data name="Dash_RecommendedLink" xml:space="preserve"><value>Recommended changes for this PC: {0}</value></data>
+  <data name="Dash_RecommendedLinkHint" xml:space="preserve"><value>Goes to the list further down this page, where you choose what is applied.</value></data>
   <data name="Dash_VerdictNoneOneChange" xml:space="preserve"><value>No problems found. One recommended change can still help.</value></data>
   <data name="Dash_VerdictNoneChanges" xml:space="preserve"><value>No problems found. {0} recommended changes can still help.</value></data>
   <data name="Dash_VerdictNoneOneAgainst" xml:space="preserve"><value>One setting works against the {0} profile. Nothing else needs a fix.</value></data>
@@ -1859,13 +1911,13 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Badge_TipMinutes" xml:space="preserve"><value>Turning it on or off can take several minutes, longer while Windows is installing updates. The banner at the top shows that it still runs.</value></data>
   <data name="Result_BatchStopped" xml:space="preserve"><value>Stopped. {0} applied, {1} failed, {2} skipped, {3} not started.</value></data>
   <data name="Setup_Title" xml:space="preserve"><value>Set up Tunero</value></data>
-  <data name="Setup_Location" xml:space="preserve"><value>Tunero runs from {0} right now.</value></data>
+  <data name="Setup_Location" xml:space="preserve"><value>Tunero was started from this folder: {0}</value></data>
   <data name="Setup_ProgramFiles" xml:space="preserve"><value>Put Tunero in Program Files</value></data>
-  <data name="Setup_ProgramFilesHint" xml:space="preserve"><value>Recommended. Only administrators can change Tunero there, Windows lists it under Installed apps, and the setting that applies your changes again after a Windows update needs it. The copy in {0} is removed.</value></data>
+  <data name="Setup_ProgramFilesHint" xml:space="preserve"><value>Recommended. Tunero then shows up under Installed apps like any program, only administrators can change it, and it can set your changes again after Windows updates. The downloaded file in {0} moves there; nothing else in that folder changes.</value></data>
   <data name="Setup_StartMenu" xml:space="preserve"><value>Add Tunero to the Start menu</value></data>
   <data name="Setup_StartMenuHint" xml:space="preserve"><value>Windows Search then finds Tunero. You can remove the entry any time in Settings.</value></data>
   <data name="Setup_Install" xml:space="preserve"><value>Install</value></data>
-  <data name="Setup_RunHere" xml:space="preserve"><value>Run from here</value></data>
+  <data name="Setup_RunHere" xml:space="preserve"><value>Run without installing</value></data>
   <data name="Setup_Failed" xml:space="preserve"><value>Tunero was not installed ({0}). It keeps running from here. Details: {1}</value></data>
   <data name="Setup_StepFolder" xml:space="preserve"><value>the folder in Program Files</value></data>
   <data name="Setup_StepCopy" xml:space="preserve"><value>copying the exe</value></data>
@@ -1883,10 +1935,10 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Reapply_UserFolderManual" xml:space="preserve"><value>Available when Tunero is in a folder only administrators can change (Program Files, or winget or Chocolatey for all users): the task starts it with administrator rights without asking.</value></data>
   <data name="Nav_InstallMedia" xml:space="preserve"><value>Windows install media</value></data>
   <data name="Media_Title" xml:space="preserve"><value>Windows install media</value></data>
-  <data name="Media_Intro" xml:space="preserve"><value>For reinstalling Windows or setting up another PC: build a Windows 11 ISO for a USB stick, with fewer preinstalled apps, no account questions and Tunero's profile on the first sign-in. You do not need it to use this PC.</value></data>
+  <data name="Media_Intro" xml:space="preserve"><value>Build a Windows 11 ISO for a USB stick, to reinstall Windows or set up another PC.</value></data>
   <data name="Media_SourceTitle" xml:space="preserve"><value>Source</value></data>
   <data name="Media_UseDownload" xml:space="preserve"><value>Download the newest Windows 11 from Microsoft</value></data>
-  <data name="Media_UseDownloadHint" xml:space="preserve"><value>Tunero asks Microsoft's media catalog for the newest version and, when you build, downloads the Windows image (about 6 GB) from Microsoft's servers. Tunero checks every file against Microsoft's checksum (SHA-256), so a damaged download is caught.</value></data>
+  <data name="Media_UseDownloadHint" xml:space="preserve"><value>The newest Windows 11 image (about 6 GB) from Microsoft's servers, every file checked against Microsoft's checksum.</value></data>
   <data name="Media_CheckCatalog" xml:space="preserve"><value>Check for the newest version</value></data>
   <data name="Media_CatalogStep_search" xml:space="preserve"><value>Catalog search</value></data>
   <data name="Media_CatalogStep_cab" xml:space="preserve"><value>Catalog download</value></data>
@@ -1902,7 +1954,7 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_X64Only" xml:space="preserve"><value>This PC has an ARM processor. Tunero builds x64 media only, for PCs with an Intel or AMD processor.</value></data>
   <data name="Media_EditionTitle" xml:space="preserve"><value>Edition</value></data>
   <data name="Media_Edition" xml:space="preserve"><value>Windows edition</value></data>
-  <data name="Media_EditionHint" xml:space="preserve"><value>The edition your product key or digital license is for. Tunero preselects this PC's edition if it is offered, otherwise Pro. With your own ISO, you choose from the editions it holds.</value></data>
+  <data name="Media_EditionHint" xml:space="preserve"><value>The edition your product key or digital license is for.</value></data>
   <data name="Media_Edition_Core" xml:space="preserve"><value>Windows 11 Home</value></data>
   <data name="Media_Edition_CoreN" xml:space="preserve"><value>Windows 11 Home N</value></data>
   <data name="Media_Edition_Professional" xml:space="preserve"><value>Windows 11 Pro</value></data>
@@ -1919,10 +1971,6 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_RemoveAppsDetail" xml:space="preserve"><value>No account on the new PC gets the apps you tick. Once the new PC is online, Windows or the Microsoft Store can install some of them again; the Remove apps page in Tunero removes them again.</value></data>
   <data name="Media_AppsChosen" xml:space="preserve"><value>{0} of {1} chosen</value></data>
   <data name="Media_AppsGroupAll" xml:space="preserve"><value>Select all: {0}</value></data>
-  <data name="Media_PartsTitle" xml:space="preserve"><value>Remove optional Windows parts</value></data>
-  <data name="Media_PartsText" xml:space="preserve"><value>Ticked parts are removed or turned off in the image; you can add them back later.</value></data>
-  <data name="Media_PartsDetail" xml:space="preserve"><value>After the installation, most parts come back with the command DISM /Add-Capability (it downloads them from Windows Update), Recall with Enable-WindowsOptionalFeature.</value></data>
-  <data name="Media_PartsSummary" xml:space="preserve"><value>Windows parts to remove: {0}</value></data>
   <data name="Media_AppsFromDownload" xml:space="preserve"><value>Every app a Microsoft image can hold: Tunero does not know yet which of them this download holds. It reads the image while it builds and skips the apps it does not have, so an app you leave unticked here may still not be on the new PC. Apps that are parts of Windows (such as the Store) are never listed and always stay.</value></data>
   <data name="Media_AppsReading" xml:space="preserve"><value>Reading which apps this edition of your ISO holds</value></data>
   <data name="Media_AppsFromIso" xml:space="preserve"><value>Apps this edition of your ISO holds: {0}. Apps it does not have are not listed. Apps that are parts of Windows (such as the Store) are never listed and always stay.</value></data>
@@ -1944,6 +1992,12 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_NameNotAscii" xml:space="preserve"><value>Windows Setup cannot create an account whose name has umlauts or accents. Write Juergen instead of Jürgen, for example.</value></data>
   <data name="Media_ProfileTitle" xml:space="preserve"><value>Apply a Tunero profile</value></data>
   <data name="Media_ProfileText" xml:space="preserve"><value>Tunero is copied onto the ISO and opens at the first sign-in. It scans that PC and applies the profile's recommendations; there, every change is listed on Tunero's Changes page and can be undone.</value></data>
+  <data name="Media_PresetTitle" xml:space="preserve"><value>Preset</value></data>
+  <data name="Media_PresetText" xml:space="preserve"><value>Sets the apps to remove and the profile in one step. You can change both afterwards.</value></data>
+  <data name="Media_Preset_standard" xml:space="preserve"><value>Standard</value></data>
+  <data name="Media_Preset_gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="Media_Preset_custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Media_PresetNote_gaming" xml:space="preserve"><value>The speed gain comes from the Gaming profile: at the first sign-in Tunero applies its recommended changes for that PC's hardware, and Laptop gaming on a laptop. Xbox apps stay because games need them.</value></data>
   <data name="Media_Profile" xml:space="preserve"><value>Profile</value></data>
   <data name="Media_ProfileNeedsRelease" xml:space="preserve"><value>Only the released Tunero.exe can be copied onto the ISO. This copy is a development build.</value></data>
   <data name="Media_UnsupportedTitle" xml:space="preserve"><value>Allow unsupported PCs</value></data>
@@ -1955,20 +2009,16 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_CompressionFaster" xml:space="preserve"><value>Faster build</value></data>
   <data name="Media_CompressionFasterText" xml:space="preserve"><value>The build is faster and the ISO is larger (install.wim).</value></data>
   <data name="Media_CompressionSmaller" xml:space="preserve"><value>Smaller ISO</value></data>
-  <data name="Media_CompressionSmallerText" xml:space="preserve"><value>The ISO is smaller; the build takes longer and needs room for both images while it runs (install.esd).</value></data>
+  <data name="Media_CompressionSmallerText" xml:space="preserve"><value>The ISO is smaller; the build takes longer and needs room for both images while it runs (install.esd). In a test on a virtual PC: 6.6 GB instead of 8.5 GB, about 40 minutes longer.</value></data>
   <data name="Media_UnsupportedSourceSupport" xml:space="preserve"><value>Microsoft: Windows 11 on devices that don't meet minimum system requirements</value></data>
   <data name="Media_UnsupportedSourceSpecs" xml:space="preserve"><value>Microsoft: Windows 11 specifications and system requirements</value></data>
-  <data name="Media_EncryptionTitle" xml:space="preserve"><value>Keep device encryption off</value></data>
-  <data name="Media_EncryptionText" xml:space="preserve"><value>Automatic device encryption stays off on every PC installed from this ISO: anyone who takes the drive out can read it.</value></data>
-  <data name="Media_EncryptionDetail" xml:space="preserve"><value>The drive is not encrypted unless you turn on BitLocker. Microsoft recommends keeping device encryption on for PCs that support it.</value></data>
-  <data name="Media_EncryptionSource" xml:space="preserve"><value>Microsoft: BitLocker overview, disable device encryption</value></data>
   <data name="Media_ReservedTitle" xml:space="preserve"><value>No reserved storage</value></data>
   <data name="Media_ReservedText" xml:space="preserve"><value>No space is kept for updates on PCs installed from this ISO, so an update can fail on a full drive.</value></data>
   <data name="Media_ReservedDetail" xml:space="preserve"><value>Microsoft does not document this value, and it has not been checked in a test installation yet.</value></data>
   <data name="Media_UpgradesTitle" xml:space="preserve"><value>Allow later upgrades on unsupported PCs</value></data>
   <data name="Media_UpgradesText" xml:space="preserve"><value>PCs installed from this ISO accept later upgrades with the setup.exe of a newer ISO without the hardware checks.</value></data>
   <data name="Media_UpgradesDetail" xml:space="preserve"><value>This does not help a PC on which this ISO's setup.exe is started now. Microsoft no longer documents this value; Tunero has not tested it yet.</value></data>
-  <data name="Media_Field_preventDeviceEncryption" xml:space="preserve"><value>Keep device encryption off</value></data>
+  <data name="Media_Field_preventDeviceEncryption" xml:space="preserve"><value>Keep device encryption off (this option was removed)</value></data>
   <data name="Media_Field_noReservedStorage" xml:space="preserve"><value>No reserved storage</value></data>
   <data name="Media_Field_allowUnsupportedUpgrades" xml:space="preserve"><value>Allow later upgrades on unsupported PCs</value></data>
   <data name="Media_SettingsFailed" xml:space="preserve"><value>Tunero could not write the settings into the Windows image.</value></data>
@@ -2013,7 +2063,6 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_Stage_Check" xml:space="preserve"><value>Checking the download</value></data>
   <data name="Media_Stage_Unpack" xml:space="preserve"><value>Unpacking the image</value></data>
   <data name="Media_Stage_Apps" xml:space="preserve"><value>Removing apps</value></data>
-  <data name="Media_Stage_Parts" xml:space="preserve"><value>Removing Windows parts</value></data>
   <data name="Media_Stage_Settings" xml:space="preserve"><value>Writing settings into the image</value></data>
   <data name="Media_Stage_Shrink" xml:space="preserve"><value>Cleaning up the image</value></data>
   <data name="Media_Stage_Compress" xml:space="preserve"><value>Compressing the image</value></data>
@@ -2065,7 +2114,6 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_DiscardFirstText" xml:space="preserve"><value>A saved build takes {0} on drive {1}. Build starts from the beginning, so the saved build is deleted first. Resume goes on from it instead.</value></data>
   <data name="Media_DiscardAndBuild" xml:space="preserve"><value>Discard and build</value></data>
   <data name="Media_DiscardFailed" xml:space="preserve"><value>The saved build could not be deleted now. Try again after the next start of Tunero.</value></data>
-  <data name="Media_SavedBuildSize" xml:space="preserve"><value>The saved build takes {0} on drive {1}.</value></data>
   <data name="Media_StageDone" xml:space="preserve"><value>Done</value></data>
   <data name="Media_StageRunning" xml:space="preserve"><value>Running</value></data>
   <data name="Media_StageFailed" xml:space="preserve"><value>Failed</value></data>
@@ -2092,8 +2140,9 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_Field_source" xml:space="preserve"><value>Source</value></data>
   <data name="Media_Field_language" xml:space="preserve"><value>Language</value></data>
   <data name="Media_Field_edition" xml:space="preserve"><value>Edition</value></data>
+  <data name="Media_Field_imageIndex" xml:space="preserve"><value>Image of the edition</value></data>
   <data name="Media_Field_removeApps" xml:space="preserve"><value>Apps to remove</value></data>
-  <data name="Media_Field_removeParts" xml:space="preserve"><value>Windows parts to remove</value></data>
+  <data name="Media_Field_removeParts" xml:space="preserve"><value>Windows parts to remove (this option was removed)</value></data>
   <data name="Media_Field_skipSetup" xml:space="preserve"><value>Account and setup questions</value></data>
   <data name="Media_Field_profile" xml:space="preserve"><value>Tunero profile</value></data>
   <data name="Media_Field_allowUnsupported" xml:space="preserve"><value>Allow unsupported PCs</value></data>
@@ -2223,12 +2272,10 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Media_Summary_Unreviewed" xml:space="preserve"><value>unreviewed apps to remove: {0}</value></data>
   <data name="Media_Summary_Account" xml:space="preserve"><value>account {0}</value></data>
   <data name="Media_Summary_Profile" xml:space="preserve"><value>profile {0}</value></data>
-  <data name="Media_Summary_Parts" xml:space="preserve"><value>Windows parts to remove: {0}</value></data>
   <data name="Media_Summary_Install" xml:space="preserve"><value>apps to install: {0}</value></data>
   <data name="Media_Summary_Smaller" xml:space="preserve"><value>smaller ISO</value></data>
   <data name="Media_Summary_Unsupported" xml:space="preserve"><value>allow unsupported PCs</value></data>
   <data name="Media_Summary_Upgrades" xml:space="preserve"><value>allow later upgrades on unsupported PCs</value></data>
-  <data name="Media_Summary_Encryption" xml:space="preserve"><value>keep device encryption off</value></data>
   <data name="Media_Summary_Reserved" xml:space="preserve"><value>no reserved storage</value></data>
   <data name="Media_Review_Title" xml:space="preserve"><value>Build this ISO?</value></data>
   <data name="Media_Review_Summary" xml:space="preserve"><value>Source: {0}. Output file: {1}</value></data>
@@ -2244,4 +2291,81 @@ The files are deleted permanently. Files in use are skipped.</value>
   <data name="Common_DetailsName" xml:space="preserve"><value>Details for {0}</value></data>
   <data name="Common_OptionsFor" xml:space="preserve"><value>Options for {0}</value></data>
   <data name="Export_LinkedFolder" xml:space="preserve"><value>{0} is reached through a link (a junction or symbolic link), so Tunero does not save there: a program could have put the link there. Choose the folder it points to, or another folder.</value></data>
+  <data name="Bench_P99" xml:space="preserve"><value>99th percentile {0} ms</value></data>
+  <data name="Bench_Loaded" xml:space="preserve"><value>Saved runs of {0}, last captured {1:g}.</value></data>
+  <data name="Bench_DoneNotSaved" xml:space="preserve"><value>Run added. It could not be saved and is gone when Tunero closes.</value></data>
+  <data name="Bench_LowNoDifference" xml:space="preserve"><value>1 % low: no measurable difference (A {0} FPS, B {1} FPS on average).</value></data>
+  <data name="Bench_LowBetter" xml:space="preserve"><value>1 % low: B is {0} % higher (A {1} FPS, B {2} FPS on average).</value></data>
+  <data name="Bench_LowWorse" xml:space="preserve"><value>1 % low: B is {0} % lower (A {1} FPS, B {2} FPS on average).</value></data>
+  <data name="Bench_PresentModeName" xml:space="preserve"><value>Present mode</value></data>
+  <data name="Media_FailedKeptDownload" xml:space="preserve"><value>The download is kept: Resume goes on from it with the same choices, while Build ISO deletes it and starts over. The saved build takes {0} on drive {1}.</value></data>
+  <data name="Media_FailedKeptImage" xml:space="preserve"><value>The finished Windows image is kept: Resume writes the ISO from it with the same choices, while Build ISO deletes it and starts over. The saved build takes {0} on drive {1}.</value></data>
+  <data name="Media_FailedNothingKept" xml:space="preserve"><value>Its work files were deleted, so Build ISO starts over from the beginning.</value></data>
+  <data name="Media_FailedNothingKeptDownload" xml:space="preserve"><value>Its work files and the download were deleted, so Build ISO starts over with the download.</value></data>
+  <data name="Media_FailedWorkFilesStay" xml:space="preserve"><value>Its work files could not all be deleted yet; the next start of Tunero removes them. Build ISO starts over from the beginning.</value></data>
+  <data name="Default_SetBack" xml:space="preserve"><value>Set back to Windows default</value></data>
+  <data name="Default_SetBackNote" xml:space="preserve"><value>Writes the values Windows ships with. Tunero backs up the current ones first, so the Changes page can undo it.</value></data>
+  <data name="Default_Source" xml:space="preserve"><value>Where the default comes from</value></data>
+  <data name="Default_ChangeSummary" xml:space="preserve"><value>Sets these values back to how Windows ships them, so the setting works as on a fresh Windows again. Tunero backs up the current values first.</value></data>
+  <data name="Default_ChangeTitle" xml:space="preserve"><value>Windows default: {0}</value></data>
+  <data name="Tweaks_HintMore" xml:space="preserve">
+    <value>Click a row to see what it changes and whether it can be undone, then use its switch.</value>
+  </data>
+  <data name="Advisor_HintMore" xml:space="preserve">
+    <value>Such as BIOS settings, memory slots, firmware updates and unexpected shutdowns. Select an item to read what to do.</value>
+  </data>
+  <data name="Net_HintMore" xml:space="preserve">
+    <value>The DNS servers look up website addresses for this PC. You do not have to change anything on this page.</value>
+  </data>
+  <data name="Cleanup_HintMore" xml:space="preserve">
+    <value>Your Documents, Pictures and Downloads folders are never part of it. What is safe to delete is ticked already; deleted files do not go to the Recycle Bin. Files in use and links to other folders are always skipped.</value>
+  </data>
+  <data name="Storage_PageHintMore" xml:space="preserve">
+    <value>Windows, program and game folders are never offered for deletion, and deleted files go to the Recycle Bin.</value>
+  </data>
+  <data name="Startup_HintMore" xml:space="preserve">
+    <value>Turn off apps you do not need right after sign-in: they stay installed and still open when you start them yourself. The switch works like the one in Task Manager, and the Changes page undoes it.</value>
+  </data>
+  <data name="Svc_HintMore" xml:space="preserve">
+    <value>Both are background programs without a window. Every change shows its exact effect first and can be undone.</value>
+  </data>
+  <data name="Tools_HintMore" xml:space="preserve">
+    <value>A PC that works fine needs none of the fixes: pick the card that matches your problem.</value>
+  </data>
+  <data name="Media_IntroMore" xml:space="preserve">
+    <value>With fewer preinstalled apps, no account questions and Tunero's profile on the first sign-in. You do not need it to use this PC.</value>
+  </data>
+  <data name="Health_HintMore" xml:space="preserve">
+    <value>The throttle check shows whether the PC slows itself down under load, the frame rate benchmark whether a change made a game faster.</value>
+  </data>
+  <data name="Changes_HintMore" xml:space="preserve">
+    <value>Removed apps are listed on Remove apps; cleaned files cannot be brought back.</value>
+  </data>
+  <data name="Info_More" xml:space="preserve">
+    <value>More information</value>
+  </data>
+  <data name="Throttle_HintMore" xml:space="preserve">
+    <value>Throttling means the processor or graphics card slows itself down, for example because it gets too hot or reaches a power limit. Start the check, then play a demanding game for the chosen time: Tunero reads the limits once per second. Nothing is changed.</value>
+  </data>
+  <data name="Bench_HintMore" xml:space="preserve">
+    <value>Shows whether a change made a game faster: Tunero measures the frame rate (FPS) with Intel PresentMon before (A) and after (B) the change. Capture at least three runs each in the same scene. A difference only counts when the ranges of the runs do not overlap.</value>
+  </data>
+  <data name="Sensors_HintMore" xml:space="preserve">
+    <value>Temperatures, load, clocks, power and fans every two seconds (LibreHardwareMonitor), and which programs use the processor, memory, graphics card and each drive. Peak is the highest value since you switched this on.</value>
+  </data>
+  <data name="Apps_SearchHintMore" xml:space="preserve">
+    <value>Type to filter the reviewed list below. Not in it? Search winget looks through the whole winget catalog. Tunero has not reviewed those apps: install one only if you trust its maker.</value>
+  </data>
+  <data name="Media_UseDownloadHintMore" xml:space="preserve">
+    <value>Tunero asks Microsoft's media catalog for the newest version and, when you build, downloads the Windows image (about 6 GB) from Microsoft's servers. Tunero checks every file against Microsoft's checksum (SHA-256), so a damaged download is caught.</value>
+  </data>
+  <data name="Media_EditionHintMore" xml:space="preserve">
+    <value>The edition your product key or digital license is for. Tunero preselects this PC's edition if it is offered, otherwise Pro. With your own ISO, you choose from the editions it holds.</value>
+  </data>
+  <data name="Svc_RulesShort" xml:space="preserve">
+    <value>Windows' own services are locked, except those Tunero explains.</value>
+  </data>
+  <data name="Debloat_CannotUndoMore" xml:space="preserve">
+    <value>Apps that are still in the Microsoft Store can be installed again from the Removed apps section at the end of the list. Only apps from a reviewed list are offered, never parts of Windows.</value>
+  </data>
 </root>

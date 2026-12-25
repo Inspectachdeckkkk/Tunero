@@ -1,5 +1,66 @@
 # Changelog
 
+## 1.8.5
+
+Fixes for two error messages, a window that opened too high, two wrong readings, and the classic right-click menu after the autumn 2026 updates.
+
+### Fixed
+
+- **Details pane:** selecting a scan result no longer fails with "Something went wrong" (#17).
+- **Result bar:** a message of several lines stays inside the bar, without a dark box around it.
+- **Install & update:** scrolling to the end of the app list no longer shows "Something went wrong".
+- **Window:** no longer opens with its title bar above the screen on small displays, for example 1920 x 1080 at 125 %.
+- **G-SYNC** is no longer reported as off just because no game uses it at that moment. Where the driver does not say whether it is on, Tunero tells you where to check.
+- **Overview:** a result that is only worth a look shows its Fix button when it has a one-click fix.
+- **Classic right-click menu** works with the new menu of the autumn 2026 updates. If you already use it, open its details and select Apply again.
+- **Live readings:** an NVMe drive shows its temperature, not its temperature limit.
+
+## 1.8.2
+
+Presets for Windows install media.
+
+### Added
+
+- **Windows install media:** presets. Gaming removes the consumer apps and Teams, keeps the Xbox apps games need, and applies the Gaming profile at the first sign-in.
+
+### Changed
+
+- **Windows install media:** a PC installed with the Gaming profile gets Laptop gaming when it is a laptop.
+
+## 1.8.1
+
+Set back to Windows default, faster pages and a sign-out that waits for a running change.
+
+### Added
+
+- **Set back to Windows default** in the details pane for 173 tweaks, with defaults from Microsoft's pages or measured on a fresh Windows.
+- **Startup:** Delete entry also covers exit monitors, RunOnceEx commands, icon overlays and copy hooks.
+- **Text size** from 100 to 150 %, following Windows' own by default.
+- **Overview:** a "Free up space and start faster" section; **Changes:** a Values button with the original values.
+- **winget:** `winget install jozuern.Tunero`.
+
+### Changed
+
+- **Faster:** pages load about 4 seconds sooner after the first scan and most open in a third of the time.
+- **Clearer changes:** Apply recommended and Undo all list what they do first; Undo all says what it could not undo.
+- **Search** finds registry value names and everyday words; German umlauts match again.
+- **Tidier pages** with one-line intros and an info button; plainer German throughout.
+- **Keyboard and screen readers:** one Tab stop for the navigation and spoken verdicts and counts.
+- **Runtime:** .NET 10.0.16.
+
+### Removed
+
+- **Windows install media:** Remove optional Windows parts and Keep device encryption off did not work in tests.
+
+### Fixed
+
+- **Command line runs:** a sign-out no longer ends `--apply` or `--undo-all` halfway: they show a small window, and Windows waits with the reason.
+- **Update all** from a winget copy of Tunero no longer fails on Tunero with "Access is denied".
+- **Restore points:** System Protection on another drive alone no longer counts as on.
+- **Drivers:** dates up to the 12th no longer swap day and month.
+- **Remove apps:** screen readers reach the app rows again.
+- **Storage:** an analysis started on another tab no longer fails.
+
 ## 1.7.0
 
 Easier for newcomers: plainer page intros, a calmer default view and a navigation rail ordered from everyday to advanced.

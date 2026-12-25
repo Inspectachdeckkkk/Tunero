@@ -278,8 +278,8 @@ public sealed partial class StartupRow : SwitchRow
     /// <summary>The signature in words for every result, also Not signed and Invalid (the export has no tags column).</summary>
     public string ExportSignatureText { get; private set; } = "";
 
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(MetaText), nameof(SimpleMetaText), nameof(TriggerMetaText))] private string _publisherText = "";
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(MetaText), nameof(SimpleMetaText), nameof(TriggerMetaText))] private string _signatureText = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(MetaText), nameof(SimpleMetaText), nameof(TriggerMetaText), nameof(HelpText))] private string _publisherText = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(MetaText), nameof(SimpleMetaText), nameof(TriggerMetaText), nameof(HelpText))] private string _signatureText = "";
     [ObservableProperty] private bool _isMicrosoft;
 
     /// <summary>Kind, publisher and signature (technical view); parts not known yet (signatures load after the list) are left out.</summary>
@@ -296,7 +296,18 @@ public sealed partial class StartupRow : SwitchRow
     /// Why the row needs attention, as short tags ("Not signed", "Runs a script") with a tooltip that says what each means:
     /// the warning icon alone says only that.
     /// </summary>
-    [ObservableProperty] private IReadOnlyList<AttentionTag> _attentionTags = [];
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HelpText))] private IReadOnlyList<AttentionTag> _attentionTags = [];
+
+    /// <summary>
+    /// What a screen reader adds to the switch's name: why the row needs attention and the row's line, as the eye reads
+    /// them beside it (the switch's tooltip, which help text replaces, comes last).
+    /// </summary>
+    public string HelpText => string.Join(". ", new[]
+    {
+        AttentionTags.Count > 0 ? Loc.Instance.Format("Startup_AttentionSpoken", string.Join(", ", AttentionTags.Select(t => t.Text))) : "",
+        SimpleMetaText,
+        SwitchTip ?? "",
+    }.Where(x => x.Length > 0));
     [ObservableProperty] private string? _virusTotalText;
     [ObservableProperty] private string? _virusTotalUrl;
 
@@ -471,9 +482,15 @@ public sealed partial class StartupViewModel(IPageHost owner, AppServices servic
         var rows = _all.ToList();
         try
         {
-            var signatures = await Task.Run(() => rows.AsParallel().AsOrdered().WithDegreeOfParallelism(4)
-                .Select(row => (Signature: SignatureVerifier.Verify(row.Entry.ImagePath), ScriptHost: row.Entry.RunsScriptHost, Description: StartupRow.FileDescription(row.Entry)))
-                .ToList());
+            var signatures = await Task.Run(() =>
+            {
+                var read = rows.AsParallel().AsOrdered().WithDegreeOfParallelism(SignatureVerifier.Parallelism)
+                    .Select(row => (Signature: SignatureVerifier.VerifyRemembered(row.Entry.ImagePath), ScriptHost: row.Entry.RunsScriptHost,
+                        Description: StartupRow.FileDescription(row.Entry)))
+                    .ToList();
+                SignatureVerifier.SaveRemembered();
+                return read;
+            });
             for (var i = 0; i < rows.Count; i++) rows[i].SetSignature(signatures[i].Signature, signatures[i].ScriptHost, lang, signatures[i].Description);
         }
         finally
@@ -583,7 +600,9 @@ public sealed partial class StartupViewModel(IPageHost owner, AppServices servic
             if (passes && InOpenTab(r, tab, kind)) shown.Add(r);
         }
         Rows.Clear();
-        foreach (var r in shown.OrderByDescending(r => r.IsNew).ThenByDescending(r => r.NeedsAttention).ThenBy(r => r.Entry.Kind).ThenBy(r => r.DisplayName, StringComparer.CurrentCultureIgnoreCase))
+        // What starts comes first, the entries that are off after it: people come to turn something off, and three
+        // warnings on entries that were off already filled the first screen.
+        foreach (var r in shown.OrderByDescending(r => r.IsNew).ThenByDescending(r => r.IsOn).ThenByDescending(r => r.NeedsAttention).ThenBy(r => r.Entry.Kind).ThenBy(r => r.DisplayName, StringComparer.CurrentCultureIgnoreCase))
             Rows.Add(r);
         // The counts wait for the signatures, as the summary does: until then Windows' own entries are not hidden yet.
         foreach (var t in Tabs)

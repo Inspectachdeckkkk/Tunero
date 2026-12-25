@@ -116,7 +116,9 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
     public static string TitleOf(TweakDefinition t, string lang)
     {
         var title = DocStore.GetOrEnglish(t.DocId, lang)?.Title ?? t.Id;
-        return t.Subject is { Length: > 0 } s ? $"{title}: {s}" : title;
+        if (t.Subject is { Length: > 0 } s) title = $"{title}: {s}";
+        // "Set back to Windows default" shares the tweak's page: its change says which of the two it is.
+        return WindowsDefaults.IsDefaultId(t.Id) ? Loc.Instance.Format("Default_ChangeTitle", title) : title;
     }
 
     /// <summary>
@@ -132,6 +134,8 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
 
     public string Summary(TweakDefinition t)
     {
+        // The tweak's own summary says what turning it on does: setting it back does the opposite.
+        if (WindowsDefaults.IsDefaultId(t.Id)) return Loc.Instance["Default_ChangeSummary"];
         var lang = Loc.Instance.Language;
         var page = DocStore.GetOrEnglish(t.DocId, lang);
         return page?.Section(DocHeadings.Summary(page.Language))?.Body ?? "";
@@ -217,7 +221,7 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
         ChangeLogText.Remember(t);
         var currentFacts = facts();
         var status = await Task.Run(() => services.Engine.Detect(t, currentFacts));
-        var request = ConfirmRequestFor(t, status, expertMode(), Title(t), Summary(t), await Task.Run(() => services.Engine.Preview(t)));
+        var request = ConfirmRequestFor(t, status, expertMode(), Title(t), Summary(t), await Task.Run(() => services.Engine.Preview(t))) with { Note = RestorePointNote() };
         var confirm = dialogs.ConfirmApply(request);
         if (confirm is null) return false;
 
@@ -243,6 +247,26 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
         return written;
     }, false);
 
+    /// <summary>
+    /// Before the session's first change the engine creates a restore point and, for it, lifts Windows' limit of one a
+    /// day, a backed-up change of its own: said where the change is confirmed, not found afterwards on the Changes page.
+    /// </summary>
+    private string? RestorePointNote() => services.Engine.RestorePointPending ? Loc.Instance["Confirm_RestorePointFirst"] : null;
+
+    /// <summary>
+    /// The result of a batch: what was applied, and only when there are any, what was not needed or possible and what
+    /// failed, by name. "12 applied, 0 failed, 0 skipped" named nothing and left "skipped" unexplained.
+    /// </summary>
+    internal string BatchText(BatchOutcome outcome)
+    {
+        var parts = new List<string> { Loc.Instance.Format("Result_BatchApplied", outcome.Applied) };
+        if (outcome.Skipped > 0) parts.Add(Loc.Instance.Format("Result_BatchNotNeeded", outcome.Skipped));
+        if (outcome.Failed > 0)
+            parts.Add(Loc.Instance.Format("Result_BatchFailedNames", string.Join(", ",
+                outcome.Results.Where(r => r.Result.Outcome == ApplyOutcome.Failed).Select(r => Title(r.Tweak)))));
+        return string.Join(" ", parts);
+    }
+
     /// <summary>The confirmation dialog of one tweak (also used by the --confirm-shot developer switch).</summary>
     public static ConfirmRequest ConfirmRequestFor(TweakDefinition t, TweakStatus status, bool expert, string title, string summary, IReadOnlyList<ChangeLine> preview)
     {
@@ -257,11 +281,42 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
         var warnings = new List<string>();
         if (t.Preview) warnings.Add(labels.Get(lang, "preview.warning"));
         if (t.IsBootCritical) warnings.Add(labels.Get(lang, "undo.bootCritical"));
+        // The footer promises undo for every change: a change that deletes data says here what undo cannot bring back.
+        if (t.Reversibility == Reversibility.Permanent) warnings.Add(labels.Get(lang, "undo.permanent"));
         // What stops the change goes first and keeps Apply off; notes about the change stay warnings below it.
         var blocks = status.Blocks.Where(b => b.ReasonKey is not ("block.antiCheat" or "block.expertMode")).Select(b => BlockText(b, lang)).ToList();
         if (t.EffectiveRisk == Risk.Expert && !expert) blocks.Add(labels.Get(lang, "block.expertMode"));
         var antiCheat = status.Blocks.FirstOrDefault(b => b.ReasonKey == "block.antiCheat") is { } ac ? labels.Get(lang, ac.ReasonKey) + ac.Detail : null;
         return new ConfirmRequest(title, summary, preview, badges, warnings, antiCheat, false) { Blocks = blocks, Duration = Durations.For(t) };
+    }
+
+    /// <summary>
+    /// Shows what a change wrote and the original values Undo writes back, read from its backup, in the confirmation's
+    /// table with only a Close button: the Changes page said "Values: 9" and the values were seen only after pressing Undo.
+    /// </summary>
+    public void ShowValues(string tweakId, string title)
+    {
+        TweakBackup? backup;
+        try
+        {
+            backup = services.Store.Get(tweakId);
+        }
+        catch (BackupUnreadableException ex)
+        {
+            Report(Loc.Instance.Format("Result_Error", ex.Message), InfoBarSeverity.Error);
+            return;
+        }
+        if (backup is null)
+        {
+            Report(Loc.Instance["Tweak_NoBackup"], InfoBarSeverity.Warning);
+            return;
+        }
+        var lines = backup.Entries.Select(e => new ChangeLine(e.Description, e.Applied?.Display ?? "?", e.Original.Display, e.Label)).ToList();
+        dialogs.ConfirmApply(new ConfirmRequest(title, Loc.Instance["Changes_ValuesSummary"], lines, [], [], null, true)
+        {
+            ViewOnly = true,
+            Footer = Loc.Instance.Format("Changes_ValuesFooter", backup.LastApplied.LocalDateTime.ToString("g")),
+        });
     }
 
     /// <summary>Confirms and undoes one tweak from its backup.</summary>
@@ -316,15 +371,15 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
     /// </summary>
     public Task<bool> UndoAllAsync(bool confirm = true, string? incompleteNote = null) => ExclusiveAsync("undo all", async () =>
     {
-        var count = await Task.Run(() =>
+        var backups = await Task.Run(() =>
         {
-            var backups = services.Store.All();
+            var all = services.Store.All();
             // The undo deletes the backups that hold run-time tweaks: keep their titles for the change log.
-            foreach (var b in backups)
-                if (services.Engine.Resolve(b) is { } t) ChangeLogText.Remember(t);
-            return backups.Count;
+            return all.Select(b => (Backup: b, Tweak: services.Engine.Resolve(b))).ToList();
         });
-        if (count == 0 || (confirm && !dialogs.ConfirmUndoAll(count))) return false;
+        foreach (var (_, t) in backups)
+            if (t is not null) ChangeLogText.Remember(t);
+        if (backups.Count == 0 || (confirm && !ConfirmUndoAll(backups))) return false;
         // No Stop: the uninstall undoes everything before it removes the app, and must not end up with half of it.
         using var work = Work.Begin(Loc.Instance["Work_UndoAll"]);
         try
@@ -335,7 +390,7 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
                 work.Step(s.Done, s.Total, s.Tweak is { } t ? Title(t) : null);
             }));
             if (outcome.Failed == 0) Report(Loc.Instance.Format("Result_UndoAll", outcome.Results.Count), InfoBarSeverity.Success);
-            else Report((Loc.Instance.Format("Result_UndoAllIncomplete", outcome.Undone, outcome.Failed) + " " + incompleteNote).TrimEnd(), InfoBarSeverity.Error);
+            else Report((UndoAllIncompleteText(outcome) + " " + incompleteNote).TrimEnd(), InfoBarSeverity.Error);
             return outcome.Failed == 0;
         }
         finally
@@ -343,6 +398,33 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
             Changed?.Invoke(this, null);
         }
     }, false);
+
+    /// <summary>
+    /// Which changes Undo all could not undo, with the first reason of each: "Not fully undone: 1" named neither, and the
+    /// Changes page it pointed to has no field for a reason.
+    /// </summary>
+    internal static string UndoAllIncompleteText(UndoAllOutcome outcome) => Loc.Instance.Format("Result_UndoAllIncomplete", outcome.Undone,
+        string.Join("; ", outcome.Results.Where(r => !r.Result.Success)
+            .Select(r => r.Result.Errors.FirstOrDefault() is { Length: > 0 } why ? $"{TitleOf(r.Tweak, Loc.Instance.Language)} ({why.TrimEnd('.')})" : TitleOf(r.Tweak, Loc.Instance.Language))));
+
+    /// <summary>
+    /// Undo all asks with the list the other undos show, the changes by name and every value that goes back: it said only
+    /// "Changes to undo: 12".
+    /// </summary>
+    private bool ConfirmUndoAll(IReadOnlyList<(TweakBackup Backup, TweakDefinition? Tweak)> backups)
+    {
+        var lang = Loc.Instance.Language;
+        string Name((TweakBackup Backup, TweakDefinition? Tweak) x) => x.Tweak is { } t ? Title(t) : x.Backup.TweakId;
+        var lines = backups.SelectMany(x => x.Backup.Entries.Select(e =>
+            new ChangeLine($"{Name(x)}\n{e.Description}", e.Applied?.Display ?? "?", e.Original.Display, e.Label))).ToList();
+        var warnings = backups.Any(x => x.Tweak?.IsBootCritical == true) ? new List<string> { Labels.Current.Get(lang, "undo.bootCritical") } : [];
+        return dialogs.ConfirmApply(new ConfirmRequest(Loc.Instance["UndoAll_Title"], Loc.Instance["UndoAll_Text"], lines, [], warnings, null, true)
+        {
+            Items = backups.Select(Name).ToList(),
+            Primary = Loc.Instance["Changes_UndoAll"],
+            Duration = Durations.For(backups.Select(x => x.Tweak).OfType<TweakDefinition>()),
+        }) is not null;
+    }
 
     /// <summary>
     /// Undoes several changes of this app after one confirmation listing every value that goes back (the Tweaks page's
@@ -418,7 +500,8 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
         if (tweaks.Any(t => t.Restart)) badges.Add(Labels.Current.Get(lang, "badge.restart"));
         var duration = Durations.For(tweaks);
         if (duration is not null) badges.Add(Labels.Current.Get(lang, "badge.takesMinutes"));
-        if (dialogs.ConfirmApply(new ConfirmRequest(title, summary, preview, badges, [], null, false) { Duration = duration }) is null) return [];
+        if (dialogs.ConfirmApply(new ConfirmRequest(title, summary, preview, badges, [], null, false)
+            { Duration = duration, Note = RestorePointNote(), Items = tweaks.Select(Title).ToList() }) is null) return [];
 
         // Stop ends the batch after the change that runs: every change is applied whole or not at all.
         using var stop = new CancellationTokenSource();
@@ -445,7 +528,7 @@ public sealed class ChangeRunner(AppServices services, IDialogs dialogs, Func<Fa
         }
         var text = outcome.Stopped
             ? Loc.Instance.Format("Result_BatchStopped", outcome.Applied, outcome.Failed, outcome.Skipped, tweaks.Count - outcome.Results.Count)
-            : Loc.Instance.Format("Result_Batch", outcome.Applied, outcome.Failed, outcome.Skipped);
+            : BatchText(outcome);
         Report(outcome.BackupsNotUpdated ? $"{text} {Loc.Instance["Result_BackupsNotUpdated"]}" : text,
             outcome.Failed > 0 || outcome.BackupsNotUpdated || outcome.Stopped ? InfoBarSeverity.Warning : InfoBarSeverity.Success);
         // Several changes at once: null makes the app read everything again (a single page-level item would not).

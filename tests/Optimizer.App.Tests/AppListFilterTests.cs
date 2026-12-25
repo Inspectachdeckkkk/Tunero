@@ -1,8 +1,14 @@
+using System.IO;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
+using System.Windows.Input;
+using System.Xml.Linq;
 using Optimizer.App.Services;
 using Optimizer.App.ViewModels;
+using Optimizer.App.Views;
 using Optimizer.Core.Apps;
 using Optimizer.Core.Catalog;
+using Optimizer.Core.Tests;
 
 namespace Optimizer.App.Tests;
 
@@ -13,11 +19,15 @@ namespace Optimizer.App.Tests;
 /// switches the language, so the class runs in the collection that keeps such tests apart.
 /// </summary>
 [Collection(nameof(ChangeGateCollection))]
-public sealed class AppListFilterTests
+public sealed partial class AppListFilterTests : IDisposable
 {
-    private static AppsViewModel ListPage(Func<string?> goal)
+    private readonly AppFixture _app = new();
+
+    public void Dispose() => _app.Dispose();
+
+    private AppsViewModel ListPage(Func<string?> goal)
     {
-        var page = new AppsViewModel(new FakePageHost(), null!, new FakeDialogs()) { UsageGoal = goal };
+        var page = new AppsViewModel(_app.Host, _app.Services, _app.Dialogs) { UsageGoal = goal };
         page.ShowApps();
         return page;
     }
@@ -77,7 +87,7 @@ public sealed class AppListFilterTests
     public async Task TheDriversTabSaysWhichDriversAreOld()
     {
         var today = DateTime.Today;
-        var page = new AppsViewModel(new FakePageHost(), null!, new FakeDialogs())
+        var page = new AppsViewModel(_app.Host, _app.Services, _app.Dialogs)
         {
             ReadDrivers = () =>
             [
@@ -106,6 +116,7 @@ public sealed class AppListFilterTests
     {
         var language = Loc.Instance.Language;
         var page = ListPage(() => "gaming");
+        var programs = new ProgramsViewModel(_app.Host, _app.Services, _app.Dialogs);
         string? category = null, sort = null;
         object? shownCategory = null, shownSort = null;
         Exception? error = null;
@@ -114,14 +125,15 @@ public sealed class AppListFilterTests
             try
             {
                 var categories = Box(page, nameof(AppsViewModel.AppCategories), nameof(AppsViewModel.AppCategory));
-                var sorts = Box(page, nameof(AppsViewModel.ProgramSorts), nameof(AppsViewModel.ProgramSort));
+                var sorts = Box(programs, nameof(ProgramsViewModel.ProgramSorts), nameof(ProgramsViewModel.ProgramSort));
                 categories.SelectedValue = "browsers";
                 sorts.SelectedValue = "size";
 
                 Loc.Instance.SetLanguage(language == "de" ? "en" : "de");
                 page.RelabelFilters();
+                programs.RelabelSort();
 
-                (category, sort) = (page.AppCategory, page.ProgramSort);
+                (category, sort) = (page.AppCategory, programs.ProgramSort);
                 (shownCategory, shownSort) = (categories.SelectedValue, sorts.SelectedValue);
             }
             catch (Exception ex)
@@ -145,8 +157,33 @@ public sealed class AppListFilterTests
         Assert.All(page.ShownApps, r => Assert.Equal("browsers", Category(r)));
     }
 
+    [GeneratedRegex(@"^\{Binding DataContext\.Apps\.(\w+),")]
+    private static partial Regex AppsCommand();
+
+    /// <summary>
+    /// The tab's list holds a part above and one below the app rows. Scrolled to its end, WPF reuses an app row's container
+    /// for the part below, and for a moment the row's buttons ask their commands about that part: a command that takes only
+    /// app rows throws then ("Something went wrong" in 1.8.1 and 1.8.2).
+    /// </summary>
+    [Fact]
+    public void TheRowCommandsTakeEveryItemOfTheList()
+    {
+        var page = ListPage(() => "gaming");
+        var row = XDocument.Load(Path.Combine(RepoPaths.App, "Views", "AppsPage.xaml")).Descendants()
+            .Single(e => e.Name.LocalName == "DataTemplate" && (string?)e.Attribute("DataType") == "{x:Type vm:AppRow}");
+        var commands = row.Descendants().Where(e => (string?)e.Attribute("CommandParameter") == "{Binding}")
+            .Select(e => AppsCommand().Match((string?)e.Attribute("Command") ?? "").Groups[1].Value).ToList();
+        Assert.Equal(["InstallCommand", "UpdateAppCommand"], commands);
+        foreach (var name in commands)
+        {
+            var command = (ICommand)typeof(AppsViewModel).GetProperty(name)!.GetValue(page)!;
+            foreach (var item in new object[] { new AppsListHead(), page.ShownApps[0], new AppsListFoot() })
+                Assert.Null(Record.Exception(() => command.CanExecute(item)));
+        }
+    }
+
     /// <summary>A box bound like the ones on the pages: the options as its list, the chosen key both ways.</summary>
-    private static System.Windows.Controls.ComboBox Box(AppsViewModel page, string options, string chosen)
+    private static System.Windows.Controls.ComboBox Box(PageViewModel page, string options, string chosen)
     {
         var box = new System.Windows.Controls.ComboBox { SelectedValuePath = nameof(FilterOption.Key), DataContext = page };
         box.SetBinding(System.Windows.Controls.ItemsControl.ItemsSourceProperty, new System.Windows.Data.Binding(options));
@@ -159,8 +196,9 @@ public sealed class AppListFilterTests
     [Fact]
     public async Task AFailedDriverReadIsSaidInTheDriversTabOnly()
     {
-        var host = new FakePageHost { CurrentPage = Page.Debloat };
-        var page = new AppsViewModel(host, null!, new FakeDialogs()) { ReadDrivers = () => throw new COMException("RPC server unavailable") };
+        var host = _app.Host;
+        host.CurrentPage = Page.Debloat;
+        var page = new AppsViewModel(host, _app.Services, _app.Dialogs) { ReadDrivers = () => throw new COMException("RPC server unavailable") };
 
         await page.LoadDriversAsync();
 

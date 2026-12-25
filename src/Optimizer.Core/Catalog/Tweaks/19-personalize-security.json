@@ -35,7 +35,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
           "name": "SearchOnTaskbarMode",
           "kind": "dword",
-          "value": 0
+          "value": 0,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search"}
         }
       ],
       "sources": [
@@ -77,7 +78,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
           "name": "SearchOnTaskbarMode",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search"}
         }
       ],
       "sources": [
@@ -116,7 +118,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "HideTaskViewButton",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"}
         }
       ],
       "sources": [
@@ -155,7 +158,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "HideRecentlyAddedApps",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/configuration/start/policy-settings"}
         }
       ],
       "sources": [
@@ -194,7 +198,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "ShowOrHideMostUsedApps",
           "kind": "dword",
-          "value": 2
+          "value": 2,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"}
         }
       ],
       "sources": [
@@ -219,7 +224,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
           "name": "DisableAcrylicBackgroundOnLogon",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -257,7 +263,8 @@
           "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
           "name": "EnableFirstLogonAnimation",
           "kind": "dword",
-          "value": 0
+          "value": 0,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -282,7 +289,8 @@
           "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
           "name": "VerboseStatus",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -310,7 +318,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "ShowHibernateOption",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-windowsexplorer"}
         }
       ],
       "sources": [
@@ -335,7 +344,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "NoUseStoreOpenWith",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"}
         },
         {
           "type": "registry",
@@ -343,7 +353,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "NoNewAppAlert",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-windowsexplorer"}
         }
       ],
       "sources": [
@@ -370,7 +381,8 @@
           "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
           "name": "NoResolveSearch",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         },
         {
           "type": "registry",
@@ -378,7 +390,8 @@
           "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
           "name": "NoResolveTrack",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -416,7 +429,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace",
           "name": "AllowWindowsInkWorkspace",
           "kind": "dword",
-          "value": 0
+          "value": 0,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsinkworkspace"}
         }
       ],
       "sources": [
@@ -504,7 +518,8 @@
           "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
           "name": "LongPathsEnabled",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"value": 0, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -543,7 +558,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
           "name": "PUAProtection",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"}
         }
       ],
       "sources": [
@@ -581,7 +597,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
           "name": "EnableNetworkProtection",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"}
         }
       ],
       "sources": [
@@ -634,7 +651,8 @@
           "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment",
           "name": "MP_FORCE_USE_SANDBOX",
           "kind": "string",
-          "value": "1"
+          "value": "1",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -672,7 +690,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CredUI",
           "name": "DisablePasswordReveal",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-credentialsui"}
         }
       ],
       "sources": [
@@ -697,7 +716,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
           "name": "EnableMulticast",
           "kind": "dword",
-          "value": 0
+          "value": 0,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient"}
         }
       ],
       "sources": [
@@ -736,7 +756,8 @@
           "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
           "name": "DisableAutomaticRestartSignOn",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -774,7 +795,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
           "name": "fAllowToGetHelp",
           "kind": "dword",
-          "value": 0
+          "value": 0,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-remoteassistance"}
         }
       ],
       "sources": [
@@ -812,7 +834,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Connect",
           "name": "AllowProjectionToPC",
           "kind": "dword",
-          "value": 0
+          "value": 0,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-wirelessdisplay"}
         }
       ],
       "sources": [
@@ -837,7 +860,8 @@
           "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
           "name": "NoDriveTypeAutoRun",
           "kind": "dword",
-          "value": 255
+          "value": 255,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -863,11 +887,13 @@
           "path": "SYSTEM\\CurrentControlSet\\Control\\BitLocker",
           "name": "PreventDeviceEncryption",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
-        "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"
+        "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/",
+        "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-bitlocker"
       ]
     },
     {
@@ -888,7 +914,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
           "name": "DisablePCA",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat"}
         }
       ],
       "sources": [
@@ -913,7 +940,8 @@
           "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
           "name": "DisableBandwidthThrottling",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -941,7 +969,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
           "name": "PreventIndexOnBattery",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc732491(v=ws.10)"}
         }
       ],
       "sources": [

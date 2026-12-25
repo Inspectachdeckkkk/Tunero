@@ -10,7 +10,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Style="{StaticResource PageRoot}">
             <ui:TextBlock Style="{StaticResource PageTitle}" Text="{l:Tr Health_Title}" />
-            <ui:TextBlock Style="{StaticResource PageIntro}" Text="{l:Tr Health_Hint}" />
+            <ContentControl Style="{StaticResource IntroInfo}" Content="{l:Tr Health_Hint}" v:InfoTip.Text="{l:Tr Health_HintMore}" />
 
             <!-- Drives -->
             <ui:TextBlock Style="{StaticResource SectionHeader}" Text="{l:Tr Health_Disks}" Margin="0,0,0,8" />
@@ -35,7 +35,7 @@
 
             <!-- Throttle check -->
             <ui:TextBlock Style="{StaticResource SectionHeader}" Text="{l:Tr Throttle_Title}" />
-            <ui:TextBlock Style="{StaticResource Caption}" Text="{l:Tr Throttle_Hint}" Margin="0,0,0,8" />
+            <ContentControl Style="{StaticResource CaptionInfo}" Content="{l:Tr Throttle_Hint}" v:InfoTip.Text="{l:Tr Throttle_HintMore}" Margin="0,0,0,8" />
             <ui:Card Padding="{StaticResource CardPadding}">
                 <StackPanel>
                     <WrapPanel>
@@ -54,7 +54,7 @@
 
             <!-- Benchmark -->
             <ui:TextBlock Style="{StaticResource SectionHeader}" Text="{l:Tr Bench_Title}" />
-            <ui:TextBlock Style="{StaticResource Caption}" Text="{l:Tr Bench_Hint}" Margin="0,0,0,8" />
+            <ContentControl Style="{StaticResource CaptionInfo}" Content="{l:Tr Bench_Hint}" v:InfoTip.Text="{l:Tr Bench_HintMore}" Margin="0,0,0,8" />
 
             <ui:Card Padding="{StaticResource CardPadding}">
                 <StackPanel>
@@ -155,20 +155,27 @@
                             <DataTemplate>
                                 <Grid Margin="0,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="60" />
-                                        <ColumnDefinition Width="160" />
-                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="48" />
+                                        <ColumnDefinition Width="112" />
+                                        <ColumnDefinition Width="144" />
+                                        <ColumnDefinition Width="184" />
+                                        <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <ui:TextBlock FontTypography="BodyStrong" Text="{Binding Label}" />
                                     <ui:TextBlock Grid.Column="1" FontTypography="Body" Text="{Binding AvgFps}" />
                                     <ui:TextBlock Grid.Column="2" FontTypography="Body" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Low}" />
-                                    <ui:TextBlock Grid.Column="3" FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Frames}" VerticalAlignment="Center" />
+                                    <ui:TextBlock Grid.Column="3" FontTypography="Body" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding P99}" />
+                                    <ui:TextBlock Grid.Column="4" FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Frames}" VerticalAlignment="Center" />
+                                    <ui:TextBlock Grid.Column="5" FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PresentMode}" VerticalAlignment="Center"
+                                                  Margin="16,0,0,0" TextTrimming="CharacterEllipsis" ToolTip="{l:Tr Bench_PresentModeName}"
+                                                  Visibility="{Binding DataContext.ShowTechnical, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}" />
                                 </Grid>
                             </DataTemplate>
                         </v:ItemList.ItemTemplate>
                     </v:ItemList>
                     <ui:TextBlock FontTypography="BodyStrong" Text="{Binding Health.ComparisonText}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="{Binding Health.ComparisonText, Converter={StaticResource NullToVisibility}}" />
+                    <ui:TextBlock FontTypography="Body" Text="{Binding Health.LowComparisonText}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="{Binding Health.LowComparisonText, Converter={StaticResource NullToVisibility}}" />
                 </StackPanel>
             </ui:Card>
 
@@ -181,7 +188,7 @@
                 <ui:CardControl.Header>
                     <StackPanel>
                         <ui:TextBlock FontTypography="BodyStrong" Text="{l:Tr Sensors_Live}" />
-                        <ui:TextBlock Style="{StaticResource Caption}" Text="{l:Tr Sensors_Hint}" Margin="0,4,0,0" />
+                        <ContentControl Style="{StaticResource CaptionInfo}" Content="{l:Tr Sensors_Hint}" v:InfoTip.Text="{l:Tr Sensors_HintMore}" Margin="0,4,0,0" />
                         <ui:TextBlock Style="{StaticResource Caption}" Text="{Binding Health.PawnIoText}" Margin="0,4,0,0" />
                     </StackPanel>
                 </ui:CardControl.Header>

@@ -65,8 +65,8 @@ public sealed partial class InstallMediaViewModel
     /// Developer aid: the sample catalog instead of Microsoft's, a sample own ISO, and a build that only shows its stages,
     /// then a sample failure and the next time a sample success. Nothing goes to the network, attaches or runs.
     /// <paramref name="show"/>, comma-separated: "fail" or "done" shows that result at once, "expand" unfolds the change
-    /// cards, "progress" starts a build that stays in the middle of Apps (the stage list mid-build), "review" turns on the Expert option that warns in the review (and the Windows parts card with four parts), "parts" turns on the Windows parts card with four parts ticked, "iso" chooses the sample own ISO, "umlaut" types an account name Setup cannot create, "cleanup" shows the Build card while the start cleanup
-    /// runs, "dropped" shows the note about remembered choices that no longer fit, "smaller" chooses Smaller ISO (for screenshots),
+    /// cards, "progress" starts a build that stays in the middle of Apps (the stage list mid-build), "review" turns on the Expert option that warns in the review, "iso" chooses the sample own ISO, "umlaut" types an account name Setup cannot create, "cleanup" shows the Build card while the start cleanup
+    /// runs, "dropped" shows the note about remembered choices that no longer fit, "smaller" chooses Smaller ISO and "gaming" the Gaming preset (for screenshots),
     /// "resume" offers a sample saved build (the info bar with Resume and Discard; Resume runs the stages from Files on),
     /// "resumefail" shows a failure in the ISO stage that left the saved build (the failure card with Resume), "resumed" the
     /// stage list of a finished resume.
@@ -84,11 +84,7 @@ public sealed partial class InstallMediaViewModel
         // "review": the choices a review has something to warn about (the review itself is shown by --confirm-shot).
         AllowUnsupported = shows.Contains("review") || shows.Contains("upgrades");
         AllowUnsupportedUpgrades = shows.Contains("review") || shows.Contains("upgrades");
-        PreventDeviceEncryption = shows.Contains("review");
         NoReservedStorage = shows.Contains("review");
-        // "parts": the optional Windows parts card on, with four ticked as an example (the rows are built when the page loads).
-        RemoveParts = shows.Contains("review") || shows.Contains("parts");
-        if (RemoveParts) _partTicks.UnionWith(["wordpad", "stepsRecorder", "speech", "recall"]);
         SmallerIso = shows.Contains("smaller");
         _demo = true;
         _catalog = new InstallMediaDemo.Catalog();
@@ -114,6 +110,12 @@ public sealed partial class InstallMediaViewModel
         CanApplyProfile = true;
         ApplyProfile = true;
         AccountNameText = shows.Contains("umlaut") ? "Jürgen" : "Anna";
+        if (shows.Contains("gaming"))
+        {
+            ApplyPreset("gaming");
+            // Before the page loads there is no profile list yet: the lists pick this key when they are built.
+            Profile ??= new FilterOption("gaming", "");
+        }
         if (shows.Contains("iso"))
         {
             UseDownload = false;

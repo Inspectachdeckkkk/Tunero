@@ -11,6 +11,12 @@ public abstract class InspectorItem : ObservableObject
 
     public abstract string Key { get; }
     public string Title { get; protected init; } = "";
+
+    /// <summary>
+    /// "Telemetry to minimum, Details": the name of a card that opens the details, where the row also has a switch with
+    /// the title alone. A screen reader heard the same name twice and could not tell which one changes something.
+    /// </summary>
+    public string DetailsName => Optimizer.App.Services.Loc.Instance.Format("Card_DetailsName", Title);
     public string Summary { get; protected init; } = "";
     private string? _markdown;
     private Func<string>? _markdownFactory;
@@ -87,7 +93,7 @@ public abstract class InspectorItem : ObservableObject
 
     public bool HasAction => ActionText is not null;
 
-    /// <summary>Tags (Moderate risk, Restart, Not yet tested on a real PC): on the row and under the title in the details.</summary>
+    /// <summary>Tags (Moderate risk, Restart, Preview): on the row and under the title in the details.</summary>
     public IReadOnlyList<Badge> Badges { get; protected init; } = [];
 
     /// <summary>A sentence under the title in the details pane, for a state the row only hints at (set outside this app).</summary>

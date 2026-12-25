@@ -160,7 +160,17 @@
         "en": "The app only uses driver settings NVIDIA documents. Profile Inspector itself calls many of its settings hidden or experimental, with effects that vary.",
         "de": "Die App nutzt nur Treibereinstellungen, die NVIDIA dokumentiert. Profile Inspector selbst nennt viele seiner Einstellungen versteckt oder experimentell, mit wechselnder Wirkung."
       },
-      "keywords": ["profile inspector", "nvidia inspector", "rebar", "resizable bar", "ultra low latency", "nvidia hidden"]
+      "keywords": ["profile inspector", "nvidia inspector", "rebar", "resizable bar", "nvidia hidden"]
+    },
+    {
+      "id": "nvidiaUltraLowLatency",
+      "doc": "NVIDIA Low Latency Mode: Ultra",
+      "title": { "en": "NVIDIA Low Latency Mode: Ultra", "de": "NVIDIA-Modus für niedrige Latenz: Ultra" },
+      "reason": {
+        "en": "The driver setting behind Ultra is not in NVIDIA's public list of driver settings (NvApiDriverSettings.h), so Tunero does not write it. Choose Ultra in the NVIDIA Control Panel, or turn on Reflex in games that have it.",
+        "de": "Die Treibereinstellung hinter Ultra steht nicht in NVIDIAs öffentlicher Liste der Treibereinstellungen (NvApiDriverSettings.h), deshalb schreibt Tunero sie nicht. Wähle Ultra in der NVIDIA-Systemsteuerung oder schalte Reflex in Spielen ein, die es haben."
+      },
+      "keywords": ["ultra low latency", "low latency ultra", "niedrige latenz ultra"]
     },
     {
       "id": "tcpNoDelay",
@@ -331,6 +341,26 @@
         "de": "Windows hat keine Einstellung, die bei jedem Programmstart eine Affinität setzt; sie lässt sich nur für einen Start oder durch ein Programm im Hintergrund setzen."
       },
       "keywords": ["affinity", "affinität", "cpu affinity", "processor affinity", "kerne zuweisen"]
+    },
+    {
+      "id": "mediaRemoveParts",
+      "doc": "Remove optional Windows parts on the install media",
+      "title": { "en": "Remove optional Windows parts on the install media", "de": "Optionale Windows-Bestandteile auf dem Installationsmedium entfernen" },
+      "reason": {
+        "en": "An ISO built with it stopped during Windows setup in a test, at \"Why did my PC restart?\", and was only 3 MB smaller. Microsoft asks image builders not to remove WordPad, Steps Recorder and Math Recognizer.",
+        "de": "Eine damit erstellte ISO blieb im Test bei der Windows-Einrichtung stehen, weil das Konto nicht angelegt werden konnte, und war nur 3 MB kleiner. Microsoft bittet, WordPad, Schrittaufzeichnung und Mathematikerkennung nicht aus Abbildern zu entfernen."
+      },
+      "keywords": ["wordpad", "steps recorder", "schrittaufzeichnung", "math recognizer", "xps viewer", "handwriting", "handschrifterkennung", "speech", "spracherkennung", "text to speech", "ocr", "optional features", "optionale features", "remove capabilities", "features on demand"]
+    },
+    {
+      "id": "mediaDeviceEncryptionOff",
+      "doc": "Keep device encryption off on the install media",
+      "title": { "en": "Keep device encryption off on the install media", "de": "Geräteverschlüsselung auf dem Installationsmedium ausgeschaltet lassen" },
+      "reason": {
+        "en": "In a test the drive of a PC installed from such an ISO was encrypted anyway, although Microsoft's value was in the system. Microsoft allows turning device encryption off this way only for PC makers with their own encryption.",
+        "de": "Im Test war das Laufwerk eines mit einer solchen ISO installierten PCs trotzdem verschlüsselt, obwohl Microsofts Wert im System stand. Microsoft erlaubt das Abschalten auf diese Weise nur PC-Herstellern mit eigener Verschlüsselung."
+      },
+      "keywords": ["device encryption", "geräteverschlüsselung", "bitlocker", "preventdeviceencryption", "encryption off", "verschlüsselung aus", "install media", "installationsmedium", "iso"]
     }
   ]
 }

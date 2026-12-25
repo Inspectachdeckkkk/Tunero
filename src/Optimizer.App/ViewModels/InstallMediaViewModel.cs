@@ -72,6 +72,12 @@ public sealed partial class InstallMediaViewModel : PageViewModel
     /// <summary>A remembered or loaded download language the catalog has not shown yet, and an own ISO's edition its read has not shown yet.</summary>
     private string? _wantedLanguage, _wantedIsoEdition;
 
+    /// <summary>
+    /// With <see cref="_wantedIsoEdition"/>: the image's number in the ISO, which tells apart several images of one edition
+    /// (a file's imageIndex, or the image chosen before the ISO is read again); null takes the first image of the edition.
+    /// </summary>
+    private int? _wantedIsoIndex;
+
     /// <summary>The edition chosen before the own ISO changed on disk and is read again, as the page showed it; named when the new file lacks it.</summary>
     private string? _keptIsoEdition;
 
@@ -366,11 +372,6 @@ public sealed partial class InstallMediaViewModel : PageViewModel
 
     partial void OnAllowUnsupportedUpgradesChanged(bool value) => Changed();
 
-    /// <summary>Expert: keep automatic device encryption off in every PC installed from the ISO (a registry value written into install.wim).</summary>
-    [ObservableProperty] private bool _preventDeviceEncryption;
-
-    partial void OnPreventDeviceEncryptionChanged(bool value) => Changed();
-
     /// <summary>Expert: keep no space reserved for updates in every PC installed from the ISO (a registry value written into install.wim).</summary>
     [ObservableProperty] private bool _noReservedStorage;
 
@@ -410,36 +411,6 @@ public sealed partial class InstallMediaViewModel : PageViewModel
                 if (row.IsChecked) _unreviewedTicks.Add(row.Key);
                 else _unreviewedTicks.Remove(row.Key);
                 OnPropertyChanged(nameof(UnreviewedSummary));
-                NotifySummary();
-            };
-    }
-
-    /// <summary>Remove optional Windows parts (WordPad, speech data, Recall and others) from the image: off, none ticked.</summary>
-    [ObservableProperty] private bool _removeParts;
-
-    partial void OnRemovePartsChanged(bool value) => Changed();
-
-    [ObservableProperty] private IReadOnlyList<MediaPartRow> _partRows = [];
-
-    private readonly HashSet<string> _partTicks = new(StringComparer.OrdinalIgnoreCase);
-
-    /// <summary>What the folded parts card holds: "Parts to remove: 3" (with the parts a ticked one takes along); null while it is off.</summary>
-    public string? PartsSummary => RemoveParts
-        ? Loc.Instance.Format("Media_PartsSummary", MediaParts.WithImplied(CatalogData.Current.MediaParts, PartRows.Where(r => r.IsChecked).Select(r => r.Key)).Count)
-        : null;
-
-    /// <summary>The parts in the current language, the ticks kept by id.</summary>
-    private void BuildPartRows()
-    {
-        var lang = Lang;
-        PartRows = CatalogData.Current.MediaParts.Select(p => new MediaPartRow(p, lang, _partTicks.Contains(p.Id))).ToList();
-        foreach (var row in PartRows)
-            row.PropertyChanged += (_, e) =>
-            {
-                if (e.PropertyName != nameof(MediaPickRow.IsChecked)) return;
-                if (row.IsChecked) _partTicks.Add(row.Key);
-                else _partTicks.Remove(row.Key);
-                OnPropertyChanged(nameof(PartsSummary));
                 NotifySummary();
             };
     }

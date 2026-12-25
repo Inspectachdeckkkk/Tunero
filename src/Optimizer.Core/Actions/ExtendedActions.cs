@@ -21,18 +21,40 @@ public sealed class NvidiaDrsAction : TweakAction
 
     public override string TargetKey => $"drs:{Profile}:{SettingId:X8}".ToLowerInvariant();
 
-    public override TargetText TargetLabel(ActionContext c) => Profile == "global"
-        ? TargetText.Of("target.nvidiaGlobal", $"0x{SettingId:X8}")
-        : TargetText.Of("target.nvidiaProfile", Path.GetFileName(Profile), $"0x{SettingId:X8}");
+    /// <summary>The stored kind of a value; without a value the driver's own default applies, not one of Windows.</summary>
+    public const string StoredKind = "drs";
 
-    public override StoredValue Desired(ActionContext c) => Value is { } v ? Stored(v) : StoredValue.Missing;
+    /// <summary>No value of the profile's own: "not set (driver default)", not "Windows default".</summary>
+    public static readonly StoredValue DriverDefault = new(false, StoredKind);
+
+    /// <summary>The settings Tunero writes, by the name the NVIDIA Control Panel or the NVIDIA App gives them (a label key each).</summary>
+    private static readonly HashSet<uint> Named =
+    [
+        Nvapi.SettingPreRenderLimit, Nvapi.SettingShaderCacheMaxSize, Nvapi.SettingTextureQuality, Nvapi.SettingPreferredPState,
+        Nvapi.SettingFrameRateLimiter, Nvapi.SettingVSyncMode, Nvapi.SettingBatteryBoostFps, Nvapi.SettingVrrMode,
+    ];
+
+    /// <summary>
+    /// "NVIDIA global profile: Max pre-rendered frames (0x007BA09E)": the bare ID meant nothing without NVIDIA Profile
+    /// Inspector. The name is a label key ("@" in front), filled in the UI language; the ID stays to check it there.
+    /// </summary>
+    public override TargetText TargetLabel(ActionContext c)
+    {
+        var id = $"0x{SettingId:X8}";
+        if (!Named.Contains(SettingId))
+            return Profile == "global" ? TargetText.Of("target.nvidiaGlobal", id) : TargetText.Of("target.nvidiaProfile", Path.GetFileName(Profile), id);
+        var name = $"@nvidia.setting.{SettingId:X8}";
+        return Profile == "global" ? TargetText.Of("target.nvidiaGlobalNamed", name, id) : TargetText.Of("target.nvidiaProfileNamed", Path.GetFileName(Profile), name, id);
+    }
+
+    public override StoredValue Desired(ActionContext c) => Value is { } v ? Stored(v) : DriverDefault;
 
     public override EarlyRead EarlyRead => EarlyRead.AfterScan;
 
     public override StoredValue? Read(ActionContext c)
     {
         if (!c.Nvidia.Available) return null;
-        return c.Nvidia.ReadOwn(Profile, SettingId) is { } v ? Stored(v) : StoredValue.Missing;
+        return c.Nvidia.ReadOwn(Profile, SettingId) is { } v ? Stored(v) : DriverDefault;
     }
 
     public override void Apply(ActionContext c) => c.Nvidia.Write(Profile, SettingId, Value);
@@ -51,7 +73,7 @@ public sealed class NvidiaDrsAction : TweakAction
         c.Nvidia.Write(Profile, SettingId, original.Existed && uint.TryParse(original.Data, CultureInfo.InvariantCulture, out var v) ? v : null);
     }
 
-    private static StoredValue Stored(uint v) => new(true, "drs", v.ToString(CultureInfo.InvariantCulture));
+    private static StoredValue Stored(uint v) => new(true, StoredKind, v.ToString(CultureInfo.InvariantCulture));
 }
 
 /// <summary>
@@ -563,36 +585,72 @@ public sealed class SystemNetworkManager : INetworkManager
 /// Reads share one DRS session for a short time: opening a session loads the driver's whole settings database, and a
 /// detection pass reads dozens of settings (global and per game). A write always uses its own fresh session and drops
 /// the shared one, so a read after a change never sees old values; changes made in the NVIDIA Control Panel show up
-/// once the shared session expired.
+/// once the shared session expired. The quick rescan after a change of Tunero's own keeps it (<see cref="KeepReads"/>):
+/// loading the database again was half of that rescan; a full scan starts with a fresh one (<see cref="ForgetReads"/>).
 /// </summary>
 public sealed class SystemNvidiaSettings : INvidiaSettings
 {
     private static readonly TimeSpan ReadSessionLifetime = TimeSpan.FromSeconds(10);
-    private readonly Lock _gate = new();
-    private Nvapi.Session? _readSession;
-    private DateTime _readSessionOpened;
+
+    // One session for the whole process: the scan's own NVIDIA read (ExtrasProbe) and the tweak detection right after it
+    // share it, instead of loading the settings database twice (about a quarter of a second each). The gate also keeps the
+    // database from being opened twice at once.
+    private static readonly Lock Gate = new();
+    private static Nvapi.Session? _readSession;
+    private static DateTime _readSessionOpened;
 
     public bool Available => Nvapi.Available;
 
     public bool DriverInstalled => File.Exists(Path.Combine(Environment.SystemDirectory, "nvapi64.dll"));
 
-    public uint? ReadOwn(string profile, uint settingId)
+    public uint? ReadOwn(string profile, uint settingId) => ReadShared(s =>
     {
-        lock (_gate)
+        var p = profile == "global" ? s.BaseProfile() : s.ProfileForExe(profile, create: false);
+        return p == IntPtr.Zero ? null : s.GetOwn(p, settingId);
+    });
+
+    /// <summary>
+    /// The quick rescan after a change made by this app: an open session stays for its reads, as the scan's other slow
+    /// parts do, unless it is older than <see cref="KeptSessionLimit"/>. A change of NVIDIA settings dropped it already.
+    /// </summary>
+    public static void KeepReads()
+    {
+        lock (Gate)
+        {
+            if (_readSession is not null && DateTime.UtcNow - _readSessionLoaded <= KeptSessionLimit) _readSessionOpened = DateTime.UtcNow;
+        }
+    }
+
+    /// <summary>A full scan ("Scan again", the start): the next read loads the settings database again.</summary>
+    public static void ForgetReads()
+    {
+        lock (Gate) DropReadSession();
+    }
+
+    private static readonly TimeSpan KeptSessionLimit = TimeSpan.FromMinutes(10);
+
+    // When the shared session loaded the database; _readSessionOpened is when it last started a lifetime.
+    private static DateTime _readSessionLoaded;
+
+    /// <summary>
+    /// Reads through the shared session, opened when there is none or it is older than <see cref="ReadSessionLifetime"/>.
+    /// Only reads: a write opens its own session and drops this one.
+    /// </summary>
+    public static T ReadShared<T>(Func<Nvapi.Session, T> read)
+    {
+        lock (Gate)
         {
             if (_readSession is null || DateTime.UtcNow - _readSessionOpened > ReadSessionLifetime)
             {
                 DropReadSession();
                 _readSession = new Nvapi.Session();
-                _readSessionOpened = DateTime.UtcNow;
+                _readSessionOpened = _readSessionLoaded = DateTime.UtcNow;
             }
-            var s = _readSession;
-            var p = profile == "global" ? s.BaseProfile() : s.ProfileForExe(profile, create: false);
-            return p == IntPtr.Zero ? null : s.GetOwn(p, settingId);
+            return read(_readSession);
         }
     }
 
-    private void DropReadSession()
+    private static void DropReadSession()
     {
         _readSession?.Dispose();
         _readSession = null;
@@ -602,7 +660,7 @@ public sealed class SystemNvidiaSettings : INvidiaSettings
     {
         // The whole write holds the gate: a read that arrives meanwhile waits and then opens a session that sees the
         // saved values, instead of loading the old ones and keeping them for ReadSessionLifetime.
-        lock (_gate)
+        lock (Gate)
         {
             DropReadSession();
             using var s = new Nvapi.Session();

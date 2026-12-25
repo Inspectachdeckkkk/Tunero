@@ -1097,36 +1097,6 @@ public sealed class InstallMediaViewModelTests : IDisposable
         Assert.Null(Row(media, MediaStage.Apps).Detail);
     }
 
-    /// <summary>The build names a part by its id; the row shows its title in the app's language.</summary>
-    [Fact]
-    public async Task ThePartsRowNamesThePartInTheAppsLanguage()
-    {
-        Loc.Instance.SetLanguage("de");
-        var reported = new TaskCompletionSource();
-        var finish = new TaskCompletionSource<string>();
-        _reports = p =>
-        {
-            Begin(p, MediaStage.Download, MediaStage.Check, MediaStage.Unpack, MediaStage.Parts);
-            p.Report(new MediaProgress(MediaStage.Parts, 0, "stepsRecorder"));
-        };
-        _build = (_, _) =>
-        {
-            reported.SetResult();
-            return finish.Task;
-        };
-        var media = await WithCatalog();
-        media.RemoveApps = false;
-        media.RemoveParts = true;
-        media.PartRows.First(r => r.Key == "stepsRecorder").IsChecked = true;
-        var build = media.BuildCommand.ExecuteAsync(null);
-        await reported.Task;
-        await WaitFor(() => Row(media, MediaStage.Parts).Detail is not null);
-
-        Assert.Equal(CatalogData.Current.MediaParts.Single(p => p.Id == "stepsRecorder").TitleDe, Row(media, MediaStage.Parts).Detail);
-        finish.SetResult(media.OutputPath!);
-        await build;
-    }
-
     /// <summary>A running build uses the choices it started with: the page locks them until it ends.</summary>
     [Fact]
     public async Task ChoicesAreLockedWhileABuildRuns()
@@ -1465,7 +1435,6 @@ public sealed class InstallMediaViewModelTests : IDisposable
         Assert.Null(media.SetupSummary);
         Assert.Null(media.ProfileSummary);
         Assert.Null(media.AppsSummary);
-        Assert.Null(media.PartsSummary);
         Assert.Null(media.InstallSummary);
     }
 
@@ -1743,6 +1712,55 @@ public sealed class InstallMediaViewModelTests : IDisposable
         Assert.Contains(Loc.Instance["Media_Field_edition"], media.ChoicesNote);
     }
 
+    /// <summary>
+    /// An ISO can hold two images of one edition. The remembered file names the image's number, so the next start shows the
+    /// image that was built, not the first one of its edition.
+    /// </summary>
+    [Fact]
+    public async Task ARememberedOwnIsoWithTwoImagesOfOneEditionComesBackWithItsImage()
+    {
+        _iso = Iso(Image(1, "Core", "Windows 11 Home"), Image(2, "Professional", "Windows 11 Pro"), Image(3, "Professional", "Windows 11 Pro with drivers"));
+        var media = await WithOwnIso();
+        media.Edition = media.Editions.Single(e => e.Key == "3");
+        await media.BuildCommand.ExecuteAsync(null);
+        Assert.Equal(("Professional", 3), (_requests[^1].Edition, _requests[^1].IsoIndex));
+
+        media = await Loaded(Media());
+        await media.IsoLoading;
+        Assert.Equal("3", media.Edition?.Key);
+        Assert.Null(media.ChoicesNote);
+
+        // A file without the number (written by an earlier version) takes the first image of the edition.
+        var json = global::System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(RememberedFile))!.AsObject();
+        Assert.Equal(3, json["imageIndex"]!.GetValue<int>());
+        json.Remove("imageIndex");
+        Write(json);
+        media = await Loaded(Media());
+        await media.IsoLoading;
+        Assert.Equal("2", media.Edition?.Key);
+
+        // The ISO was replaced and its third image is another edition now: the first image of the remembered edition.
+        json["imageIndex"] = 3;
+        Write(json);
+        _iso = Iso(Image(1, "Core", "Windows 11 Home"), Image(2, "Professional", "Windows 11 Pro"), Image(3, "Education", "Windows 11 Education"));
+        media = await Loaded(Media());
+        await media.IsoLoading;
+        Assert.Equal("2", media.Edition?.Key);
+        Assert.Null(media.ChoicesNote);
+    }
+
+    /// <summary>The ISO changed on disk and is read again: the chosen image of two with one edition stays chosen.</summary>
+    [Fact]
+    public async Task AnIsoReadAgainKeepsTheChosenImageOfTwoWithOneEdition()
+    {
+        _iso = Iso(Image(1, "Core", "Windows 11 Home"), Image(2, "Professional", "Windows 11 Pro"), Image(3, "Professional", "Windows 11 Pro with drivers"));
+        var media = await WithOwnIso();
+        media.Edition = media.Editions.Single(e => e.Key == "3");
+        File.WriteAllText(media.IsoPath!, "another iso of another length");
+        await media.BuildCommand.ExecuteAsync(null);
+        Assert.Equal("3", media.Edition?.Key);
+    }
+
     /// <summary>A file loaded while the same ISO is still read keeps its edition: the read applies it when it ends.</summary>
     [Fact]
     public async Task ALoadDuringTheReadOfTheSameIsoKeepsItsEdition()
@@ -1839,7 +1857,7 @@ public sealed class InstallMediaViewModelTests : IDisposable
         foreach (var language in new[] { "en", "de" })
         {
             Loc.Instance.SetLanguage(language);
-            foreach (var field in MediaRequestFile.FieldNames)
+            foreach (var field in MediaRequestFile.FieldNames.Concat(MediaRequestFile.RemovedFieldNames))
                 Assert.NotEqual($"Media_Field_{field}", Loc.Instance[$"Media_Field_{field}"]);
         }
     }
@@ -1915,7 +1933,6 @@ public sealed class InstallMediaViewModelTests : IDisposable
     public async Task TheImageSettingsAreOffAndReachTheRequestSummaryReviewAndSavedFile()
     {
         var media = await WithCatalog();
-        Assert.False(media.PreventDeviceEncryption);
         Assert.False(media.NoReservedStorage);
         await media.BuildCommand.ExecuteAsync(null);
         Assert.Equal(MediaImageSettings.None, Assert.Single(_requests).Settings);
@@ -1923,96 +1940,65 @@ public sealed class InstallMediaViewModelTests : IDisposable
         _requests.Clear();
         var changed = new List<string?>();
         media.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
-        media.PreventDeviceEncryption = true;
         media.NoReservedStorage = true;
         Assert.Contains(nameof(InstallMediaViewModel.SummaryChangesText), changed);
-        Assert.Contains(Loc.Instance["Media_Summary_Encryption"], media.SummaryChangesText, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(Loc.Instance["Media_Summary_Reserved"], media.SummaryChangesText, StringComparison.OrdinalIgnoreCase);
         var review = media.ReviewRequest()!;
-        Assert.Contains(review.Changes, l => l.Target == Loc.Instance["Media_EncryptionTitle"]);
         Assert.Contains(review.Changes, l => l.Target == Loc.Instance["Media_ReservedTitle"]);
-        Assert.Equal(2, review.Warnings.Count(w => w.Contains(Loc.Instance["Media_EncryptionText"], StringComparison.Ordinal) || w.Contains(Loc.Instance["Media_ReservedText"], StringComparison.Ordinal)));
+        Assert.Single(review.Warnings, w => w.Contains(Loc.Instance["Media_ReservedText"], StringComparison.Ordinal));
 
         _dialogs.SaveFile = Path.Combine(_root, "settings.json");
         media.SaveChoicesCommand.Execute(null);
         var saved = MediaRequestFile.Parse(File.ReadAllText(_dialogs.SaveFile), Keyboards);
-        Assert.True(saved.PreventDeviceEncryption);
         Assert.True(saved.NoReservedStorage);
 
         await media.BuildCommand.ExecuteAsync(null);
-        Assert.Equal(new MediaImageSettings(true, true, false), Assert.Single(_requests).Settings);
+        Assert.Equal(new MediaImageSettings(true, false), Assert.Single(_requests).Settings);
     }
 
+    /// <summary>
+    /// Keep device encryption off was removed (2026-12-17): remembered choices with it on leave it out and name it, a loaded
+    /// file with it on is refused and changes nothing, false loads as before, and a saved build made with it does not resume.
+    /// </summary>
     [Fact]
-    public async Task TheWindowsPartsCardIsOffWithNoPartTickedAndSendsNothingWhileOff()
+    public async Task RemovedDeviceEncryptionIsNamedWhenRememberedAndRefusedWhenLoaded()
     {
-        var media = await WithCatalog();
-        Assert.False(media.RemoveParts);
-        Assert.Equal(CatalogData.Current.MediaParts.Select(p => p.Id), media.PartRows.Select(r => r.Key));
-        Assert.DoesNotContain(media.PartRows, r => r.IsChecked);
-        Assert.Null(media.PartsSummary);
-
-        // A ticked part is not sent while the card is off.
-        media.PartRows.First(r => r.Key == "wordpad").IsChecked = true;
-        await media.BuildCommand.ExecuteAsync(null);
-        Assert.Empty(Assert.Single(_requests).RemoveParts);
-
-        _requests.Clear();
-        media.RemoveParts = true;
-        Assert.Equal(Loc.Instance.Format("Media_PartsSummary", 1), media.PartsSummary);
-        await media.BuildCommand.ExecuteAsync(null);
-        Assert.Equal(["wordpad"], Assert.Single(_requests).RemoveParts);
-    }
-
-    [Fact]
-    public async Task ChosenPartsAppearInTheBarTheReviewAndTheSavedFileAndComeBack()
-    {
-        var media = await WithCatalog();
-        media.RemoveParts = true;
-        media.PartRows.First(r => r.Key == "recall").IsChecked = true;
-        media.PartRows.First(r => r.Key == "speech").IsChecked = true;
-        Assert.Contains(Loc.Instance.Format("Media_Summary_Parts", 2), media.SummaryChangesText, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains(media.ReviewRequest()!.Changes, l => l.Target == Loc.Instance["Media_PartsTitle"] && l.After.Contains("Recall"));
-
-        _dialogs.SaveFile = Path.Combine(_root, "parts.json");
-        media.SaveChoicesCommand.Execute(null);
-        Assert.Equal(["speech", "recall"], MediaRequestFile.Parse(File.ReadAllText(_dialogs.SaveFile), Keyboards).RemoveParts.Order(StringComparer.Ordinal).Reverse());
-
-        media.ResetChoicesCommand.Execute(null);
-        Assert.False(media.RemoveParts);
-        Assert.DoesNotContain(media.PartRows, r => r.IsChecked);
-
-        _dialogs.OpenFile = _dialogs.SaveFile;
-        await media.LoadChoicesCommand.ExecuteAsync(null);
-        Assert.True(media.RemoveParts);
-        Assert.Equal(["recall", "speech"], media.PartRows.Where(r => r.IsChecked).Select(r => r.Key).Order(StringComparer.Ordinal));
-    }
-
-    [Fact]
-    public async Task ARememberedPartThatIsNoLongerInTheCatalogIsDroppedAndNamed()
-    {
+        Loc.Instance.SetLanguage("en");
         var json = Saved();
-        json["removeParts"] = new System.Text.Json.Nodes.JsonArray("wordpad", "defender");
+        json["preventDeviceEncryption"] = true;
         Write(json);
         var media = await WithCatalog();
-        Assert.True(media.RemoveParts);
-        Assert.Equal(["wordpad"], media.PartRows.Where(r => r.IsChecked).Select(r => r.Key));
         Assert.Equal(InfoBarSeverity.Warning, media.ChoicesNoteSeverity);
-        Assert.Contains("defender", media.ChoicesNote);
-        Assert.Contains(Loc.Instance["Media_Field_removeParts"], media.ChoicesNote);
-        await media.BuildCommand.ExecuteAsync(null);
-        Assert.Equal(["wordpad"], Assert.Single(_requests).RemoveParts);
+        Assert.Contains(Loc.Instance["Media_Field_preventDeviceEncryption"], media.ChoicesNote);
+        Assert.True(media.AllowUnsupported);
+
+        media.AllowUnsupported = false;
+        _dialogs.OpenFile = Write(json, "encryption.json");
+        await media.LoadChoicesCommand.ExecuteAsync(null);
+        Assert.Equal(Loc.Instance.Format("Media_ChoicesRefused", Loc.Instance["Media_Field_preventDeviceEncryption"]), media.ChoicesNote);
+        Assert.False(media.AllowUnsupported);
+
+        json["preventDeviceEncryption"] = false;
+        _dialogs.OpenFile = Write(json, "off.json");
+        await media.LoadChoicesCommand.ExecuteAsync(null);
+        Assert.Equal(InfoBarSeverity.Success, media.ChoicesNoteSeverity);
     }
 
     [Fact]
-    public async Task TheStageListIncludesPartsWhenPartsAreChosen()
+    public async Task ResumeOfABuildSavedWithDeviceEncryptionOffIsRefused()
     {
-        var media = await WithCatalog();
-        media.RemoveApps = false;
-        media.RemoveParts = true;
-        media.PartRows.First().IsChecked = true;
-        await media.BuildCommand.ExecuteAsync(null);
-        Assert.Contains(MediaStage.Parts, media.Stages.Select(s => s.Stage));
+        Loc.Instance.SetLanguage("en");
+        var saved = SavedBuild(await SavedChoices());
+        var file = Path.Combine(saved.WorkFolder, MediaCheckpoint.ChoicesFileName);
+        var json = global::System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file))!.AsObject();
+        json["preventDeviceEncryption"] = true;
+        File.WriteAllText(file, json.ToJsonString());
+        var (system, _, resumed) = WithSaved(() => saved);
+        var media = await WithCatalog(Media(system: system));
+        await media.ResumeCommand.ExecuteAsync(null);
+        Assert.Empty(resumed);
+        Assert.Equal(Loc.Instance["Media_ResumeInvalid"], media.ResumeNote);
+        Assert.Contains(Loc.Instance["Media_Field_preventDeviceEncryption"], media.ChoicesNote);
     }
 
     [Fact]
@@ -2020,15 +2006,12 @@ public sealed class InstallMediaViewModelTests : IDisposable
     {
         var media = await WithCatalog();
         var json = Saved();
-        json["preventDeviceEncryption"] = true;
         json["noReservedStorage"] = true;
         _dialogs.OpenFile = Write(json, "settings.json");
         await media.LoadChoicesCommand.ExecuteAsync(null);
-        Assert.True(media.PreventDeviceEncryption);
         Assert.True(media.NoReservedStorage);
 
         media.ResetChoicesCommand.Execute(null);
-        Assert.False(media.PreventDeviceEncryption);
         Assert.False(media.NoReservedStorage);
     }
 
@@ -2050,7 +2033,7 @@ public sealed class InstallMediaViewModelTests : IDisposable
         media.SaveChoicesCommand.Execute(null);
         Assert.True(MediaRequestFile.Parse(File.ReadAllText(_dialogs.SaveFile), Keyboards).AllowUnsupportedUpgrades);
         await media.BuildCommand.ExecuteAsync(null);
-        Assert.Equal(new MediaImageSettings(false, false, true), Assert.Single(_requests).Settings);
+        Assert.Equal(new MediaImageSettings(false, true), Assert.Single(_requests).Settings);
 
         media.ResetChoicesCommand.Execute(null);
         Assert.False(media.AllowUnsupportedUpgrades);
@@ -2067,7 +2050,7 @@ public sealed class InstallMediaViewModelTests : IDisposable
     {
         var media = await WithCatalog();
         media.RemoveApps = false;
-        media.PreventDeviceEncryption = true;
+        media.NoReservedStorage = true;
         await media.BuildCommand.ExecuteAsync(null);
         Assert.Contains(MediaStage.Settings, media.Stages.Select(s => s.Stage));
     }
@@ -2164,15 +2147,14 @@ public sealed class InstallMediaViewModelTests : IDisposable
     {
         var download = Saved();
         download["edition"] = "Core";
-        download["removeParts"] = new System.Text.Json.Nodes.JsonArray("wordpad");
         download["compression"] = "recovery";
-        download["preventDeviceEncryption"] = true;
         download["noReservedStorage"] = true;
         download["allowUnsupportedUpgrades"] = true;
         var own = Saved();
         own["source"] = IsoFile();
         own.Remove("language");
         own["edition"] = "Core";
+        own["imageIndex"] = 1;
         own["removeUnreviewed"] = new System.Text.Json.Nodes.JsonArray("Contoso.Notes");
         return [download, own];
     }
@@ -2380,6 +2362,41 @@ public sealed class InstallMediaViewModelTests : IDisposable
         Assert.NotEqual(english, first.Note);
     }
 
+    /// <summary>
+    /// A saved build of the second of two images with one edition resumes: the work folder's choices name the image's
+    /// number, so the page makes the request the checkpoint was written for (before, it chose the first image of the
+    /// edition and the saved build was refused).
+    /// </summary>
+    [Fact]
+    public async Task ResumeOfAnOwnIsoBuildsTheSavedImageOfTwoWithOneEdition()
+    {
+        Loc.Instance.SetLanguage("en");
+        _iso = Iso(Image(1, "Core", "Windows 11 Home"), Image(2, "Professional", "Windows 11 Pro"), Image(3, "Professional", "Windows 11 Pro with drivers"));
+        var first = await WithOwnIso();
+        first.Edition = first.Editions.Single(e => e.Key == "3");
+        await first.BuildCommand.ExecuteAsync(null);
+        var built = _requests[^1];
+        Assert.Equal(3, built.IsoIndex);
+        _requests.Clear();
+        _dialogs.ConfirmApplyRequests.Clear();
+        File.Delete(RememberedFile);
+
+        // The work folder as a build that failed late leaves it: the request's choices and a checkpoint for that request.
+        var folder = Path.Combine(_root, "TuneroMedia.0000abcd");
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, MediaCheckpoint.ChoicesFileName), MediaRequestFile.FromRequest(built).ToJson());
+        var saved = new ResumableBuild(folder, new MediaCheckpoint(CheckpointKind.ImageReady, MediaCheckpoint.HashOf(built), new string('A', 64),
+            new string('B', 64), "26300", DateTimeOffset.Now) { UiLanguage = "de-DE" }) { Bytes = 9_870_000_000 };
+        var (system, _, resumed) = WithSaved(() => saved);
+        var media = await Loaded(Media(system: system));
+
+        await media.ResumeCommand.ExecuteAsync(null);
+        Assert.Null(media.ResumeNote);
+        var (_, request) = Assert.Single(resumed);
+        Assert.Equal(("Professional", 3), (request.Edition, request.IsoIndex));
+        Assert.Equal(saved.Checkpoint.RequestHash, MediaCheckpoint.HashOf(request));
+    }
+
     [Fact]
     public async Task ResumeWithoutTheCatalogSaysWhatIsMissing()
     {
@@ -2391,6 +2408,24 @@ public sealed class InstallMediaViewModelTests : IDisposable
         Assert.Empty(resumed);
         Assert.Equal(Loc.Instance["Media_NeedsCatalog"], media.ResumeNote);
         Assert.True(media.ShowResumeBar);
+    }
+
+    /// <summary>A build saved with optional Windows parts (before the option was removed) does not resume without them.</summary>
+    [Fact]
+    public async Task ResumeOfABuildSavedWithWindowsPartsIsRefused()
+    {
+        Loc.Instance.SetLanguage("en");
+        var saved = SavedBuild(await SavedChoices());
+        var file = Path.Combine(saved.WorkFolder, MediaCheckpoint.ChoicesFileName);
+        var json = global::System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file))!.AsObject();
+        json["removeParts"] = new System.Text.Json.Nodes.JsonArray("wordpad");
+        File.WriteAllText(file, json.ToJsonString());
+        var (system, _, resumed) = WithSaved(() => saved);
+        var media = await WithCatalog(Media(system: system));
+        await media.ResumeCommand.ExecuteAsync(null);
+        Assert.Empty(resumed);
+        Assert.Equal(Loc.Instance["Media_ResumeInvalid"], media.ResumeNote);
+        Assert.Contains(Loc.Instance["Media_Field_removeParts"], media.ChoicesNote);
     }
 
     [Fact]
@@ -2679,11 +2714,217 @@ public sealed class InstallMediaViewModelTests : IDisposable
         await media.BuildCommand.ExecuteAsync(null);
         Assert.True(media.HasFailed);
         Assert.True(media.CanResumeAfterFailure);
-        // The card says how much stays on which drive.
-        Assert.Equal(Loc.Instance.Format("Media_SavedBuildSize", ByteSize.Format(9_870_000_000), Path.GetPathRoot(_root)!.TrimEnd('\\', ':')), media.SavedBuildText);
+        // The card says what is kept, what Resume and Build ISO do with it, and how much stays on which drive.
+        Assert.Equal(Loc.Instance.Format("Media_FailedKeptImage", ByteSize.Format(9_870_000_000), Path.GetPathRoot(_root)!.TrimEnd('\\', ':')), media.SavedBuildText);
         // The failure card offers Resume and Discard; the info bar would say it twice.
         Assert.False(media.ShowResumeBar);
         Assert.True(media.ResumeCommand.CanExecute(null));
         Assert.True(media.DiscardCommand.CanExecute(null));
+    }
+
+    /// <summary>A failure that left nothing says that Build ISO starts over; one whose files stay says the next start removes them.</summary>
+    [Fact]
+    public async Task AFailureThatLeftNothingSaysBuildStartsOver()
+    {
+        var media = await WithCatalog(Media());
+        _build = (_, _) => throw new MediaBuildException(MediaStage.Apps, "x") { Left = MediaLeftover.Deleted };
+        await media.BuildCommand.ExecuteAsync(null);
+        Assert.True(media.HasFailed);
+        Assert.False(media.CanResumeAfterFailure);
+        Assert.Equal(Loc.Instance[media.UseDownload ? "Media_FailedNothingKeptDownload" : "Media_FailedNothingKept"], media.SavedBuildText);
+
+        _build = (_, _) => throw new MediaBuildException(MediaStage.Apps, "x") { Left = MediaLeftover.UntilNextStart };
+        await media.BuildCommand.ExecuteAsync(null);
+        Assert.Equal(Loc.Instance["Media_FailedWorkFilesStay"], media.SavedBuildText);
+
+        // A failure from before the build ran adds nothing it cannot know.
+        _build = (_, _) => throw new MediaBuildException(MediaStage.Apps, "x");
+        await media.BuildCommand.ExecuteAsync(null);
+        Assert.Null(media.SavedBuildText);
+    }
+    // ---- presets ----
+
+    private static FilterOption PresetOption(InstallMediaViewModel media, string id) => media.Presets.Single(p => p.Key == id);
+
+    [Fact]
+    public async Task PageOpensWithStandardPreset()
+    {
+        var media = await WithCatalog();
+        Assert.Equal("standard", media.Preset!.Key);
+        Assert.Null(media.PresetNote);
+        Assert.Equal(["standard", "gaming", InstallMediaViewModel.CustomPreset], media.Presets.Select(p => p.Key));
+    }
+
+    [Fact]
+    public async Task GamingPresetTicksConsumerAndTeamsKeepsXboxAndSetsGamingProfile()
+    {
+        var media = await WithCatalog();
+        media.ApplyProfile = false;
+        media.Preset = PresetOption(media, "gaming");
+
+        Assert.True(media.RemoveApps);
+        Assert.Contains(media.AppRows, r => r.Entry.Group == "xbox");
+        foreach (var row in media.AppRows)
+            Assert.Equal(row.Entry.Group == "consumer" || row.Entry.Name == "MSTeams", row.IsChecked);
+        Assert.True(media.ApplyProfile);
+        Assert.Equal("gaming", media.Profile!.Key);
+        Assert.Equal("gaming", media.Preset!.Key);
+        Assert.Equal(Loc.Instance["Media_PresetNote_gaming"], media.PresetNote);
+        await media.BuildCommand.ExecuteAsync(null);
+        Assert.Contains("MSTeams", _requests[^1].RemoveApps);
+        Assert.DoesNotContain("Microsoft.GamingApp", _requests[^1].RemoveApps);
+        Assert.Equal("gaming", _requests[^1].FirstSignIn!.Profile);
+    }
+
+    [Fact]
+    public async Task GamingPresetLeavesPersonalChoicesAlone()
+    {
+        var media = await WithCatalog();
+        media.AccountNameText = "Kim";
+        media.InstallApps = true;
+        media.SmallerIso = true;
+        media.NoReservedStorage = true;
+        media.SkipSetup = false;
+        media.Preset = PresetOption(media, "gaming");
+
+        Assert.Equal("Kim", media.AccountNameText);
+        Assert.True(media.InstallApps);
+        Assert.True(media.SmallerIso);
+        Assert.True(media.NoReservedStorage);
+        Assert.False(media.SkipSetup);
+    }
+
+    [Fact]
+    public async Task ChangingATickShowsCustomAndPickingAgainRestores()
+    {
+        var media = await WithCatalog();
+        media.Preset = PresetOption(media, "gaming");
+        media.AppRows.First(r => r.Entry.Group == "consumer").IsChecked = false;
+        Assert.Equal(InstallMediaViewModel.CustomPreset, media.Preset!.Key);
+        Assert.Null(media.PresetNote);
+
+        media.Preset = PresetOption(media, "gaming");
+        Assert.Equal("gaming", media.Preset!.Key);
+        media.Profile = media.Profiles.First(p => p.Key != "gaming");
+        Assert.Equal(InstallMediaViewModel.CustomPreset, media.Preset!.Key);
+    }
+
+    [Fact]
+    public async Task CustomInThePickerChangesNothing()
+    {
+        var media = await WithCatalog();
+        var ticks = media.AppRows.Select(r => r.IsChecked).ToList();
+        var profile = media.Profile;
+        media.Preset = PresetOption(media, InstallMediaViewModel.CustomPreset);
+        Assert.Equal(ticks, media.AppRows.Select(r => r.IsChecked));
+        Assert.Equal(profile, media.Profile);
+        Assert.Equal("standard", media.Preset!.Key);
+    }
+
+    [Fact]
+    public async Task GamingPresetWithoutTheReleaseBuildSetsOnlyTheApps()
+    {
+        var media = await WithCatalog(Media(published: false));
+        media.Preset = PresetOption(media, "gaming");
+        Assert.False(media.ApplyProfile);
+        Assert.Contains(media.AppRows, r => r.Entry.Name == "MSTeams" && r.IsChecked);
+        Assert.Equal("gaming", media.Preset!.Key);
+    }
+
+    [Fact]
+    public async Task GamingPresetHoldsOnAnOwnIsoWithoutTeams()
+    {
+        var system = System() with
+        {
+            ReadIsoApps = (_, _, _) => Task.FromResult<IReadOnlyList<string>>(
+                ["Microsoft.BingNews_4.1.0.0_x64__8wekyb3d8bbwe", "Microsoft.GamingApp_1.0.0.0_x64__8wekyb3d8bbwe", "Microsoft.WindowsCamera_1.0.0.0_x64__8wekyb3d8bbwe"]),
+        };
+        var media = await WithOwnIso(Media(system: system));
+        await media.AppsLoading;
+        Assert.DoesNotContain(media.AppRows, r => r.Entry.Name == "MSTeams");
+        media.Preset = PresetOption(media, "gaming");
+        Assert.Equal("gaming", media.Preset!.Key);
+        Assert.True(media.AppRows.Single(r => r.Entry.Name == "Microsoft.BingNews").IsChecked);
+        Assert.False(media.AppRows.Single(r => r.Entry.Name == "Microsoft.GamingApp").IsChecked);
+    }
+
+    /// <summary>Without Teams in the list, on a PC whose own profile is Gaming, both presets set the same: the picked one stays shown.</summary>
+    [Fact]
+    public async Task APickedPresetStaysShownWhenAnotherSetsTheSame()
+    {
+        var system = System() with
+        {
+            ProfileId = () => "gaming",
+            ReadIsoApps = (_, _, _) => Task.FromResult<IReadOnlyList<string>>(["Microsoft.BingNews_4.1.0.0_x64__8wekyb3d8bbwe"]),
+        };
+        var media = await WithOwnIso(Media(system: system));
+        await media.AppsLoading;
+        Assert.Equal("standard", media.Preset!.Key);
+        media.Preset = PresetOption(media, "gaming");
+        Assert.Equal("gaming", media.Preset!.Key);
+        Assert.NotNull(media.PresetNote);
+        media.ResetChoicesCommand.Execute(null);
+        await media.IsoLoading;
+        Assert.Equal("standard", media.Preset!.Key);
+    }
+
+    /// <summary>Standard follows this PC's profile: a change elsewhere shows once the page is shown again.</summary>
+    [Fact]
+    public async Task ThePresetIsReadAgainWhenThePageIsShown()
+    {
+        var profile = "office";
+        var media = await WithCatalog(Media(system: System() with { ProfileId = () => profile }));
+        Assert.Equal("standard", media.Preset!.Key);
+        profile = "quiet";
+        var notified = false;
+        media.PropertyChanged += (_, e) => notified |= e.PropertyName == nameof(InstallMediaViewModel.Preset);
+        media.PageShown();
+        Assert.True(notified);
+        Assert.Equal(InstallMediaViewModel.CustomPreset, media.Preset!.Key);
+    }
+
+    [Fact]
+    public async Task GamingPresetTicksFollowASourceSwitch()
+    {
+        var media = await WithCatalog();
+        media.Preset = PresetOption(media, "gaming");
+        await WithOwnIso(media);
+        await media.AppsLoading;
+        Assert.Equal("gaming", media.Preset!.Key);
+        media.UseDownload = true;
+        Assert.Equal("gaming", media.Preset!.Key);
+        Assert.Contains(media.AppRows, r => r.Entry.Name == "MSTeams" && r.IsChecked);
+    }
+
+    [Fact]
+    public async Task ResetChoicesShowsStandard()
+    {
+        var media = await WithCatalog();
+        media.Preset = PresetOption(media, "gaming");
+        media.ResetChoicesCommand.Execute(null);
+        Assert.Equal("standard", media.Preset!.Key);
+    }
+
+    [Fact]
+    public async Task StandardPresetUsesThisPcsProfile()
+    {
+        var media = await WithCatalog();
+        media.Preset = PresetOption(media, "gaming");
+        media.Preset = PresetOption(media, "standard");
+        Assert.Equal("office", media.Profile!.Key);
+        Assert.DoesNotContain(media.AppRows, r => r.Entry.Name == "MSTeams" && r.IsChecked);
+        Assert.Equal("standard", media.Preset!.Key);
+    }
+
+    [Fact]
+    public async Task PresetsFollowTheAppLanguage()
+    {
+        Loc.Instance.SetLanguage("en");
+        var media = await WithCatalog();
+        media.Preset = PresetOption(media, "gaming");
+        Loc.Instance.SetLanguage("de");
+        await media.ReloadCommand.ExecuteAsync(null);
+        Assert.Equal("Eigene Auswahl", media.Presets[^1].Text);
+        Assert.Equal("gaming", media.Preset!.Key);
     }
 }

@@ -43,11 +43,11 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
         Runner = new ChangeRunner(services, dialogs, () => _state.Facts, () => ExpertMode) { ScanInProgress = () => ScanInProgress };
         Install = InstallFacts.ForThisProcess(services);
         Updates = new UpdateService(Install, dialogs, this, steps: updateSteps);
-        _setup = new SetupDecision(Install, settings, setupChecks ?? SetupChecks.ForThisPc(MachineRegistry));
+        _setup = new SetupDecision(Install, settings, setupChecks ?? SetupChecks.ForThisPc(services.Context.Registry));
         Updates.StateChanged += (_, _) => OnUpdateStateChanged();
         Uninstalls = new UninstallService(Install, dialogs, this, Updates, () => services.Store.All().Count,
             note => Runner.UndoAllAsync(confirm: false, incompleteNote: note), () => StartMenuFolder, DataPaths.Root,
-            installed: InstalledCopyOf(Install.ExePath), pawnIoInstalled: () => Optimizer.Core.Tools.Sensors.PawnIoInstalled);
+            installed: InstalledCopyOf(Install.ExePath, services.Context.Registry), pawnIoInstalled: () => Optimizer.Core.Tools.Sensors.PawnIoInstalled);
         Runner.Status += (_, result) => ShowResult(result.Text, result.Severity);
         Runner.Changed += async (_, t) => await OnChangedAsync(t);
         Runner.Changed += (_, _) => RefreshReapply();
@@ -69,7 +69,8 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
         Storage = new StorageViewModel(this, services, dialogs);
         Startup = new StartupViewModel(this, services, Runner);
         ServicesPage = new ServicesViewModel(this, services, Runner);
-        Apps = new AppsViewModel(this, services, dialogs) { UsageGoal = () => _state.Usage.Goal };
+        Programs = new ProgramsViewModel(this, services, dialogs);
+        Apps = new AppsViewModel(this, services, dialogs, programsPage: Programs) { UsageGoal = () => _state.Usage.Goal };
         Tools = new ToolsViewModel(this, services, Runner, dialogs);
         InstallMedia = new InstallMediaViewModel(this, dialogs, InstallMediaSystem.CatalogSource(services), InstallMediaSystem.BuildAsync,
             InstallMediaSystem.ForThisPc(services, () => _state.Usage.Id, () => _settings.Theme, path => ShowInExplorerCommand.Execute(path), Install.IsPublishedExe),
@@ -98,23 +99,28 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
     }
 
     /// <summary>Every page that loads its own data.</summary>
-    public IReadOnlyList<PageViewModel> Pages => [Network, Debloat, Cleanup, Storage, Startup, ServicesPage, Apps, Tools, InstallMedia, Health];
+    public IReadOnlyList<PageViewModel> Pages => [Network, Debloat, Programs, Cleanup, Storage, Startup, ServicesPage, Apps, Tools, InstallMedia, Health];
 
     /// <summary>
     /// After the first scan, the pages that read slow data of their own (startup entries, services, programs and
-    /// drivers, AppX packages, folder sizes) load it in the background, one after another and only while the window is
-    /// idle, so they open with their rows instead of a loading state. Everything here only reads; a page the user opens
-    /// meanwhile starts its own load at once. Tools is not among them: its two DISM lists take about 12 seconds of
-    /// processor time when elevated, too much to spend on every start for a page that is opened rarely. Storage is not
-    /// among them either: it reads nothing but the drive list until Analyze is pressed.
+    /// drivers, AppX packages, folder sizes) load it in the background, each starting when the window is idle, so they
+    /// open with their rows instead of a loading state. Their reads overlap: most of the time is spent waiting for Windows
+    /// (WMI, PowerShell, the folders, signatures of files that changed since the last session), and one after another
+    /// they took about 5 seconds. Everything here only reads; a page the user opens meanwhile joins its load. Tools is not
+    /// among them: its two DISM lists take about 12 seconds of processor time when elevated, too much to spend on every
+    /// start for a page that is opened rarely. Storage is not among them either: it reads nothing but the drive list
+    /// until Analyze is pressed. Network reads nothing itself: its rows come from the scan, built here so the page is
+    /// laid out with them ahead of its first visit (MainWindow.BuildPagesAheadAsync).
     /// </summary>
     public async Task PreloadPagesAsync()
     {
-        foreach (var page in new PageViewModel[] { Startup, ServicesPage, Apps, Debloat, Cleanup })
+        var loads = new List<Task>();
+        foreach (var page in new PageViewModel[] { Startup, ServicesPage, Apps, Debloat, Cleanup, Network })
         {
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-            await page.EnsureLoadedAsync();
+            loads.Add(page.EnsureLoadedAsync());
         }
+        await Task.WhenAll(loads);
     }
 
     public AppServices Services => _services;
@@ -126,6 +132,9 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
     public StartupViewModel Startup { get; }
     public ServicesViewModel ServicesPage { get; }
     public AppsViewModel Apps { get; }
+
+    /// <summary>Remove apps, Installed programs; Install &amp; update reads the installed state of its list from it.</summary>
+    public ProgramsViewModel Programs { get; }
     public ToolsViewModel Tools { get; }
     public InstallMediaViewModel InstallMedia { get; }
     public HealthViewModel Health { get; }
@@ -185,6 +194,9 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
         0 when planItems == 1 => Loc.Instance["Dash_VerdictNoneOneChange"],
         0 when planItems > 1 => Loc.Instance.Format("Dash_VerdictNoneChanges", planItems),
         0 => Loc.Instance["Dash_VerdictNone"],
+        // Problems on both pages: one number for all that lower the score, and where the others are. "One problem" next to
+        // a badge of 1 on Manual checks read as the same problem.
+        _ when advisorProblems > 0 => Loc.Instance.Format("Dash_VerdictSplit", findingProblems + advisorProblems, advisorProblems),
         1 => Loc.Instance["Dash_VerdictOne"],
         _ => Loc.Instance.Format("Dash_VerdictMany", findingProblems),
     };
@@ -210,6 +222,12 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
 
     /// <summary>"To check or change by hand: 1": the way to Manual checks when something there needs the user.</summary>
     [ObservableProperty] private string? _advisorLinkText;
+
+    /// <summary>
+    /// "Recommended changes for this PC: 5": the way from the verdict to the list with the Apply recommended button, which
+    /// stands below the results and the profile. Null with nothing to apply in one click.
+    /// </summary>
+    [ObservableProperty] private string? _recommendedLinkText;
     [ObservableProperty] private bool _showPassed;
     [ObservableProperty] private InspectorItem? _selectedItem;
     [ObservableProperty] private FindingItemViewModel? _gameAccess;
@@ -253,6 +271,20 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
     [ObservableProperty] private string _recommendedButtonText = "";
     [ObservableProperty] private bool _hasRecommendations;
     [ObservableProperty] private string _recommendationsEmptyText = "";
+
+    /// <summary>
+    /// Under the empty Recommended card: how many changes Tunero made and where to undo them. After Apply recommended the
+    /// card said only "Nothing to recommend", and the page looked as if the click had done nothing.
+    /// </summary>
+    [ObservableProperty] private string? _recommendationsAppliedText;
+
+    /// <summary>
+    /// The Overview's way to the pages that free space and shorten the start, with what the scan found. People who come
+    /// because the PC is full or slow found no word about either on the page they start on.
+    /// </summary>
+    [ObservableProperty] private string _cleanupCardText = "";
+
+    [ObservableProperty] private string _startupCardText = "";
     [ObservableProperty] private bool _virusTotalConfigured;
     [ObservableProperty] private ProfileOption? _selectedProfile;
     [ObservableProperty] private bool _onlyProfile = true;
@@ -366,6 +398,9 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
     public string AboutText => Loc.Instance.Format("About_Text", Version);
     public string LogFile => Log.CurrentFile ?? Log.Directory;
     public string DataFolder => AppServices.DataFolder;
+
+    /// <summary>Where the original values are kept (one file per tweak), shown on Changes next to System Protection.</summary>
+    public string BackupFolder => _services.Store.BackupFolder;
     public string? VirusTotalKey => Optimizer.Core.Startup.Dpapi.Unprotect(_settings.VirusTotalKey);
 
     /// <summary>
@@ -382,7 +417,14 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
         RefillTweaks();
     }
 
-    partial void OnTweakSearchChanged(string value) => RefillTweaks();
+    partial void OnTweakSearchChanged(string value)
+    {
+        RefillTweaks();
+        AnnounceTweakCount();
+    }
+
+    /// <summary>After a search or filter on the Tweaks page: the new count, which only the eye saw change.</summary>
+    private void AnnounceTweakCount() => Announcer.Say(TweaksNoMatch ? Loc.Instance["List_NoMatch"] : TweaksSummary);
 
     partial void OnOnlyProfileChanged(bool value)
     {
@@ -487,16 +529,18 @@ public sealed partial class MainViewModel : ObservableObject, IPageHost
     public string VerdictShown => HasScore ? Verdict : ScanFailed && !IsScanning ? Loc.Instance["Dash_VerdictFailed"] : Loc.Instance["Dash_VerdictPending"];
     public string ReadinessShown => HasScore ? ReadinessLine : "";
     public string? AdvisorLinkShown => HasScore ? AdvisorLinkText : null;
+    public string? RecommendedLinkShown => HasScore ? RecommendedLinkText : null;
 
     private void NotifyScore()
     {
-        foreach (var name in new[] { nameof(HasScore), nameof(VerdictShown), nameof(ReadinessShown), nameof(AdvisorLinkShown) })
+        foreach (var name in new[] { nameof(HasScore), nameof(VerdictShown), nameof(ReadinessShown), nameof(AdvisorLinkShown), nameof(RecommendedLinkShown) })
             OnPropertyChanged(name);
     }
 
     partial void OnVerdictChanged(string value) => NotifyScore();
     partial void OnReadinessLineChanged(string value) => NotifyScore();
     partial void OnAdvisorLinkTextChanged(string? value) => NotifyScore();
+    partial void OnRecommendedLinkTextChanged(string? value) => NotifyScore();
     partial void OnProfileChanged(HardwareProfile? value) => NotifyScore();
     partial void OnScanFailedChanged(bool value) => NotifyScore();
 

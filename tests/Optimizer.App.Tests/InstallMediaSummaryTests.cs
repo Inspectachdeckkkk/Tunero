@@ -47,18 +47,18 @@ public sealed class InstallMediaSummaryTests
 
     /// <summary>
     /// The changes line reads as one sentence in both languages: a capital only at its start and, in German, on the nouns
-    /// (not "Zu entfernende Apps: 8, Zu entfernende Windows-Bestandteile: 2").
+    /// (not "Zu entfernende Apps: 8, Zu entfernende ungeprüfte Apps: 2").
     /// </summary>
     [Theory]
-    [InlineData("en", "Apps to remove: 3, Windows parts to remove: 2, account Anna, profile ", ", apps to install: 1, smaller ISO, allow unsupported PCs")]
-    [InlineData("de", "Zu entfernende Apps: 3, zu entfernende Windows-Bestandteile: 2, Konto Anna, Profil ", ", zu installierende Apps: 1, kleinere ISO-Datei, nicht unterstützte PCs zulassen")]
+    [InlineData("en", "Apps to remove: 3, unreviewed apps to remove: 2, account Anna, profile ", ", apps to install: 1, smaller ISO, allow unsupported PCs")]
+    [InlineData("de", "Zu entfernende Apps: 3, zu entfernende ungeprüfte Apps: 2, Konto Anna, Profil ", ", zu installierende Apps: 1, kleinere ISO-Datei, nicht unterstützte PCs zulassen")]
     public void TheChangesLineReadsAsOneSentence(string language, string start, string end)
     {
         var before = Loc.Instance.Language;
         Loc.Instance.SetLanguage(language);
         try
         {
-            var changes = Changes(Choices(apps: 3, account: "Anna", allowUnsupported: true, profile: "office", install: 1, smaller: true) with { RemoveParts = ["wordpad", "recall"] });
+            var changes = Changes(Choices(apps: 3, account: "Anna", allowUnsupported: true, profile: "office", install: 1, smaller: true, unreviewed: 2));
             Assert.StartsWith(start, changes, StringComparison.Ordinal);
             Assert.EndsWith(end, changes, StringComparison.Ordinal);
             // The first part alone starts with a capital too.
@@ -94,36 +94,6 @@ public sealed class InstallMediaSummaryTests
     }
 
     [Fact]
-    public void PartsAppearInTheBarAndTheReviewOnlyWhenChosen()
-    {
-        Assert.DoesNotContain(Loc.Instance.Format("Media_Summary_Parts", 0), Changes(Choices()), StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain(InstallMediaSummary.Review(Choices(), "Windows 11 Pro", null).Changes, l => l.Target == Loc.Instance["Media_PartsTitle"]);
-
-        var on = Choices() with { RemoveParts = ["wordpad", "recall"] };
-        Assert.Contains(Loc.Instance.Format("Media_Summary_Parts", 2), Changes(on), StringComparison.OrdinalIgnoreCase);
-        var review = InstallMediaSummary.Review(on, "Windows 11 Pro", null);
-        var line = Assert.Single(review.Changes, l => l.Target == Loc.Instance["Media_PartsTitle"]);
-        Assert.Contains("WordPad", line.After);
-        Assert.Contains("Recall", line.After);
-        Assert.Empty(review.Warnings);
-    }
-
-    [Fact]
-    public void ReviewNamesSpeechRecognitionWhenTextToSpeechTakesItAlong()
-    {
-        var only = InstallMediaSummary.Review(Choices() with { RemoveParts = ["textToSpeech"] }, "Windows 11 Pro", null);
-        // The bar counts what the review names.
-        Assert.Contains(Loc.Instance.Format("Media_Summary_Parts", 2), Changes(Choices() with { RemoveParts = ["textToSpeech"] }), StringComparison.OrdinalIgnoreCase);
-        var line = Assert.Single(only.Changes, l => l.Target == Loc.Instance["Media_PartsTitle"]).After;
-        Assert.Contains(CatalogData.Current.MediaParts.Single(p => p.Id == "textToSpeech").Label("en"), line);
-        Assert.Contains(CatalogData.Current.MediaParts.Single(p => p.Id == "speech").Label("en"), line);
-        // Ticked as well: named once.
-        var both = InstallMediaSummary.Review(Choices() with { RemoveParts = ["textToSpeech", "speech"] }, "Windows 11 Pro", null);
-        var text = Assert.Single(both.Changes, l => l.Target == Loc.Instance["Media_PartsTitle"]).After;
-        Assert.Equal(2, text.Split(", ").Length);
-    }
-
-    [Fact]
     public void BarSaysSmallerIsoOnlyWhenChosen()
     {
         Assert.Contains(Loc.Instance["Media_Summary_Smaller"], Changes(Choices(smaller: true)), StringComparison.OrdinalIgnoreCase);
@@ -143,17 +113,13 @@ public sealed class InstallMediaSummaryTests
     public void TheImageSettingsAppearInTheBarTheReviewAndTheWarningsOnlyWhenOn()
     {
         var off = Choices();
-        Assert.DoesNotContain(Loc.Instance["Media_Summary_Encryption"], Changes(off), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(Loc.Instance["Media_Summary_Reserved"], Changes(off), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(InstallMediaSummary.Review(off, "Windows 11 Pro", null).Changes, l => l.Target == Loc.Instance["Media_ReservedTitle"]);
 
-        var on = off with { Settings = new(true, true, false) };
-        var bar = Changes(on);
-        Assert.Contains(Loc.Instance["Media_Summary_Encryption"], bar, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains(Loc.Instance["Media_Summary_Reserved"], bar, StringComparison.OrdinalIgnoreCase);
+        var on = off with { Settings = new(true, false) };
+        Assert.Contains(Loc.Instance["Media_Summary_Reserved"], Changes(on), StringComparison.OrdinalIgnoreCase);
         var review = InstallMediaSummary.Review(on, "Windows 11 Pro", null);
-        Assert.Contains(review.Changes, l => l.Target == Loc.Instance["Media_EncryptionTitle"] && l.After == Loc.Instance["Feature_On"]);
         Assert.Contains(review.Changes, l => l.Target == Loc.Instance["Media_ReservedTitle"] && l.After == Loc.Instance["Feature_On"]);
-        Assert.Contains(review.Warnings, w => w.Contains(Loc.Instance["Media_EncryptionText"], StringComparison.Ordinal));
         Assert.Contains(review.Warnings, w => w.Contains(Loc.Instance["Media_ReservedText"], StringComparison.Ordinal));
         // The review says what the folded card says too: the value is not documented and not yet tested.
         Assert.Contains(review.Warnings, w => w.Contains(Loc.Instance["Media_ReservedDetail"], StringComparison.Ordinal));
@@ -165,7 +131,7 @@ public sealed class InstallMediaSummaryTests
         var off = Choices(allowUnsupported: true);
         Assert.DoesNotContain(Loc.Instance["Media_Summary_Upgrades"], Changes(off), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(InstallMediaSummary.Review(off, "Windows 11 Pro", null).Changes, l => l.Target == Loc.Instance["Media_UpgradesTitle"]);
-        var on = off with { Settings = new(false, false, true) };
+        var on = off with { Settings = new(false, true) };
         Assert.Contains(Loc.Instance["Media_Summary_Upgrades"], Changes(on), StringComparison.OrdinalIgnoreCase);
         var review = InstallMediaSummary.Review(on, "Windows 11 Pro", null);
         Assert.Contains(review.Changes, l => l.Target == Loc.Instance["Media_UpgradesTitle"] && l.After == Loc.Instance["Feature_On"]);
@@ -240,7 +206,6 @@ public sealed class InstallMediaSummaryTests
         ["Region"] = _ => "de-DE",
         ["Keyboard"] = _ => "0407:00000407",
         ["RemoveApps"] = _ => CatalogData.Current.Appx.Apps.Select(a => a.Name).Take(5).ToList(),
-        ["RemoveParts"] = _ => new List<string> { "wordpad" },
     };
 
     private static string BarText(MediaChoices c) => InstallMediaSummary.Bar(c, "Windows 11 Pro", "26300") + "\n" + InstallMediaSummary.BarChanges(c);

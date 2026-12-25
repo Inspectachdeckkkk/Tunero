@@ -223,10 +223,10 @@ public static class CommandLineApply
     /// --apply-recommended alike, so both always pick the same changes.
     /// </summary>
     public static async Task<(PcSnapshot Pc, RecommendedSelection? Plan)> RecommendedPlanAsync(AppServices services, string? profileId, string? savedProfileId,
-        IReadOnlyCollection<string> ignored, IReadOnlyCollection<string> ignoredTweaks)
+        IReadOnlyCollection<string> ignored, IReadOnlyCollection<string> ignoredTweaks, bool newPc = false)
     {
         var pc = await ScanAsync(services, ignored);
-        return (pc, RecommendedPlan(pc, profileId, savedProfileId, ignoredTweaks));
+        return (pc, RecommendedPlan(pc, profileId, savedProfileId, ignoredTweaks, newPc));
     }
 
     /// <summary>
@@ -236,10 +236,15 @@ public static class CommandLineApply
     /// the previews, Expert, boot-critical and anti-cheat sensitive changes that need their own. Null when the profile is
     /// unknown or not offered here. The results ignored in the scan (<see cref="PcSnapshot.Ignored"/>) and the tweaks
     /// whose recommendation the user ignores (<paramref name="ignoredTweaks"/>) are left out, as in the window.
+    /// <paramref name="newPc"/>: the first sign-in after an install from Tunero's media, where the profile fits this PC
+    /// first (<see cref="Optimizer.Core.Profiles.ProfileCatalog.ForNewPc"/>); a run that names a profile gets that one.
     /// </summary>
-    public static RecommendedSelection? RecommendedPlan(PcSnapshot pc, string? profileId, string? savedProfileId, IReadOnlyCollection<string>? ignoredTweaks = null)
+    public static RecommendedSelection? RecommendedPlan(PcSnapshot pc, string? profileId, string? savedProfileId, IReadOnlyCollection<string>? ignoredTweaks = null,
+        bool newPc = false)
     {
-        if (CatalogData.Current.Profiles.Choose(profileId, savedProfileId, pc.Facts) is not { } choice) return null;
+        var profiles = CatalogData.Current.Profiles;
+        if (newPc && profileId is not null) profileId = profiles.ForNewPc(profileId, pc.Facts);
+        if (profiles.Choose(profileId, savedProfileId, pc.Facts) is not { } choice) return null;
         var profile = choice.Profile;
         var plan = Recommendations.ForProfile(profile, pc.States, pc.Findings, pc.Facts, pc.Ignored, ignoredTweaks?.ToHashSet(StringComparer.Ordinal)).Plan;
         Log.Info("cli", "recommended plan", new { profile = profile.Id, source = choice.Source.ToString(), items = plan.Items.Count, excluded = plan.Excluded.Count });
@@ -258,7 +263,7 @@ public static class CommandLineApply
         var sections = include.Count > 0
             ? TransferData.Sections(services, pc.Facts, include.Contains("apps"), include.Contains("services"), include.Contains("startup"))
             : null;
-        var (file, pcSpecific) = ChangeTransfer.Create(services.Store.All().Select(b => b.TweakId), pc.Applied, services.Catalog,
+        var (file, pcSpecific) = ChangeTransfer.Create(services.Store.All().Select(b => b.TweakId), ChangeTransfer.Exportable(pc.States), services.Catalog,
             Optimizer.Core.Tools.ProgramPriority.Read(services.Context.Registry), AppInfo.Text, services.Os.BuildString, sections);
         try
         {

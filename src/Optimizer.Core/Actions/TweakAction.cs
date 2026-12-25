@@ -13,7 +13,7 @@ public sealed record StoredValue(bool Existed, string? Kind = null, string? Data
     /// The value for people: a whole registry key by its size, a deleted startup file (its bytes stay in the backup) by its
     /// size and a deleted task (its XML) by the program it ran, never the raw content (megabytes of Base64 in a dialog).
     /// </summary>
-    public string Display => !Existed ? "(not set)" : Kind switch
+    public string Display => !Existed ? Kind == NvidiaDrsAction.StoredKind ? "(driver default)" : "(not set)" : Kind switch
     {
         "regkey" => RegistryKeyAction.Summary(Data),
         "file" => FormattableString.Invariant($"@file:{Base64Bytes(Data)}"),
@@ -85,8 +85,8 @@ public enum EarlyRead
     WithScan,
 
     /// <summary>
-    /// Opens the NVIDIA driver settings, which stay open for a few seconds: read right after the hardware probes, whose
-    /// own NVIDIA read must not run at the same time (the driver settings are never opened twice at once).
+    /// Reads the NVIDIA driver settings: right after the hardware probes, in the session their own NVIDIA read opened
+    /// (<see cref="SystemNvidiaSettings.ReadShared"/>, which never opens the settings twice at once).
     /// </summary>
     AfterScan,
 }

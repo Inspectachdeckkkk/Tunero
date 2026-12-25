@@ -48,6 +48,10 @@ public sealed record HwSection(string Title, IReadOnlyList<SummaryItem> Items)
     /// <summary>IDs and raw values, shown only with "Technical details" on (and always in the copied text and the report).</summary>
     public IReadOnlyList<SummaryItem> Technical { get; init; } = [];
 
+    /// <summary>A link under the card to the page that acts on it (Drives: Storage), with its text; null for none.</summary>
+    public Page? OpensPage { get; init; }
+    public string? LinkText { get; init; }
+
     // What screen readers announce for this item in a list or combo box.
     public override string ToString() => Title;
 }
@@ -124,6 +128,11 @@ public sealed record ChangeRecordItem(string TweakId, string Title, string When,
     public string UndoLabel => Loc.Instance.Format("Changes_UndoName", Title);
 
     public string ReapplyLabel => Loc.Instance.Format("Changes_ApplyAgainName", Title);
+
+    public string ValuesLabel => Loc.Instance.Format("Changes_ValuesName", Title);
+
+    /// <summary>The row's line, the state first: "On, 16.12.2026 20:14, values: 9" ("Values: 9 On" read as nine values that are on).</summary>
+    public string MetaText => string.Join(", ", new[] { StateText, When, Details }.Where(x => x.Length > 0));
 }
 
 public sealed record LogLine(string Time, string Text)
@@ -153,6 +162,9 @@ public sealed partial class RecommendationLine(string title, string reason, int 
 
     /// <summary>The catalog tweak the line's ignore button ignores; null = no button.</summary>
     public string? IgnoreTweakId { get; set; }
+
+    /// <summary>The ignore button's name with the line's title: a list of lines read "Ignore this setting" again and again.</summary>
+    public string IgnoreLabel => Loc.Instance.Format("Rec_AgainstIgnoreName", Title);
 
     // What screen readers announce for this item in a list or combo box.
     public override string ToString() => Title;

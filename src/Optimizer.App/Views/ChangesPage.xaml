@@ -8,7 +8,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Style="{StaticResource PageRoot}">
             <ui:TextBlock Style="{StaticResource PageTitle}" Text="{l:Tr Changes_Title}" />
-            <ui:TextBlock Style="{StaticResource PageIntro}" Text="{l:Tr Changes_Hint}" />
+            <ContentControl Style="{StaticResource IntroInfo}" Content="{l:Tr Changes_Hint}" v:InfoTip.Text="{l:Tr Changes_HintMore}" />
 
             <!-- What can be undone first: it is why people come to this page -->
             <DockPanel Margin="0,0,0,8">
@@ -27,9 +27,7 @@
                             <ui:CardControl.Header>
                                 <StackPanel>
                                     <ui:TextBlock FontTypography="BodyStrong" Text="{Binding Title}" TextWrapping="Wrap" />
-                                    <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0">
-                                        <Run Text="{Binding When, Mode=OneWay}" /><Run Text=", " /><Run Text="{Binding Details, Mode=OneWay}" /><Run Text=" " /><Run Text="{Binding StateText, Mode=OneWay}" />
-                                    </ui:TextBlock>
+                                    <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" Text="{Binding MetaText}" TextWrapping="Wrap" />
                                     <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{Binding ResetText}" TextWrapping="Wrap"
                                                   Margin="0,4,0,0" Visibility="{Binding ResetText, Converter={StaticResource NullToVisibility}}" />
                                 </StackPanel>
@@ -38,6 +36,9 @@
                                 <ui:Button Content="{l:Tr Drift_ApplyAgain}" Appearance="Primary" Icon="{ui:SymbolIcon ArrowRedo20}" Margin="0,0,8,0" AutomationProperties.Name="{Binding ReapplyLabel}"
                                            Visibility="{Binding IsReset, Converter={StaticResource BoolToVisibility}}"
                                            Command="{Binding DataContext.ReapplyRecordCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding TweakId}" />
+                                <!-- What it wrote and the originals it keeps, without pressing Undo -->
+                                <ui:Button Content="{l:Tr Changes_Values}" Icon="{ui:SymbolIcon Table20}" Margin="0,0,8,0" AutomationProperties.Name="{Binding ValuesLabel}"
+                                           Command="{Binding DataContext.ShowRecordValuesCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
                                 <ui:Button Content="{l:Tr Tweak_Undo}" Icon="{ui:SymbolIcon ArrowUndo20}" IsEnabled="{Binding CanUndo}" AutomationProperties.Name="{Binding UndoLabel}"
                                            Command="{Binding DataContext.UndoRecordCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding TweakId}" />
                             </StackPanel>
@@ -80,6 +81,21 @@
                     <ui:Button Content="{l:Tr Changes_EnableRp}" Command="{Binding EnableRestorePointsCommand}" Visibility="{Binding CanEnableRestorePoints, Converter={StaticResource BoolToVisibility}}" Margin="0,0,8,0" />
                     <ui:Button Content="{l:Tr Changes_OpenRestore}" Icon="{ui:SymbolIcon History20}" Command="{Binding OpenSystemRestoreCommand}" />
                 </StackPanel>
+            </ui:CardControl>
+            <!-- Tunero's own backup: where the original values are, so they can be found without the app -->
+            <ui:CardControl Padding="{StaticResource CardPadding}" Margin="{StaticResource CardRowMargin}">
+                <ui:CardControl.Icon>
+                    <ui:SymbolIcon Symbol="DocumentLock24" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                </ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <ui:TextBlock FontTypography="BodyStrong" Text="{l:Tr Changes_OwnBackup}" />
+                        <ui:TextBlock Style="{StaticResource Caption}" Text="{l:Tr Changes_BackupsText}" Margin="0,4,0,0" />
+                        <TextBlock Style="{StaticResource Mono}" Text="{Binding BackupFolder}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:Button Content="{l:Tr Settings_OpenFolder}" Icon="{ui:SymbolIcon FolderOpen20}" AutomationProperties.Name="{l:Tr Changes_BackupsOpenName}"
+                           Command="{Binding ShowInExplorerCommand}" CommandParameter="{Binding BackupFolder}" />
             </ui:CardControl>
 
             <ui:TextBlock Style="{StaticResource SectionHeader}" Text="{l:Tr Changes_OtherPcs}" />

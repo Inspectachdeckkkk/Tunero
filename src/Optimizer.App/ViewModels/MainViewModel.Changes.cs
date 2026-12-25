@@ -29,6 +29,10 @@ public sealed partial class MainViewModel
             case FindingItemViewModel { Fix: { } fix }:
                 await Runner.ApplyAsync(fix);
                 break;
+            case FindingItemViewModel { OpensPage: { } page }:
+                SelectedItem = null;
+                CurrentPage = page;
+                break;
         }
     }
 
@@ -104,7 +108,7 @@ public sealed partial class MainViewModel
             try
             {
                 work.Indeterminate(Loc.Instance["Scan_Running"]);
-                (var pc, plan) = await CommandLineApply.RecommendedPlanAsync(_services, profileId, null, _state.IgnoredKeys(), _state.IgnoredTweakIds());
+                (var pc, plan) = await CommandLineApply.RecommendedPlanAsync(_services, profileId, null, _state.IgnoredKeys(), _state.IgnoredTweakIds(), newPc: true);
                 // A profile this PC does not offer applies nothing, but the apps below are still installed (no return here).
                 if (plan is not null)
                 {
@@ -139,6 +143,13 @@ public sealed partial class MainViewModel
                 error is null ? InfoBarSeverity.Warning : InfoBarSeverity.Error);
             if (installed.Count > 0) Runner.NotifyChanged(null);
             return;
+        }
+        // The plan may have taken the laptop profile of the media's goal (ProfileCatalog.ForNewPc): the window shows and
+        // keeps the profile that was applied.
+        if (plan.Profile.Id != _state.Usage.Id && ProfileOptions.FirstOrDefault(o => o.Id == plan.Profile.Id) is { } applied)
+        {
+            Log.Info("firstsignin", "the profile fits this PC better", new { requested = profileId, applied = applied.Id });
+            SelectedProfile = applied;
         }
         string text;
         InfoBarSeverity severity;
@@ -222,6 +233,10 @@ public sealed partial class MainViewModel
         else ShowResult(Loc.Instance.Format("Result_Error", tweakId), Wpf.Ui.Controls.InfoBarSeverity.Error);
     }
 
+    /// <summary>The values a change wrote and the originals it keeps, to read without pressing Undo.</summary>
+    [RelayCommand]
+    private void ShowRecordValues(ChangeRecordItem record) => Runner.ShowValues(record.TweakId, record.Title);
+
     /// <summary>Catalog entry, runtime fix of this scan, or the definition stored with the backup.</summary>
     public TweakDefinition? ResolveTweak(string id) =>
         _services.Catalog.Get(id) ?? _state.Findings.Select(f => f.Fix).FirstOrDefault(f => f?.Id == id) ?? _services.Engine.Resolve(id);
@@ -282,7 +297,8 @@ public sealed partial class MainViewModel
     internal static bool RefreshesPageOnly(TweakDefinition? t, Func<string, TweakDefinition?> catalogGet) =>
         t is { Category: "Startup" or "Services" or "Features" or "Priorities" } && catalogGet(t.Id) is null;
 
-    private async Task AfterChangeAsync()
+    /// <summary>After a change: the quick rescan (only what a change can affect), then the change's result again. Also timed by --perf.</summary>
+    internal async Task AfterChangeAsync()
     {
         var result = ResultText;
         var severity = ResultSeverity;

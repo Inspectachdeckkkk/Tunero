@@ -74,6 +74,8 @@ public partial class MessageWindow : FluentWindow
             // so it ran from Cancel on the right to the left.
             Buttons.Children.Insert(0, b);
         }
+        // After the button row decided the width: that width is in the units of the content, which the text size scales.
+        Services.TextScale.ApplyTo(this, Root);
         // A button has the focus from the start, so Enter and Space answer and a screen reader lands on a choice. Not
         // IsDefault: a question that removes something (WithSafeFocus) must not take Enter from elsewhere either.
         Loaded += (_, _) => FocusedButton?.Focus();
@@ -206,10 +208,6 @@ public sealed class Dialogs(Func<string?>? documentsFolder = null) : IDialogs
         };
         return dialog.ShowDialog(Owner) == true ? dialog.FileName : null;
     }
-
-    public bool ConfirmUndoAll(int count) =>
-        MessageWindow.Show(Owner, Loc.Instance["UndoAll_Title"], Loc.Instance.Format("UndoAll_Text", count),
-            Loc.Instance["Confirm_Cancel"], Loc.Instance["Changes_UndoAll"]) == 1;
 
     public UninstallChoice ConfirmUninstall(int activeChanges, string dataFolder, bool pawnIoInstalled)
     {

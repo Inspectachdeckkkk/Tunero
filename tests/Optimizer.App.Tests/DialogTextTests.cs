@@ -163,6 +163,55 @@ public sealed class DialogTextTests
         Assert.Equal([enabled], fx.Dialogs.RestorePointQuestions);
     }
 
+    /// <summary>
+    /// A batch result names what failed and says nothing of counts that are zero ("0 failed, 0 skipped" was noise, and
+    /// "skipped" was never explained).
+    /// </summary>
+    [Fact]
+    public void TheBatchResultNamesFailuresAndLeavesOutZeros()
+    {
+        using var fx = new AppFixture();
+        var ok = TweakCatalog.Current.Get("explorer.fileExtensions")!;
+        var bad = TweakCatalog.Current.Get("privacy.advertisingIdOff")!;
+        BatchItemResult R(TweakDefinition t, ApplyOutcome o) => new(t, new ApplyResult(o, []));
+
+        Assert.Equal(Loc.Instance.Format("Result_BatchApplied", 1), fx.Runner.BatchText(new BatchOutcome([R(ok, ApplyOutcome.Applied)])));
+        var mixed = fx.Runner.BatchText(new BatchOutcome([R(ok, ApplyOutcome.Applied), R(bad, ApplyOutcome.Failed), R(ok, ApplyOutcome.Blocked)]));
+        Assert.Equal(string.Join(" ", Loc.Instance.Format("Result_BatchApplied", 1), Loc.Instance.Format("Result_BatchNotNeeded", 1),
+            Loc.Instance.Format("Result_BatchFailedNames", fx.Runner.Title(bad))), mixed);
+    }
+
+    /// <summary>Undo all names what it could not undo and why: "Not fully undone: 1" named neither.</summary>
+    [Fact]
+    public void UndoAllNamesWhatStaysAndWhy()
+    {
+        using var fx = new AppFixture();
+        var ok = TweakCatalog.Current.Get("explorer.fileExtensions")!;
+        var bad = TweakCatalog.Current.Get("privacy.advertisingIdOff")!;
+        var outcome = new UndoAllOutcome([(ok, new RevertResult(true, [], [])), (bad, new RevertResult(false, [], ["Access denied."]))]);
+        Assert.Equal(Loc.Instance.Format("Result_UndoAllIncomplete", 1, $"{fx.Runner.Title(bad)} (Access denied)"), ChangeRunner.UndoAllIncompleteText(outcome));
+    }
+
+    /// <summary>A Changes row's line leads with the state: "Values: 9 On" read as nine values that are on.</summary>
+    [Fact]
+    public void AChangesRowLeadsWithItsState()
+    {
+        var row = new Optimizer.App.ViewModels.ChangeRecordItem("x", "Title", "16.12.2026 20:14", "9 values", "On", "Ok", true);
+        Assert.Equal("On, 16.12.2026 20:14, 9 values", row.MetaText);
+        Assert.Equal("16.12.2026 20:14, 9 values", (row with { StateText = "" }).MetaText);
+    }
+
+    /// <summary>The impact filter counts per level and leaves out levels no tweak reaches, but never the chosen one.</summary>
+    [Fact]
+    public void TheImpactFilterOffersOnlyLevelsWithTweaks()
+    {
+        var options = Optimizer.App.ViewModels.MainViewModel.ImpactOptions([0, 1, 1, 2], chosen: 4);
+        Assert.Equal([0, 1, 2, 4], options.Select(o => o.Min));
+        Assert.EndsWith("(3)", options[1].Text);
+        Assert.EndsWith("(0)", options[3].Text);
+        Assert.Equal([0, 1, 2, 3, 4, 5], Optimizer.App.ViewModels.MainViewModel.ImpactOptions(null, 0).Select(o => o.Min));
+    }
+
     private sealed class ThrowingRestorePoints : Optimizer.Core.Backup.IRestorePoints
     {
         public bool? IsEnabled() => throw new InvalidOperationException("WMI is not available");

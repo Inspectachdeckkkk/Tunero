@@ -127,7 +127,8 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "HideRecommendedSection",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"}
         }
       ],
       "sources": [
@@ -185,7 +186,8 @@
           "name": "TaskbarAl",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -214,7 +216,8 @@
           "name": "ShowSecondsInSystemClock",
           "kind": "dword",
           "value": 1,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -243,7 +246,8 @@
           "name": "TaskbarGlomLevel",
           "kind": "dword",
           "value": 2,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         },
         {
           "type": "registry",
@@ -252,7 +256,8 @@
           "name": "MMTaskbarGlomLevel",
           "kind": "dword",
           "value": 2,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -281,7 +286,8 @@
           "name": "TaskbarFlashing",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -310,7 +316,8 @@
           "name": "TaskbarBadges",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -339,7 +346,8 @@
           "name": "TaskbarSd",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -368,7 +376,8 @@
           "name": "SnapAssist",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -397,7 +406,8 @@
           "name": "EnableSnapAssistFlyout",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         },
         {
           "type": "registry",
@@ -406,7 +416,8 @@
           "name": "EnableSnapBar",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -435,7 +446,8 @@
           "name": "UseCompactMode",
           "kind": "dword",
           "value": 1,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -493,7 +505,8 @@
           "name": "NOC_GLOBAL_SETTING_ALLOW_NOTIFICATION_SOUND",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -549,7 +562,8 @@
           "path": "Software\\Microsoft\\Multimedia\\Audio",
           "name": "UserDuckingPreference",
           "kind": "dword",
-          "value": 3
+          "value": 3,
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -579,7 +593,8 @@
           "name": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}",
           "kind": "dword",
           "value": 0,
-          "notify": "settings"
+          "notify": "settings",
+          "windowsDefault": {"delete": true, "source": "https://github.com/jozuern/Tunero/blob/main/docs/windows-defaults.md"}
         }
       ],
       "sources": [
@@ -636,7 +651,8 @@
           "path": "Software\\Policies\\Microsoft\\Windows\\Explorer",
           "name": "NoWindowMinimizingShortcuts",
           "kind": "dword",
-          "value": 1
+          "value": 1,
+          "windowsDefault": {"delete": true, "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-desktop"}
         }
       ],
       "sources": [

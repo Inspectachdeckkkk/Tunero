@@ -206,14 +206,17 @@ public abstract partial class PageViewModel : ObservableObject
                 }
             }
             if (fullLoad) _loadedFrom = Owner.Profile;
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             await (fullLoad ? LoadAsync() : RelabelAsync());
+            // For the --perf report: which page's read the background preload waits on.
+            Log.Debug("page", $"{GetType().Name} {(fullLoad ? "loaded" : "relabeled")}", new { ms = watch.ElapsedMilliseconds });
         }
         catch (Exception ex)
         {
             Log.Error("ui", $"{GetType().Name} load failed", ex);
             // Opening the page (EnsureLoadedAsync) reads again; WMI, for one, cancels a query now and then.
             if (fullLoad) _loadFailed = true;
-            // The page the user is on, which may be the second of ShownOn (Remove apps lists the programs of Install & update).
+            // Only on a page that shows this list: a load that runs ahead in the background says nothing elsewhere.
             if (ShownOn.Contains(Owner.CurrentPage))
                 Owner.ShowResult(Loc.Instance.Format("Page_LoadFailed", Loc.Instance[$"Nav_{Owner.CurrentPage}"], ex.Message), Wpf.Ui.Controls.InfoBarSeverity.Error);
         }

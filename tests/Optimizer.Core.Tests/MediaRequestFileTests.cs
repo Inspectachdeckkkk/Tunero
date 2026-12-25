@@ -362,21 +362,18 @@ public sealed class MediaRequestFileTests : IDisposable
     {
         var json = Download();
         Assert.Equal(MediaImageSettings.None, Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").Settings);
-        json["preventDeviceEncryption"] = null;
         json["noReservedStorage"] = null;
         Assert.Equal(MediaImageSettings.None, Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").Settings);
-        json["preventDeviceEncryption"] = true;
         json["noReservedStorage"] = false;
-        var request = Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").ToRequest();
-        Assert.Equal(new MediaImageSettings(true, false, false), request.Settings);
+        Assert.Equal(MediaImageSettings.None, Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").Settings);
         json["noReservedStorage"] = true;
-        Assert.Equal(new MediaImageSettings(true, true, false), Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").Settings);
+        var request = Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").ToRequest();
+        Assert.Equal(new MediaImageSettings(true, false), request.Settings);
     }
 
     [Theory]
-    [InlineData("preventDeviceEncryption", "\"yes\"")]
-    [InlineData("preventDeviceEncryption", "1")]
     [InlineData("noReservedStorage", "\"true\"")]
+    [InlineData("noReservedStorage", "1")]
     [InlineData("noReservedStorage", "[]")]
     public void ABadImageSettingIsRefusedByName(string field, string value)
     {
@@ -395,7 +392,7 @@ public sealed class MediaRequestFileTests : IDisposable
         Assert.False(Parse(json).AllowUnsupportedUpgrades);
         json["allowUnsupportedUpgrades"] = true;
         var request = Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").ToRequest();
-        Assert.Equal(new MediaImageSettings(false, false, true), request.Settings);
+        Assert.Equal(new MediaImageSettings(false, true), request.Settings);
         json["allowUnsupported"] = false;
         var refused = Refused(json);
         Assert.Equal("allowUnsupportedUpgrades", refused.Field);
@@ -419,12 +416,12 @@ public sealed class MediaRequestFileTests : IDisposable
     public void ABadImageSettingIsDroppedAndNamedWhenKeepingWhatFits()
     {
         var json = Download();
-        json["preventDeviceEncryption"] = "yes";
-        json["noReservedStorage"] = true;
+        json["noReservedStorage"] = "yes";
+        json["compression"] = "recovery";
         var file = MediaRequestFile.ParseKeepingWhatFits(json.ToJsonString(), Keyboards);
-        Assert.Equal([new("preventDeviceEncryption")], file.Dropped);
-        Assert.False(file.PreventDeviceEncryption);
-        Assert.True(file.NoReservedStorage);
+        Assert.Equal([new("noReservedStorage")], file.Dropped);
+        Assert.False(file.NoReservedStorage);
+        Assert.Equal(MediaCompression.Recovery, file.Compression);
     }
 
     [Theory]
@@ -533,6 +530,73 @@ public sealed class MediaRequestFileTests : IDisposable
         Assert.False(choices.SkipSetup);
     }
 
+    /// <summary>An ISO can hold several images of one edition: the optional image index names the one to build.</summary>
+    [Fact]
+    public void TheImageIndexOfAnOwnIsoIsOptionalAndReachesTheRequest()
+    {
+        var json = Download();
+        json["source"] = OwnIso();
+        json.Remove("language");
+        Assert.Null(Parse(json).ImageIndex);
+        json["imageIndex"] = null;
+        Assert.Null(Parse(json).ImageIndex);
+
+        json["imageIndex"] = 3;
+        var file = Parse(json);
+        Assert.Equal(3, file.ImageIndex);
+        var choices = file.ToChoices(null, "de", Path.Combine(_root, "Tunero.exe"), "System");
+        Assert.Equal(3, choices.IsoIndex);
+        var request = choices.ToRequest();
+        Assert.Equal(("Professional", 3), (request.Edition, request.IsoIndex));
+        // The file a work folder keeps for Resume and the file the page saves both carry it.
+        Assert.Equal(3, MediaRequestFile.FromRequest(request).ImageIndex);
+        Assert.Contains("\"imageIndex\": 3", MediaRequestFile.FromChoices(choices, null, null).ToJson());
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("-1")]
+    [InlineData("1.5")]
+    [InlineData("\"2\"")]
+    [InlineData("true")]
+    public void ABadImageIndexIsRefusedByName(string value)
+    {
+        var json = Download();
+        json["source"] = OwnIso();
+        json.Remove("language");
+        json["imageIndex"] = JsonNode.Parse(value);
+        var refused = Refused(json);
+        Assert.Equal("imageIndex", refused.Field);
+        Assert.Contains("counted from 1", refused.Message);
+    }
+
+    [Fact]
+    public void AnImageIndexBelongsToAnOwnIsoOnly()
+    {
+        var json = Download();
+        json["imageIndex"] = 2;
+        Assert.Equal("imageIndex", Refused(json).Field);
+        // The null that ToJson writes for a download is read.
+        json["imageIndex"] = null;
+        Assert.Null(Parse(json).ImageIndex);
+        var written = MediaRequestFile.FromChoices(Set("download") with { IsoIndex = 2 }, null, null);
+        Assert.Null(written.ImageIndex);
+        Assert.Contains("\"imageIndex\": null", written.ToJson());
+    }
+
+    /// <summary>The index belonged to the ISO that is gone: the note names the source, not a second value nobody chose.</summary>
+    [Fact]
+    public void AnOwnIsoThatIsGoneTakesItsImageIndexAlong()
+    {
+        var json = Download();
+        json["source"] = Path.Combine(_root, "gone.iso");
+        json.Remove("language");
+        json["imageIndex"] = 3;
+        var file = MediaRequestFile.ParseKeepingWhatFits(json.ToJsonString(), Keyboards);
+        Assert.Equal([new("source")], file.Dropped);
+        Assert.Null(file.ImageIndex);
+    }
+
     // ---- the shared mapping ----
 
     private MediaChoices Choices(MediaSource source, string app = "en") => new(source, "Professional", null, null, app, ["Microsoft.BingNews"],
@@ -582,16 +646,16 @@ public sealed class MediaRequestFileTests : IDisposable
     {
         "download" => Choices(new MediaSource(Files[1], null, null)) with { Tunero = null, InstallApps = [] },
         "ownIso" => Choices(new MediaSource(null, OwnIso(), null)) with { Edition = "ProfessionalWorkstation", RemoveApps = [] },
+        "ownIsoImage" => Choices(new MediaSource(null, OwnIso(), null)) with { IsoIndex = 3, RemoveApps = [] },
         "allOn" => Choices(new MediaSource(Files[1], null, null)) with
         {
             AllowUnsupported = true, InstallApps = ["Valve.Steam", "Mozilla.Firefox"], RemoveUnreviewed = ["Contoso.Notes"],
-            RemoveParts = ["wordpad", "speech", "recall"],
             RemoveApps = MediaChoices.PageApps(CatalogData.Current.Appx, MediaChoices.MeasuredApps(CatalogData.Current.MediaImages, Files[1])).Select(a => a.Name).Take(5).ToList(),
         },
         "recovery" => Choices(new MediaSource(Files[1], null, null)) with { Compression = MediaCompression.Recovery },
-        "settings" => Choices(new MediaSource(Files[1], null, null)) with { Settings = new(true, true, false) },
-        "upgrades" => Choices(new MediaSource(Files[1], null, null)) with { AllowUnsupported = true, Settings = new(false, false, true) },
-        "encryptionOnly" => Choices(new MediaSource(Files[1], null, null)) with { Settings = new(true, false, false) },
+        "settings" => Choices(new MediaSource(Files[1], null, null)) with { AllowUnsupported = true, Settings = new(true, true) },
+        "reservedOnly" => Choices(new MediaSource(Files[1], null, null)) with { Settings = new(true, false) },
+        "upgrades" => Choices(new MediaSource(Files[1], null, null)) with { AllowUnsupported = true, Settings = new(false, true) },
         _ => Choices(new MediaSource(null, OwnIso(), null)) with
         {
             SkipSetup = false, AccountName = null, Region = null, Keyboard = null, AllowUnsupported = false, Tunero = null, RemoveApps = [],
@@ -601,11 +665,12 @@ public sealed class MediaRequestFileTests : IDisposable
     [Theory]
     [InlineData("download")]
     [InlineData("ownIso")]
+    [InlineData("ownIsoImage")]
     [InlineData("allOn")]
     [InlineData("allOff")]
     [InlineData("recovery")]
     [InlineData("settings")]
-    [InlineData("encryptionOnly")]
+    [InlineData("reservedOnly")]
     [InlineData("upgrades")]
     public void ChoicesRoundTripThroughTheRequestFile(string name)
     {
@@ -686,47 +751,88 @@ public sealed class MediaRequestFileTests : IDisposable
         Assert.Equal([new("compression")], MediaRequestFile.ParseKeepingWhatFits(json.ToJsonString(), Keyboards).Dropped);
     }
 
+    /// <summary>Remove optional Windows parts was removed (2026-12-17): a file of an earlier version may hold the field, as none only.</summary>
     [Fact]
-    public void PartsAreOptionalAndNamedByCatalogId()
+    public void RemovedPartsAreAcceptedOnlyAsNone()
     {
         var json = Download();
-        Assert.Empty(Parse(json).RemoveParts);
-        json["removeParts"] = new JsonArray("wordpad", "RECALL", "wordpad");
-        Assert.Equal(["wordpad", "recall"], Parse(json).RemoveParts);
+        json["removeParts"] = new JsonArray();
+        Parse(json);
         json["removeParts"] = null;
-        Assert.Empty(Parse(json).RemoveParts);
-        Assert.Contains("removeParts", MediaRequestFile.FieldNames);
+        Assert.DoesNotContain("removeParts", JsonNode.Parse(Parse(json).ToJson())!.AsObject().Select(p => p.Key));
+        Assert.DoesNotContain("removeParts", MediaRequestFile.FieldNames);
+        Assert.Contains("removeParts", MediaRequestFile.RemovedFieldNames);
     }
 
     [Theory]
-    [InlineData("[\"defender\"]", "defender")]
-    [InlineData("[1]", "string")]
-    [InlineData("\"wordpad\"", "list")]
-    public void APartThatIsNotInTheCatalogIsRefused(string value, string mentions)
+    [InlineData("[\"wordpad\"]")]
+    [InlineData("[\"defender\"]")]
+    [InlineData("\"wordpad\"")]
+    public void APartIsRefusedAndTheRemovedOptionNamed(string value)
     {
         var json = Download();
         json["removeParts"] = JsonNode.Parse(value);
         var refused = Refused(json);
         Assert.Equal("removeParts", refused.Field);
-        Assert.Contains(mentions, refused.Message);
+        Assert.Null(refused.Item);
+        Assert.Contains("was removed", refused.Message);
     }
 
+    /// <summary>The remembered choices (and a saved build's) leave the whole field out and name it; the rest is kept.</summary>
     [Fact]
-    public void AnUnknownPartIsDroppedByNameTheRestIsKept()
+    public void ARememberedPartIsDroppedAndNamedTheRestIsKept()
     {
         var json = Download();
-        json["removeParts"] = new JsonArray("wordpad", "defender");
+        json["removeParts"] = new JsonArray("wordpad", "recall");
         var file = MediaRequestFile.ParseKeepingWhatFits(json.ToJsonString(), Keyboards);
-        Assert.Equal([new MediaDroppedValue("removeParts", "defender")], file.Dropped);
-        Assert.Equal(["wordpad"], file.RemoveParts);
+        Assert.Equal([new MediaDroppedValue("removeParts")], file.Dropped);
+        Assert.Contains("removeParts", file.StandIns);
+        Assert.Equal("Anna", file.SkipSetup?.AccountName);
+    }
+
+    /// <summary>
+    /// Keep device encryption off was removed (2026-12-17; in a test the drive was encrypted anyway): a file of an earlier
+    /// version may hold the field, as off only.
+    /// </summary>
+    [Theory]
+    [InlineData(null)]
+    [InlineData("null")]
+    [InlineData("false")]
+    public void RemovedDeviceEncryptionIsAcceptedOnlyAsOff(string? value)
+    {
+        var json = Download();
+        if (value is not null) json["preventDeviceEncryption"] = JsonNode.Parse(value);
+        Assert.Equal(MediaImageSettings.None, Parse(json).ToChoices(Files, "en", Path.Combine(_root, "Tunero.exe"), "Dark").Settings);
+        Assert.DoesNotContain("preventDeviceEncryption", JsonNode.Parse(Parse(json).ToJson())!.AsObject().Select(p => p.Key));
+        Assert.DoesNotContain("preventDeviceEncryption", MediaRequestFile.FieldNames);
+        Assert.Contains("preventDeviceEncryption", MediaRequestFile.RemovedFieldNames);
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("\"yes\"")]
+    [InlineData("1")]
+    public void DeviceEncryptionOffIsRefusedAndTheRemovedOptionNamed(string value)
+    {
+        var json = Download();
+        json["preventDeviceEncryption"] = JsonNode.Parse(value);
+        var refused = Refused(json);
+        Assert.Equal("preventDeviceEncryption", refused.Field);
+        Assert.Null(refused.Item);
+        Assert.Contains("was removed", refused.Message);
     }
 
     [Fact]
-    public void PartsReachTheRequest()
+    public void RememberedDeviceEncryptionOffIsDroppedAndNamedTheRestIsKept()
     {
-        var c = Set("download") with { RemoveParts = ["wordpad"] };
-        Assert.Equal(["wordpad"], c.ToRequest().RemoveParts);
-        Assert.Empty(Set("download").ToRequest().RemoveParts);
+        var json = Download();
+        json["preventDeviceEncryption"] = true;
+        json["noReservedStorage"] = true;
+        var file = MediaRequestFile.ParseKeepingWhatFits(json.ToJsonString(), Keyboards);
+        Assert.Equal([new MediaDroppedValue("preventDeviceEncryption")], file.Dropped);
+        Assert.Contains("preventDeviceEncryption", file.StandIns);
+        Assert.True(file.NoReservedStorage);
+        Assert.Equal("Anna", file.SkipSetup?.AccountName);
     }
 
     // ---- completeness: a choice the request file forgets is lost from the remembered, saved and resumed choices ----
@@ -745,7 +851,6 @@ public sealed class MediaRequestFileTests : IDisposable
     /// </summary>
     private static readonly Dictionary<string, string> NotInTheFile = new()
     {
-        ["IsoIndex"] = "the page reads the own ISO again and finds the image by the edition or name the file holds",
         ["IsoLanguage"] = "the page reads it from the own ISO's image again",
         ["AppLanguage"] = "the app's language when the file is used; FromChoices leaves it out on purpose",
         ["Tunero.Exe"] = "the running Tunero, given to ToChoices",
@@ -761,7 +866,6 @@ public sealed class MediaRequestFileTests : IDisposable
         {
             InstallApps = ["Mozilla.Firefox"],
             RemoveUnreviewed = ["Contoso.Notes"],
-            RemoveParts = ["recall"],
         };
         return ownIso ? c with { Source = new MediaSource(null, OwnIso(), null), Edition = "ProfessionalWorkstation" } : c;
     }
@@ -779,6 +883,7 @@ public sealed class MediaRequestFileTests : IDisposable
             ["Source.Download"] = _ => Files[3],
             ["Source.IsoPath"] = _ => otherIso,
             ["Edition"] = _ => "Core",
+            ["IsoIndex"] = _ => 3,
             ["RemoveApps"] = _ => MeasuredPageApps().Take(3).ToList(),
             ["AccountName"] = _ => "Berta",
             ["Region"] = _ => "de-DE",
@@ -787,7 +892,6 @@ public sealed class MediaRequestFileTests : IDisposable
             ["Tunero.Theme"] = _ => "Dark",
             ["OutputIso"] = _ => Path.Combine(_root, "other.iso"),
             ["RemoveUnreviewed"] = _ => new List<string> { "Contoso.Notes", "Contoso.Paint" },
-            ["RemoveParts"] = _ => new List<string> { "recall", "wordpad" },
             ["InstallApps"] = _ => new List<string> { "Mozilla.Firefox", "Valve.Steam" },
         };
     }
@@ -867,7 +971,7 @@ public sealed class MediaRequestFileTests : IDisposable
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
     }
 
-    public static IEnumerable<object[]> FieldNames => MediaRequestFile.FieldNames.Select(f => new object[] { f });
+    public static IEnumerable<object[]> FieldNames => MediaRequestFile.FieldNames.Concat(MediaRequestFile.RemovedFieldNames).Select(f => new object[] { f });
 
     /// <summary>
     /// A remembered or saved file with one field that cannot be used keeps the rest: the field is named in the page's note

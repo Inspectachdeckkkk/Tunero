@@ -30,6 +30,15 @@ public sealed partial class DebloatItem(Optimizer.Core.Debloat.DebloatItem item,
     public string Text { get; } = item.Entry.Text(lang);
     public string Version => Item.Installed.Version;
 
+    /// <summary>
+    /// Whether the app can come back, on the row before it is ticked: it was said only in the confirmation. Most apps of
+    /// other publishers and of PC makers have no Store entry the catalog confirms.
+    /// </summary>
+    public string ReinstallText { get; } = Loc.Instance[item.Entry.CanReinstall ? "Debloat_RowReinstall" : "Debloat_RowNoReinstall"];
+
+    /// <summary>A row whose app may not come back: its line in the caution color.</summary>
+    public bool MayNotReturn => !Item.Entry.CanReinstall;
+
     /// <summary>The group of the reviewed list ("Xbox components"): the page lists the apps under a header per group.</summary>
     public string Group { get; } = Labels.Current.Get(lang, $"debloatGroup.{item.Entry.Group}");
 
@@ -122,8 +131,8 @@ public sealed partial class DebloatViewModel(IPageHost owner, AppServices servic
 
     public bool HasSelection => SelectedCount > 0;
 
-    /// <summary>The bar above the list: how many apps are ticked, or that ticking removes several at once.</summary>
-    public string SelectionText => SelectedCount == 0 ? Loc.Instance["Debloat_SelectHint"] : Loc.Instance.Format("Debloat_SelectedCount", SelectedCount);
+    /// <summary>The bar above the list: how many apps are ticked; nothing while none is (the disabled button says enough).</summary>
+    public string? SelectionText => SelectedCount == 0 ? null : Loc.Instance.Format("Debloat_SelectedCount", SelectedCount);
 
     partial void OnSelectedCountChanged(int value)
     {

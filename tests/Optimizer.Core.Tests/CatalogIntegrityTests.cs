@@ -29,6 +29,63 @@ public partial class CatalogIntegrityTests(ITestOutputHelper output)
     /// (Recommendations.ForProfile): the plan may not depend on that check. It is never a problem (the plan only fixes
     /// problems), no tweak fixes it, and no tweak or profile condition reads its facts.
     /// </summary>
+    /// <summary>
+    /// A Windows default names the page that states it and is either "not set" or a value of the action's type; a policy
+    /// value (SOFTWARE\Policies) is "not set" by default, never a written value.
+    /// </summary>
+    [Fact]
+    public void WindowsDefaultsHaveASourceAndAValue()
+    {
+        var problems = new List<string>();
+        foreach (var t in Tweaks)
+            foreach (var a in t.Actions.OfType<RegistryAction>())
+            {
+                if (a.WindowsDefault is not { } d) continue;
+                var where = $"{t.Id} {a.Path}\\{a.Name}";
+                if (!d.Source.StartsWith("https://", StringComparison.Ordinal)) problems.Add($"{where}: source {d.Source}");
+                // A default read from a fresh install cites the document in this repository that records the reading.
+                const string repo = "https://github.com/jozuern/Tunero/blob/main/";
+                if (d.Source.StartsWith(repo, StringComparison.Ordinal)
+                    && !File.Exists(Path.Combine(RepoPaths.Root, d.Source[repo.Length..].Split('#')[0].Replace('/', Path.DirectorySeparatorChar))))
+                    problems.Add($"{where}: {d.Source} is not in the repository");
+                var hasValue = d.Value.ValueKind != System.Text.Json.JsonValueKind.Undefined;
+                if (d.Delete == hasValue) problems.Add($"{where}: needs either delete or a value");
+                try
+                {
+                    if (hasValue) RegistryAction.Serialize(d.Kind ?? a.Kind, d.Value);
+                }
+                catch (Exception ex) when (ex is FormatException or OverflowException or InvalidOperationException)
+                {
+                    problems.Add($"{where}: value does not fit {d.Kind ?? a.Kind}");
+                }
+                if (a.Path.StartsWith(@"SOFTWARE\Policies\", StringComparison.OrdinalIgnoreCase) && !d.Delete) problems.Add($"{where}: a policy is not set by default");
+            }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    /// <summary>
+    /// The install media presets: Standard first (the page opens with it), known profiles, and only apps the page offers.
+    /// No preset ticks an Xbox app or one with a guard: games need them.
+    /// </summary>
+    [Fact]
+    public void MediaPresetsAreValid()
+    {
+        var presets = Catalog.CatalogData.Current.MediaPresets.Presets;
+        var offered = Media.MediaChoices.OfferedApps(Catalog.CatalogData.Current.Appx).ToList();
+        var profiles = Catalog.CatalogData.Current.Profiles.Profiles.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var problems = new List<string>();
+        if (presets.FirstOrDefault()?.Id != "standard") problems.Add("the first preset is not standard");
+        problems.AddRange(presets.GroupBy(p => p.Id).Where(g => g.Count() > 1).Select(g => $"preset {g.Key} twice"));
+        foreach (var p in presets)
+        {
+            if (p.Profile is { } profile && !profiles.Contains(profile)) problems.Add($"{p.Id}: unknown profile {profile}");
+            problems.AddRange(p.RemoveGroups.Where(g => !offered.Any(a => a.Group == g)).Select(g => $"{p.Id}: no offered app in group {g}"));
+            problems.AddRange(p.RemoveApps.Where(n => !offered.Any(a => a.Matches(n))).Select(n => $"{p.Id}: {n} is not offered"));
+            problems.AddRange(offered.Where(a => p.Ticks(a) && (a.Group == "xbox" || a.Guard is not null)).Select(a => $"{p.Id}: ticks {a.Name}, which games need"));
+        }
+        AssertNone(problems);
+    }
+
     [Fact]
     public void ThePlanDoesNotWaitForTheBackgroundCpuSample()
     {
@@ -101,7 +158,8 @@ public partial class CatalogIntegrityTests(ITestOutputHelper output)
             ["features.json"] = typeof(Tools.FeatureCatalog), ["profiles.json"] = typeof(Profiles.ProfileCatalog), ["gpu.json"] = typeof(Catalog.GpuCatalog),
             ["cpu.json"] = typeof(Catalog.CpuCatalog), ["ram.json"] = typeof(Catalog.RamCatalog), ["anticheat.json"] = typeof(Catalog.AntiCheatCatalog),
             ["bios.json"] = typeof(Catalog.BiosCatalog), ["storage.json"] = typeof(Catalog.StorageCatalog), ["extras.json"] = typeof(Catalog.ExtrasCatalog),
-            ["notincluded.json"] = typeof(Catalog.NotIncludedCatalog), ["mediaimages.json"] = typeof(Media.MediaImageCatalog), ["mediaparts.json"] = typeof(Media.MediaPartCatalog),
+            ["notincluded.json"] = typeof(Catalog.NotIncludedCatalog), ["search.json"] = typeof(Search.SearchEngine.SearchWords), ["mediaimages.json"] = typeof(Media.MediaImageCatalog),
+            ["mediapresets.json"] = typeof(Media.MediaPresetCatalog),
         };
         var files = Catalog.CatalogData.ResourceNames("Catalog.Data.").Select(n => n["Catalog.Data.".Length..]).Where(n => n != "labels.json").ToList();
         Assert.Equal(files.Order(), types.Keys.Order());

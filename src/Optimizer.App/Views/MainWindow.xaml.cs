@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using Optimizer.App.Services;
 using Optimizer.App.ViewModels;
@@ -33,12 +34,25 @@ public partial class MainWindow : FluentWindow, IServiceProvider
             vm.CurrentPage = page.Id;
             _syncing = false;
         };
-        SourceInitialized += (_, _) => FitToWorkArea();
+        // The screen is the one the window opens on, which need not be the primary one.
+        SourceInitialized += (_, _) => ScreenWorkArea.Fit(this, ScreenWorkArea.Of(this));
         Loaded += (_, _) => Nav.Navigate(typeof(OverviewPage));
         // The title bar lays out its parts after the window: center the search box once that is done.
         Loaded += (_, _) => Dispatcher.BeginInvoke(CenterSearchBox, System.Windows.Threading.DispatcherPriority.Loaded);
         Loaded += (_, _) => SetTitleBarIcon(System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX);
         Loaded += (_, _) => IconButtonNames.Apply(this);
+        Loaded += (_, _) => Dispatcher.BeginInvoke(NavTabStops, System.Windows.Threading.DispatcherPriority.Loaded);
+        // A rebuild (after every change and scan) creates new rows: the keyboard focus goes back to the same row.
+        vm.Rebuilding += (_, _) => _rebuildFocus = RowFocus.Capture(Nav);
+        vm.Rebuilt += (_, _) =>
+        {
+            if (_rebuildFocus is not { } mark) return;
+            _rebuildFocus = null;
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (Keyboard.FocusedElement is not FrameworkElement { IsVisible: true } now || now.DataContext is null) RowFocus.Restore(Nav, mark);
+            }, System.Windows.Threading.DispatcherPriority.Loaded);
+        };
         DpiChanged += (_, e) => SetTitleBarIcon(e.NewDpi.DpiScaleX);
         vm.PropertyChanged += OnViewModelChanged;
         SizeChanged += (_, _) =>
@@ -46,6 +60,9 @@ public partial class MainWindow : FluentWindow, IServiceProvider
             FitPanes();
             CenterSearchBox();
         };
+        ApplyTextScale();
+        TextScale.Changed += ApplyTextScale;
+        Closed += (_, _) => TextScale.Changed -= ApplyTextScale;
         // Closing ends the process, and with it the threads of a change in progress: a batch, an undo, a winget run or
         // an app removal would stop halfway. The window stays open until the change has finished.
         Closing += async (_, e) =>
@@ -102,6 +119,13 @@ public partial class MainWindow : FluentWindow, IServiceProvider
             else if (e.Key == System.Windows.Input.Key.F5)
             {
                 vm.RefreshCommand.Execute(null);
+                e.Handled = true;
+            }
+            // F6 moves between the page and the open details, as in Windows apps with panes.
+            else if (e.Key == System.Windows.Input.Key.F6 && vm.SelectedItem is not null)
+            {
+                if (IsInDetails(Keyboard.FocusedElement as DependencyObject)) FocusRow();
+                else FocusDetails();
                 e.Handled = true;
             }
         };
@@ -194,6 +218,140 @@ public partial class MainWindow : FluentWindow, IServiceProvider
         SearchList.SelectedItem = null;
     }
 
+    private RowFocus.Mark? _rebuildFocus;
+
+    /// <summary>The row the details were opened from, for the focus to go back to when they close.</summary>
+    private RowFocus.Mark? _detailsOpener;
+
+    /// <summary>
+    /// Opened by keyboard, the details take the focus, so a screen reader reads them and Tab reaches their buttons;
+    /// closed, the focus goes back to the row they belong to. With the mouse the focus stays where it was.
+    /// </summary>
+    private void MoveFocusWithDetails()
+    {
+        var byKeyboard = InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+        if (_vm.SelectedItem is null)
+        {
+            var focusWasInDetails = IsInDetails(Keyboard.FocusedElement as DependencyObject) || Keyboard.FocusedElement is null;
+            if (_detailsOpener is { } opener && focusWasInDetails)
+                Dispatcher.BeginInvoke(() => RowFocus.Restore(Nav, opener), System.Windows.Threading.DispatcherPriority.Loaded);
+            _detailsOpener = null;
+            return;
+        }
+        if (IsInDetails(Keyboard.FocusedElement as DependencyObject)) return;
+        _detailsOpener = RowFocus.Capture(Nav) ?? _detailsOpener;
+        if (byKeyboard) Dispatcher.BeginInvoke(FocusDetails, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>The explanation of the open details: its name is the item's title, and the arrow keys scroll it.</summary>
+    private void FocusDetails()
+    {
+        if (_vm.SelectedItem is null) return;
+        if (!IsInDetails(Keyboard.FocusedElement as DependencyObject)) _detailsOpener = RowFocus.Capture(Nav) ?? _detailsOpener;
+        DetailsViewer.Focus();
+    }
+
+    private void FocusRow()
+    {
+        if (_detailsOpener is { } opener && RowFocus.Restore(Nav, opener)) return;
+        Nav.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+    }
+
+    private bool IsInDetails(DependencyObject? element)
+    {
+        for (var e = element; e is not null; e = e is Visual ? VisualTreeHelper.GetParent(e) : LogicalTreeHelper.GetParent(e))
+            if (ReferenceEquals(e, DetailsPane)) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// The navigation pane is one Tab stop, as in Windows Settings: Tab moves on to the page, the arrow keys move between
+    /// the pages of the rail. Sixteen Tab stops before every page were the first thing a keyboard user met.
+    /// </summary>
+    private void NavTabStops()
+    {
+        Nav.ApplyTemplate();
+        foreach (var part in new[] { "PART_MenuItemsItemsControl", "PART_FooterMenuItemsItemsControl" })
+            if (Nav.Template?.FindName(part, Nav) is DependencyObject items)
+            {
+                KeyboardNavigation.SetTabNavigation(items, KeyboardNavigationMode.Once);
+                KeyboardNavigation.SetDirectionalNavigation(items, KeyboardNavigationMode.Contained);
+            }
+    }
+
+    /// <summary>
+    /// The pages in the order they are likely opened, built ahead of their first visit (<see cref="BuildPagesAheadAsync"/>);
+    /// Tools and Windows install media last, as the ones opened least.
+    /// </summary>
+    private static readonly Type[] AheadOrder =
+    [
+        typeof(TweaksPage), typeof(StartupPage), typeof(AppsPage), typeof(DebloatPage), typeof(CleanupPage), typeof(ServicesPage),
+        typeof(NetworkPage), typeof(AdvisorPage), typeof(ChangesPage), typeof(HardwarePage), typeof(HealthPage), typeof(StoragePage),
+        typeof(SettingsPage), typeof(ToolsPage), typeof(InstallMediaPage),
+    ];
+
+    /// <summary>
+    /// Builds the pages not yet visited, one at a time while the window is idle, and lays each out once at the size of the
+    /// current page, outside the window: the first visit of a page took 100 to 500 ms (its XAML, then its controls'
+    /// templates in the first layout), the second a tenth of that. Each page takes two turns of the dispatcher (its XAML,
+    /// then its layout), each after half a second without input, so they rarely meet a click: a layout takes up to a few
+    /// hundred milliseconds (the Hardware page's longest). Nothing a page does on Loaded runs here, and no page
+    /// reads its data (that starts when it is opened, or in <see cref="MainViewModel.PreloadPagesAsync"/>).
+    /// </summary>
+    public async Task BuildPagesAheadAsync()
+    {
+        // The last mouse or keyboard input in the window: a step waits for a short pause, so it does not hold up the user
+        long lastInput = 0;
+        void Note(object? sender, ProcessInputEventArgs e)
+        {
+            if (e.StagingItem.Input is MouseEventArgs or KeyboardEventArgs or StylusEventArgs or TouchEventArgs) lastInput = Environment.TickCount64;
+        }
+        async Task Pause()
+        {
+            while (true)
+            {
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                var quiet = Environment.TickCount64 - lastInput;
+                if (quiet >= AheadQuietMs) return;
+                await Task.Delay((int)(AheadQuietMs - quiet));
+            }
+        }
+        InputManager.Current.PostProcessInput += Note;
+        try
+        {
+            await BuildPagesAheadAsync(Pause);
+        }
+        finally
+        {
+            InputManager.Current.PostProcessInput -= Note;
+        }
+    }
+
+    /// <summary>How long the window must have had no input before a page is built ahead.</summary>
+    private const int AheadQuietMs = 500;
+
+    private async Task BuildPagesAheadAsync(Func<Task> pause)
+    {
+        foreach (var view in AheadOrder)
+        {
+            await pause();
+            if (_pages.ContainsKey(view) || !IsVisible) continue;
+            if (!_pages.TryGetValue(PageRegistry.Of(_vm.CurrentPage).View, out var shown) || shown.ActualWidth <= 0 || shown.ActualHeight <= 0) return;
+            var size = new Size(shown.ActualWidth, shown.ActualHeight);
+            // Two steps, each its own turn of the dispatcher, so input waits at most for one of them
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var page = (FrameworkElement)GetService(view)!;
+            var built = watch.ElapsedMilliseconds;
+            await pause();
+            // Opened meanwhile: the window lays it out itself
+            if (!IsVisible || VisualTreeHelper.GetParent(page) is not null) continue;
+            watch.Restart();
+            page.Measure(size);
+            page.Arrange(new Rect(size));
+            Optimizer.Core.Logging.Log.Debug("page", $"{view.Name} built ahead (XAML {built} ms, layout {watch.ElapsedMilliseconds} ms)", new { ms = built + watch.ElapsedMilliseconds });
+        }
+    }
+
     /// <summary>Pages are created once and share the main view model.</summary>
     public object? GetService(Type serviceType)
     {
@@ -216,6 +374,7 @@ public partial class MainWindow : FluentWindow, IServiceProvider
         {
             RenderDetails();
             FitPanes();
+            MoveFocusWithDetails();
         }
         if (e.PropertyName == nameof(MainViewModel.CurrentPage) && !_syncing && PageRegistry.Of(_vm.CurrentPage).View is var type)
         {
@@ -223,23 +382,6 @@ public partial class MainWindow : FluentWindow, IServiceProvider
             Nav.Navigate(type);
             _syncing = false;
         }
-    }
-
-    /// <summary>
-    /// The window's size and minimum fit the screen's work area (without the taskbar): a 1080p laptop at 150 % has about
-    /// 1280 x 672 DIP, less than the default size and the minimum height, so the footer and the result bar would sit
-    /// behind the taskbar. Where even the smaller window would not fit, it opens maximized. The screen is the one the
-    /// window opens on, which need not be the primary one.
-    /// </summary>
-    private void FitToWorkArea()
-    {
-        var area = ScreenWorkArea.Of(this);
-        if (area.Width <= 0 || area.Height <= 0) return;
-        MinWidth = Math.Min(MinWidth, area.Width);
-        MinHeight = Math.Min(MinHeight, area.Height);
-        if (Width > area.Width) Width = area.Width;
-        if (Height > area.Height) Height = area.Height;
-        if (area.Width < 1040 || area.Height < 720) WindowState = WindowState.Maximized;
     }
 
     /// <summary>Window width below which the open pane and the details pane together leave the page too narrow.</summary>
@@ -257,7 +399,7 @@ public partial class MainWindow : FluentWindow, IServiceProvider
         // The details pane never leaves the page less room than it needs for a readable list; the width it was dragged
         // to comes back when the window is wide enough again.
         DetailsPane.Width = Math.Clamp(_detailsWidth, DetailsMin, DetailsMax);
-        var crowded = _vm.SelectedItem is not null && ActualWidth > 0 && ActualWidth < NarrowWidth;
+        var crowded = _vm.SelectedItem is not null && ActualWidth > 0 && LayoutWidth < NarrowWidth;
         if (crowded && Nav.IsPaneOpen)
         {
             Nav.IsPaneOpen = false;
@@ -268,7 +410,7 @@ public partial class MainWindow : FluentWindow, IServiceProvider
             // The details no longer need the room. A window that got too short for the open pane meanwhile keeps the
             // rail, and the pane opens when it is tall enough again (FitHeight).
             _paneCollapsedForDetails = false;
-            if (ActualHeight >= RailHeight) Nav.IsPaneOpen = true;
+            if (LayoutHeight >= RailHeight) Nav.IsPaneOpen = true;
             else _paneCollapsedForHeight = true;
             ShowGroupHeaders();
         }
@@ -300,14 +442,14 @@ public partial class MainWindow : FluentWindow, IServiceProvider
     {
         if (ActualHeight <= 0) return;
         // Before the pane opens or folds: the room it is measured with is the one of the item height it will have.
-        var compact = ActualHeight < CompactHeight;
+        var compact = LayoutHeight < CompactHeight;
         if (compact != _compactNav)
         {
             _compactNav = compact;
             foreach (var item in Nav.MenuItems.OfType<NavigationViewItem>().Concat(Nav.FooterMenuItems.OfType<NavigationViewItem>()))
                 item.Height = compact ? CompactItemHeight : double.NaN;
         }
-        var tooShort = ActualHeight < RailHeight;
+        var tooShort = LayoutHeight < RailHeight;
         if (tooShort && Nav.IsPaneOpen)
         {
             Nav.IsPaneOpen = false;
@@ -363,7 +505,7 @@ public partial class MainWindow : FluentWindow, IServiceProvider
         Learn(lines, ref _linesRoom);
         if (!_paneLaidOut) return;
         var free = FreePaneHeight(headings, lines);
-        var showHeadings = Nav.IsPaneOpen && (free is { } f && _headingsRoom > 0 ? f >= _headingsRoom : ActualHeight >= HeadingsHeight);
+        var showHeadings = Nav.IsPaneOpen && (free is { } f && _headingsRoom > 0 ? f >= _headingsRoom : LayoutHeight >= HeadingsHeight);
         var showLines = !showHeadings && free is { } g && _linesRoom > 0 && g >= _linesRoom;
         foreach (var h in headings) h.Visibility = showHeadings ? Visibility.Visible : Visibility.Collapsed;
         foreach (var l in lines) l.Visibility = showLines ? Visibility.Visible : Visibility.Collapsed;
@@ -402,7 +544,23 @@ public partial class MainWindow : FluentWindow, IServiceProvider
     /// Widest details pane: at most 45 % of the window, and the page keeps at least 640 px (the rail and a list whose
     /// rows still have room for their text next to the switch; with 520 px a row's summary ran over six lines).
     /// </summary>
-    private double DetailsMax => Math.Max(DetailsMin, Math.Min(ActualWidth - 640, ActualWidth * 0.45));
+    private double DetailsMax => Math.Max(DetailsMin, Math.Min(LayoutWidth - 640, LayoutWidth * 0.45));
+
+    /// <summary>
+    /// The window's size in the units of the scaled content (<see cref="TextScale"/>): at 130 % a 1440 px wide window
+    /// lays out its pages like a 1108 px one, so the limits that fold the panes are measured against that.
+    /// </summary>
+    private double LayoutWidth => ActualWidth / TextScale.Factor;
+
+    private double LayoutHeight => AppTitleBar.ActualHeight + (ActualHeight - AppTitleBar.ActualHeight) / TextScale.Factor;
+
+    /// <summary>Scales the content below the title bar and fits the panes to the room that leaves.</summary>
+    private void ApplyTextScale()
+    {
+        var f = TextScale.Factor;
+        Body.LayoutTransform = f > 1.001 ? new System.Windows.Media.ScaleTransform(f, f) : System.Windows.Media.Transform.Identity;
+        if (IsLoaded) FitPanes();
+    }
 
     /// <summary>Dragging the left edge of the details pane: to the left makes it wider.</summary>
     private void DetailsResize_DragDelta(object sender, System.Windows.Controls.Primitives.DragDeltaEventArgs e)

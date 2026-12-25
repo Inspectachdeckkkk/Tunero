@@ -213,12 +213,18 @@ public sealed partial class Labels
 {
     private readonly Dictionary<string, Dictionary<string, string>> _byLang;
 
+    /// <summary>The English names that target texts take as a part ("@nvidia.setting.*"), to their label key.</summary>
+    private readonly Lazy<Dictionary<string, string>> _named;
+
     /// <summary>The English "target.*" templates as patterns, the most specific (most fixed text) first.</summary>
     private readonly Lazy<IReadOnlyList<(string Key, Regex Pattern)>> _targets;
 
     private Labels(Dictionary<string, Dictionary<string, string>> byLang)
     {
         _byLang = byLang;
+        _named = new(() => (_byLang.TryGetValue("en", out var en) ? en : [])
+            .Where(kv => kv.Key.StartsWith("nvidia.setting.", StringComparison.Ordinal))
+            .GroupBy(kv => kv.Value).ToDictionary(g => g.Key, g => g.First().Key));
         _targets = new(() => (_byLang.TryGetValue("en", out var en) ? en : [])
             .Where(kv => kv.Key.StartsWith("target.", StringComparison.Ordinal))
             .OrderByDescending(kv => Placeholder().Replace(kv.Value, "").Length)
@@ -233,7 +239,8 @@ public sealed partial class Labels
     public string Render(string lang, Actions.TargetText target)
     {
         if (target.Key is null) return target.Args.Count > 0 ? target.Args[0] : "";
-        var args = target.Args;
+        // A part that is itself a label ("@nvidia.setting.007BA09E") is said in the language too.
+        var args = target.Args.Select(a => a.StartsWith('@') && Has(lang, a[1..]) ? Get(lang, a[1..]) : a).ToList();
         return Placeholder().Replace(Get(lang, target.Key), p => int.Parse(p.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) is var i && i < args.Count ? args[i] : p.Value);
     }
 
@@ -247,8 +254,11 @@ public sealed partial class Labels
         if (lang == "en" || !_byLang.TryGetValue(lang, out var local)) return target;
         foreach (var (key, pattern) in _targets.Value)
             if (local.TryGetValue(key, out var template) && pattern.Match(target) is { Success: true } m)
-                return Placeholder().Replace(template, p => m.Groups["p" + p.Groups[1].Value].Value);
+                return Placeholder().Replace(template, p => Part(m.Groups["p" + p.Groups[1].Value].Value));
         return target;
+
+        // A part that is a label in English (an NVIDIA setting's name) in the language too.
+        string Part(string english) => _named.Value.TryGetValue(english, out var key) && local.TryGetValue(key, out var text) ? text : english;
     }
 
     [GeneratedRegex(@"\{(\d)\}")]
@@ -272,16 +282,24 @@ public sealed partial class Labels
         : _byLang.TryGetValue("en", out var en) && en.TryGetValue(key, out var e) ? e
         : key;
 
+    /// <summary>"1 value" or "{0} values": the ".one" label for a count of 1.</summary>
+    private string Count(string lang, string key, string count) =>
+        count == "1" ? Get(lang, key + ".one") : string.Format(System.Globalization.CultureInfo.InvariantCulture, Get(lang, key), count);
+
     /// <summary>Stored-value placeholders ("(not set)", "(unavailable)") and stored states ("Disabled") in the UI language.</summary>
     public string Display(string lang, string value) => value switch
     {
         "(not set)" => Get(lang, "value.notSet"),
+        "(driver default)" => Get(lang, "value.driverDefault"),
+        // A large whole number also in hex, as guides and explanation pages write it: "4294967295 (0xFFFFFFFF)".
+        _ when value.Length > 4 && ulong.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var big) && big >= 0x10000 =>
+            FormattableString.Invariant($"{value} (0x{big:X})"),
         "(unavailable)" or "(unreadable)" => Get(lang, "value.unknown"),
         // Windows' own power plans, named in the language of the app (PowerSchemeAction)
         _ when value.StartsWith("@plan.", StringComparison.Ordinal) => Value(lang, value),
         // A whole registry key (RegistryKeyAction): its size instead of the saved JSON
         _ when value.StartsWith("@regkey:", StringComparison.Ordinal) && value.Split(':') is [_, var values, var keys] =>
-            string.Format(System.Globalization.CultureInfo.InvariantCulture, Get(lang, "value.regkey"), values, keys),
+            string.Format(System.Globalization.CultureInfo.InvariantCulture, Get(lang, "value.regkey"), Count(lang, "value.regkey.values", values), Count(lang, "value.regkey.subkeys", keys)),
         // A deleted startup file (StartupFileDeleteAction) and a deleted task without a program (a COM handler)
         _ when value.StartsWith("@file:", StringComparison.Ordinal) && long.TryParse(value.AsSpan(6), out var bytes) =>
             string.Format(System.Globalization.CultureInfo.GetCultureInfo(lang), Get(lang, "value.file"), bytes),

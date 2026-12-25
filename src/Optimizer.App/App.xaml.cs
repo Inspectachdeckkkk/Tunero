@@ -50,8 +50,9 @@ public partial class App : Application
     /// Sign-out or shutdown during a change (a batch, an undo, a winget run, or a command line verb such as --undo-all,
     /// --reapply or --build-media): Windows is asked to wait, so the change does not stop halfway. Without the cancel
     /// WPF ends the app at the query itself, even when another app then stops the shutdown. The window lists the app in
-    /// Windows' "waiting for apps" screen, where the user can still go on. A command line run has no visible window, and
-    /// Windows ends such an app when it refuses: its <see cref="ShutdownBlock"/> names the reason, which keeps it running.
+    /// Windows' "waiting for apps" screen, where the user can still go on. A command line run has no main window, and
+    /// Windows ends an app without a visible window when it refuses: a run a person starts shows a small
+    /// <see cref="ShutdownBlock"/> window that names the reason (<see cref="CliVerb.HoldsSignOut"/>).
     /// </summary>
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
     {
@@ -63,11 +64,13 @@ public partial class App : Application
         base.OnSessionEnding(e);
     }
 
-    // The run goes on without the reason when the window cannot be made: a sign-out then ends it, as before.
-    private static ShutdownBlock? HoldShutdown()
+    // The run goes on without the window when it cannot be made: a sign-out then ends it. The theme is set here because
+    // a command line run returns before the window's own ApplyTheme.
+    private ShutdownBlock? HoldShutdown()
     {
         try
         {
+            ApplyTheme(_settings.Theme, save: false);
             return new ShutdownBlock(Loc.Instance["Cli_ShutdownBlocked"]);
         }
         catch (Exception ex)
@@ -199,7 +202,7 @@ public partial class App : Application
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             int exitCode;
             _commandLineRunning = true;
-            var block = HoldShutdown();
+            var block = verb.HoldsSignOut ? HoldShutdown() : null;
             try
             {
                 exitCode = await CommandLineVerbs.RunAsync(verb, args, services, _settings);
@@ -238,6 +241,7 @@ public partial class App : Application
         Mark("window built");
         window.ContentRendered += (_, _) => Mark("window drawn");
         ApplyTheme(args.Value("--theme") ?? _settings.Theme, save: false);
+        ApplyTextSize(int.TryParse(args.Value("--text-size"), out var textSize) ? textSize : _settings.TextSize, save: false);
         if (args.Value("--screenshot") is not null || args.Value("--perf") is not null) KeepOffScreen(window);
         window.Show();
         // "System" theme: WPF-UI's watcher switches the brushes when Windows changes its mode; content built from brushes follows.
@@ -253,6 +257,9 @@ public partial class App : Application
         Mark("first scan shown");
         var preload = vm.PreloadPagesAsync();
         preload.Forget("page preload");
+        // Then the pages' views, so a first visit is as quick as a second (not for a screenshot, which shows one page).
+        var pagesAhead = args.Value("--screenshot") is null ? preload.ContinueWith(_ => window.BuildPagesAheadAsync(), TaskScheduler.FromCurrentSynchronizationContext()).Unwrap() : Task.CompletedTask;
+        pagesAhead.Forget("pages built ahead");
         // Developer aid: time the interactions that felt slow (page switches, filters, profile, rebuild) until the UI is idle.
         if (args.Value("--perf") is { } perfFile)
         {
@@ -261,6 +268,8 @@ public partial class App : Application
             {
                 await preload;
                 Mark("pages loaded in the background");
+                await pagesAhead;
+                Mark("pages built ahead");
                 await WritePerfReportAsync(vm, perfFile);
                 EndDeveloperRun(0);
             }
@@ -312,6 +321,39 @@ public partial class App : Application
 
     /// <summary>"System", "Dark" or "Light" as chosen in Settings.</summary>
     public string ThemeSetting => _settings.Theme;
+
+    /// <summary>The content size chosen in Settings in percent; 0 follows Windows.</summary>
+    public int TextSizeSetting => _settings.TextSize;
+
+    /// <summary>Windows' Text size of the signed-in user, in percent (for the Settings entry that follows it).</summary>
+    public int WindowsTextSize => TextScale.WindowsPercent(_sessionSid);
+
+    private bool _textSizeHooked;
+
+    /// <summary>
+    /// Sets the size of the content (<see cref="TextScale"/>). Following Windows, a change of its Text size applies to the
+    /// open window too.
+    /// </summary>
+    public void ApplyTextSize(int setting, bool save = true)
+    {
+        setting = TextScale.Choices.Contains(setting) ? setting : 0;
+        TextScale.Set(TextScale.For(setting, TextScale.WindowsPercent(_sessionSid)));
+        if (save)
+        {
+            _settings.TextSize = setting;
+            _settings.Save();
+        }
+        if (_textSizeHooked) return;
+        _textSizeHooked = true;
+        Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, e) =>
+        {
+            if (e.Category is not (Microsoft.Win32.UserPreferenceCategory.Accessibility or Microsoft.Win32.UserPreferenceCategory.General)) return;
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (_settings.TextSize == 0) TextScale.Set(TextScale.For(0, TextScale.WindowsPercent(_sessionSid)));
+            });
+        };
+    }
 
     /// <summary>
     /// Applies the Windows 11 Fluent theme (WPF-UI) with Mica and the Windows accent color. "System" follows the

@@ -58,7 +58,7 @@ public sealed partial class StartupScanner
                 yield return new StartupEntry(StartupKind.RunOnce, name, command, CommandLine.ImagePath(command, _userExpand), $@"{Root(hive)}\{path}", hive, null, $"runonce:{hive}:{path}:{name}");
             }
         }
-        const string ex = @"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnceEx";
+        const string ex = StartupScanner.RunOnceEx;
         using var exKey = Open(Hive.Machine, ex);
         foreach (var sub in exKey?.GetSubKeyNames() ?? [])
         {
@@ -308,7 +308,8 @@ public sealed partial class StartupScanner
                 using var sub = key!.OpenSubKey(name);
                 var clsid = sub?.GetValue("")?.ToString();
                 if (string.IsNullOrEmpty(clsid) && Guid.TryParse(name, out _)) clsid = name;
-                if (Entry(name.Trim(), clsid, path, what) is { } e) yield return e;
+                // The key is the entry: Delete needs its name as stored, which the shown name (trimmed) no longer is.
+                if (Entry(name.Trim(), clsid, path, what) is { } e) yield return e with { Target = $@"{path}\{name}" };
             }
         }
         IEnumerable<StartupEntry> FromValues(string path, string what, bool clsidIsName)
@@ -402,7 +403,7 @@ public sealed partial class StartupScanner
     /// </summary>
     public IEnumerable<StartupEntry> SilentProcessExits()
     {
-        const string path = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SilentProcessExit";
+        const string path = SilentProcessExit;
         using var key = Open(Hive.Machine, path);
         foreach (var exe in key?.GetSubKeyNames() ?? [])
         {

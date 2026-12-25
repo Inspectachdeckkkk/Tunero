@@ -14,9 +14,13 @@ namespace Optimizer.App.ViewModels;
 
 public sealed partial class MainViewModel
 {
+    /// <summary>Raised before and after <see cref="Rebuild"/>: the window keeps the keyboard focus on the same row.</summary>
+    public event EventHandler? Rebuilding, Rebuilt;
+
     /// <summary>Recreates all language-dependent items (after a scan, a language switch, a profile or Expert mode switch).</summary>
     public void Rebuild()
     {
+        Rebuilding?.Invoke(this, EventArgs.Empty);
         var selectedKey = SelectedItem?.Key;
 
         BuildProfileOptions();
@@ -41,6 +45,7 @@ public sealed partial class MainViewModel
 
         RestoreSelection(selectedKey);
         OnPropertyChanged(nameof(AboutText));
+        Rebuilt?.Invoke(this, EventArgs.Empty);
     }
 
     private (HardwareProfile? Profile, string Language) _hardwareShown;
@@ -119,7 +124,6 @@ public sealed partial class MainViewModel
 
         // The score counts what matters for the profile, weighted by the profile's impact.
         Score = ReadinessScore.Compute(_state.ProfiledFindings);
-        ScoreHint = Loc.Instance.Format("Dash_ScoreHintGoal", Labels.Current.Get(lang, $"effect.{_state.Usage.Goal}"));
         var findingProblems = _state.ProfiledFindings.Count(f => f.IsProblem && f.Kind == FindingKind.Finding);
         var advisorProblems = _state.ProfiledFindings.Count(f => f.IsProblem && f.Kind == FindingKind.Advisor);
         // The verdict counts the problems listed right under it, and points to Manual checks (its own page and the link)
@@ -131,6 +135,9 @@ public sealed partial class MainViewModel
         var legend = Loc.Instance.Format("Impact_LegendGoal", Labels.Current.Get(lang, $"effect.{_state.Usage.Goal}"));
         FindingsLegend = Findings.Any(f => f.Rating is not null) ? legend : null;
         AdvisorLegend = AdvisorItems.Any(f => f.Rating is not null) ? legend : null;
+        // What the score counts, behind the info button after it, and the legend of the rated rows under it there too
+        ScoreHint = Loc.Instance.Format("Dash_ScoreHintGoal", Labels.Current.Get(lang, $"effect.{_state.Usage.Goal}"))
+            + (FindingsLegend is { } rated ? Environment.NewLine + Environment.NewLine + rated : "");
         // Checks that could not be answered are named: "100 of 100" next to a "?" card needs the count to make sense.
         var passedChecks = _state.ProfiledFindings.Count(f => f.Status == FindingStatus.Ok);
         var unknownChecks = _state.ProfiledFindings.Count(f => f.Status == FindingStatus.Unknown);
@@ -147,6 +154,9 @@ public sealed partial class MainViewModel
             Headline = string.Join(", ", new[] { prof.Cpu?.ShortName, (prof.Gpus?.FirstOrDefault(g => g.Kind == GpuKind.Discrete) ?? prof.Gpus?.FirstOrDefault())?.ShortName,
                 $"Windows 11 {prof.Os.DisplayVersion}" }.Where(x => !string.IsNullOrEmpty(x)));
     }
+
+    /// <summary>The link under the readiness line counts every change the one-click list holds, ticked or not; none, no link.</summary>
+    internal static string? RecommendedLink(int count) => count > 0 ? Loc.Instance.Format("Dash_RecommendedLink", count) : null;
 
     /// <summary>The resource key of the line under the score: it names settings against the profile and unanswered checks.</summary>
     internal static string ReadinessKey(bool against, bool unknown) => (against, unknown) switch
@@ -257,6 +267,15 @@ public sealed partial class MainViewModel
     internal static bool StartsOpen(string key, bool searching, bool openedBefore, bool closedBefore, bool fewTweaks) =>
         searching || openedBefore || (fewTweaks && !closedBefore && key != AvoidGroup);
 
+    private readonly Dictionary<string, List<string>> _tweakWords = [];
+
+    /// <summary>A tweak's search words (registry value names, guide words), read once: the list is filled again on every key press.</summary>
+    private List<string> WordsOf(TweakDefinition t)
+    {
+        if (!_tweakWords.TryGetValue(t.Id, out var words)) _tweakWords[t.Id] = words = Optimizer.Core.Search.SearchEngine.TweakWords(t);
+        return words;
+    }
+
     /// <summary>
     /// Fills the Tweaks page: recommended first, then applied changes that work against the profile, then the sections,
     /// then what the profile advises against and the ignored recommendations (both closed). In a group the larger impact
@@ -267,7 +286,8 @@ public sealed partial class MainViewModel
         var lang = Loc.Instance.Language;
         var q = TweakSearch.Trim();
         bool Matches(ProfiledTweak p) => q.Length == 0 || p.Tweak.Id.Contains(q, StringComparison.OrdinalIgnoreCase)
-            || Runner.Title(p.Tweak).Contains(q, StringComparison.CurrentCultureIgnoreCase) || Runner.Summary(p.Tweak).Contains(q, StringComparison.CurrentCultureIgnoreCase);
+            || Runner.Title(p.Tweak).Contains(q, StringComparison.CurrentCultureIgnoreCase) || Runner.Summary(p.Tweak).Contains(q, StringComparison.CurrentCultureIgnoreCase)
+            || WordsOf(p.Tweak).Any(w => w.Contains(q, StringComparison.CurrentCultureIgnoreCase));
         _categoryOrder ??= _services.Catalog.Tweaks.Select(t => t.Category).Distinct()
             .Select((c, i) => (c, i)).ToDictionary(x => x.c, x => x.i);
         int CategoryOrder(string category) => _categoryOrder.TryGetValue(category, out var i) ? i : int.MaxValue;
@@ -280,18 +300,20 @@ public sealed partial class MainViewModel
             _ => Array.FindIndex(TweakSections, s => s.Key == key),
         };
 
-        bool Filtered(ProfiledTweak p) =>
+        bool Shown(ProfiledTweak p) =>
             (!OnlyRecommended || p.Recommended)
             && (!_onlyChanged || p.Status.HasBackup)
-            // "Works against the profile" (a negative impact) has no rating: an impact filter leaves it out.
-            && (_tweakImpactMin == 0 || p.Impact >= _tweakImpactMin)
             // DNS servers are one choice, made on Graphics & DNS: not a second list of tweaks here.
             && !p.Tweak.Id.StartsWith("network.dns.", StringComparison.Ordinal)
             && Matches(p);
+        // "Works against the profile" (a negative impact) has no rating: an impact filter leaves it out.
+        bool Filtered(ProfiledTweak p) => (_tweakImpactMin == 0 || p.Impact >= _tweakImpactMin) && Shown(p);
 
         Tweaks.Clear();
         _tweakGroups.Clear();
-        var groups = VisibleTweaks()
+        var inView = VisibleTweaks().Where(Shown).ToList();
+        UpdateImpactOptions(inView.Select(p => p.Impact).ToList());
+        var groups = inView
             .Where(Filtered)
             .GroupBy(GroupKey)
             .OrderBy(g => Order(g.Key))
@@ -326,7 +348,11 @@ public sealed partial class MainViewModel
         // The link to Expert mode says what it would add to this list: none, no link (it read like a general shortcut).
         var hiddenExpert = HiddenExpertCount(InView(profileFilter: true), ExpertMode, Filtered);
         TweaksExpertLink = hiddenExpert > 0 ? Loc.Instance.Format("Tweaks_ExpertHidden", hiddenExpert) : null;
-        var visible = VisibleTweaks().ToList();
+        // The summary counts what the groups below count: the DNS presets are chosen on Graphics & DNS, and with a search or
+        // filter it counts the rows shown and says how many of the page's tweaks they are. Counted over every tweak, the
+        // header did not add up with the groups and described a list nobody was looking at.
+        var onPage = VisibleTweaks().Where(p => !p.Tweak.Id.StartsWith("network.dns.", StringComparison.Ordinal)).ToList();
+        var visible = onPage.Where(Filtered).ToList();
         // "On" alone would count settings that were already that way as changes of this app. Counts of zero are left out:
         // "202 tweaks: 91 already set" reads, "0 changed by this app, 0 recommended" was noise.
         var parts = new[]
@@ -335,8 +361,19 @@ public sealed partial class MainViewModel
             (Count: visible.Count(p => p.Status.IsOn && !p.Status.HasBackup), Key: "Tweaks_CountAlreadySet"),
             (Count: visible.Count(p => p.Recommended), Key: "Tweaks_CountRecommended"),
         }.Where(x => x.Count > 0).Select(x => Loc.Instance.Format(x.Key, x.Count)).ToList();
-        var total = visible.Count == 1 ? Loc.Instance["Tweaks_SummaryOne"] : Loc.Instance.Format("Tweaks_Summary", visible.Count);
+        var total = visible.Count < onPage.Count ? Loc.Instance.Format("Tweaks_SummaryShown", visible.Count, onPage.Count)
+            : visible.Count == 1 ? Loc.Instance["Tweaks_SummaryOne"] : Loc.Instance.Format("Tweaks_Summary", visible.Count);
         TweaksSummary = parts.Count == 0 ? total : $"{total}: {string.Join(", ", parts)}";
+    }
+
+    /// <summary>The captions of the Overview's cards to Cleanup and Startup: the system drive's free space.</summary>
+    private void BuildSpaceCards()
+    {
+        var system = Profile?.Storage?.Volumes.FirstOrDefault(v => v.IsSystem && v.SizeBytes > 0);
+        CleanupCardText = system is null ? Loc.Instance["Dash_CardCleanupPlain"]
+            : Loc.Instance.Format("Dash_CardCleanup", system.Root.TrimEnd('\\'), CleanupViewModel.Size(system.FreeBytes), CleanupViewModel.Size(system.SizeBytes));
+        // No count: the scan's (enabled programs of other publishers) matches none of the Startup page's numbers.
+        StartupCardText = Loc.Instance["Dash_CardStartupPlain"];
     }
 
     /// <summary>The tweaks of the Overview's plan, fixes and what it leaves out included.</summary>
@@ -504,6 +541,7 @@ public sealed partial class MainViewModel
 
     private void BuildRecommendations()
     {
+        BuildSpaceCards();
         var lang = Loc.Instance.Language;
         string Reason(RecommendedItem i) =>
             i.FixesFinding is { } f ? Loc.Instance.Format("Rec_Fixes", new FindingItemViewModel(f, lang).Title)
@@ -528,6 +566,7 @@ public sealed partial class MainViewModel
             RecommendationsExcluded.Add(WithIgnore(new RecommendationLine(Runner.Title(i.Tweak), Excluded(i), i.Impact, i.Tweak), i));
         UpdateIgnoredTweaksText();
         HasRecommendations = _state.Plan.Items.Count > 0;
+        RecommendedLinkText = RecommendedLink(_state.Plan.Items.Count);
         UpdateRecommendedButton();
         RecommendationsLegend = FindingsLegend is null && HasRecommendations
             ? Loc.Instance.Format("Impact_LegendGoal", Labels.Current.Get(lang, $"effect.{_state.Usage.Goal}"))
@@ -546,6 +585,9 @@ public sealed partial class MainViewModel
         var accessGap = GameAccess?.Finding.Status is FindingStatus.Problem or FindingStatus.Info ? 1 : 0;
         var emptyKey = RecommendationsEmptyKey(_state.Plan.Excluded.Count, AgainstProfile.Count, _findingProblems + _advisorProblems + accessGap);
         RecommendationsEmptyText = emptyKey == "Rec_AllSet" ? Loc.Instance.Format(emptyKey, ProfileName(_state.Usage)) : Loc.Instance[emptyKey];
+        var madeByApp = _services.Store.All().Count;
+        RecommendationsAppliedText = madeByApp == 0 ? null
+            : madeByApp == 1 ? Loc.Instance["Rec_AppliedOne"] : Loc.Instance.Format("Rec_Applied", madeByApp);
         AgainstTitle = Loc.Instance.Format("Rec_AgainstTitle", ProfileName(_state.Usage));
         AgainstHint = AgainstHintText(AgainstProfile);
         // After the lines against the profile: the verdict names them when no problem is found.
@@ -631,7 +673,7 @@ public sealed partial class MainViewModel
                 b.TweakId,
                 title,
                 b.LastApplied.LocalDateTime.ToString("g"),
-                Loc.Instance.Format("Changes_Entries", b.Entries.Count),
+                b.Entries.Count == 1 ? Loc.Instance["Changes_EntriesOne"] : Loc.Instance.Format("Changes_Entries", b.Entries.Count),
                 state is null ? "" : Labels.Current.Get(lang, $"state.{state}"),
                 state is TweakState.RevertedByWindows ? "Problem" : "Ok",
                 t is not null)

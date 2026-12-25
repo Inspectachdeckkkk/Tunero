@@ -12,6 +12,14 @@ public sealed record SensorReading(string HardwareId, string Hardware, string Ha
     /// sensors were opened. A fan that stopped after it turned (zero fan mode at idle) still has a peak and stays.
     /// </summary>
     public bool IsEmpty => Type is "Fan" or "Temperature" && Value is not > 0 && Max is not > 0;
+
+    /// <summary>
+    /// A limit the library lists as a temperature beside the measured ones: the warning and critical temperature of an NVMe
+    /// drive, the limits and the resolution of a memory module's sensor. It never changes, and a tile that shows the hottest
+    /// value would always show it.
+    /// </summary>
+    public bool IsLimit => Type == "Temperature" && (Sensor is "Warning Temperature" or "Critical Temperature" or "Temperature Sensor Resolution"
+        || Sensor.StartsWith("Thermal Sensor", StringComparison.Ordinal) && Sensor.EndsWith("Limit", StringComparison.Ordinal));
 }
 
 /// <summary>
@@ -40,8 +48,16 @@ public sealed class Sensors : IDisposable
         _computer.Open();
     }
 
+    private const string PawnIoService = @"SYSTEM\CurrentControlSet\Services\PawnIO";
+
     /// <summary>The PawnIO driver service is registered (CPU and mainboard sensors available).</summary>
-    public static bool PawnIoInstalled => Reg.HklmKeyExists(@"SYSTEM\CurrentControlSet\Services\PawnIO");
+    public static bool PawnIoInstalled => IsInstalled(Reg.HklmKeyExists(PawnIoService), Reg.HklmInt(PawnIoService, "DeleteFlag"));
+
+    /// <summary>
+    /// An uninstalled driver's service key stays until Windows restarts, marked with DeleteFlag = 1 (seen in the VM after
+    /// winget removed PawnIO): that is no longer installed.
+    /// </summary>
+    public static bool IsInstalled(bool serviceKeyExists, int? deleteFlag) => serviceKeyExists && deleteFlag != 1;
 
     public IReadOnlyList<SensorReading> Read()
     {

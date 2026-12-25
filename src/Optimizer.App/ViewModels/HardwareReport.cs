@@ -72,7 +72,7 @@ public static class HardwareReport
                     GpuKind.Virtual => "value.gpuVirtual", _ => "value.unknown",
                 })),
                 f.I("vendor", VendorName(g.Vendor)),
-                f.I("driver", $"{g.DriverProvider} {g.NvidiaDriverVersion ?? g.DriverVersion}".Trim()) with { Detail = g.DriverDate?.ToString("yyyy-MM-dd") },
+                f.I("driver", $"{g.DriverProvider} {g.NvidiaDriverVersion ?? g.DriverVersion}".Trim()) with { Detail = g.DriverDate?.ToString("d", CultureInfo.CurrentCulture) },
                 f.I("videoMemory", f.Gb(g.VramBytes)),
                 f.I("hags", g.HagsEnabled),
             };
@@ -117,10 +117,16 @@ public static class HardwareReport
                 f.I("maxOffered", $"{d.MaxOfferedRefreshAtCurrentResolution} Hz"),
                 f.I("hdrState", f.V(d.HdrEnabled ? "value.on" : d.HdrSupported ? "value.hdrSupportedOff" : "value.hdrNotSupported")),
             };
-            // G-SYNC in one word; the four driver flags behind it are technical rows.
+            // G-SYNC in one word, as the driver is set; the four flags NVAPI reports for the display are technical rows.
             var vrrState = p.Extras?.Nvidia?.Vrr.TryGetValue(d.GdiName, out var vrr) == true ? vrr : null;
-            if (vrrState is { } vs)
-                items.Add(f.I("gsyncState", f.V(!vs.Possible ? "value.notPossible" : vs.Enabled ? "value.on" : "value.off")));
+            if (vrrState is not null)
+                items.Add(f.I("gsyncState", f.V(p.Extras!.Nvidia!.Gsync(d.GdiName) switch
+                {
+                    GsyncState.On => "value.on",
+                    GsyncState.Off => "value.off",
+                    GsyncState.NotPossible => "value.notPossible",
+                    _ => "value.unknown",
+                })));
             items.Add(f.I("connectedTo", d.AdapterName));
             items.Add(f.I("internal", d.IsInternal));
             sections.Add(new HwSection(d.HasOwnName ? $"{l["Hw_Display"]}: {d.FriendlyName}" : DisplayName(d, displays, l), items)
@@ -128,7 +134,7 @@ public static class HardwareReport
                 Icon = SymbolRegular.Desktop24,
                 Technical =
                 [
-                    .. vrrState is { } v2 ? (SummaryItem[])[f.I("gsync", f.F("gsyncValue", f.Value(v2.Possible), f.Value(v2.Enabled), f.Value(v2.Requested), f.Value(v2.InVrrMode)))] : [],
+                    .. vrrState is { } v2 ? (SummaryItem[])[f.I("gsync", f.F("gsyncValue", f.Value(v2.Possible), f.Value(v2.Active), f.Value(v2.Requested), f.Value(v2.InVrrMode)))] : [],
                     f.I("refreshExact", $"{d.CurrentRefresh.Hz:0.###} Hz ({d.CurrentRefresh.Numerator}/{d.CurrentRefresh.Denominator})"),
                     f.I("edid", d.Edid is { } e ? f.F("edidValue", $"{e.ManufacturerId} {e.ProductCode:X4}", e.MinVHz, e.MaxVHz, $"{e.PreferredWidth}×{e.PreferredHeight}", e.PreferredRefreshHz) : null),
                     f.I("gdi", d.GdiName),
@@ -141,7 +147,7 @@ public static class HardwareReport
             sections.Add(new HwSection(l["Hw_Firmware"],
             [
                 f.I("board", fw.Board),
-                f.I("bios", $"{fw.BiosVendor} {fw.BiosVersion}".Trim()) with { Detail = fw.BiosDate?.ToString("yyyy-MM-dd") },
+                f.I("bios", $"{fw.BiosVendor} {fw.BiosVersion}".Trim()) with { Detail = fw.BiosDate?.ToString("d", CultureInfo.CurrentCulture) },
                 f.I("uefi", fw.IsUefi), f.I("secureBoot", fw.SecureBoot), f.I("tpm", fw.TpmPresent == TriState.Yes ? fw.TpmSpecVersion : f.Value(fw.TpmPresent)),
                 f.I("tpmReady", fw.TpmReady),
                 f.I("vbs", f.V(fw.VbsStatus switch { 2 => "value.running", 1 => "value.configured", 0 => "value.off", _ => "value.unknown" })),
@@ -197,7 +203,8 @@ public static class HardwareReport
                 Detail = v.DiskNumber is { } n ? f.F("disk", n) : null,
                 Fill = v.SizeBytes > 0 ? Math.Clamp(1 - v.FreeFraction, 0, 1) : null,
             }));
-            sections.Add(new HwSection(l["Hw_Storage"], items) { Icon = SymbolRegular.Storage24 });
+            // A full drive is what people come here to look at: the way to the page that frees space.
+            sections.Add(new HwSection(l["Hw_Storage"], items) { Icon = SymbolRegular.Storage24, OpensPage = Page.Storage, LinkText = l["Hw_StorageLink"] });
         }
 
         if (p.Network is { } net)

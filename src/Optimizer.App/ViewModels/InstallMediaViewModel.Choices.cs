@@ -113,6 +113,7 @@ public sealed partial class InstallMediaViewModel
         var dropped = f.Dropped.Select(DroppedText).ToList();
         bool Given(string field) => !f.StandIns.Contains(field);
         _wantedIsoEdition = null;
+        _wantedIsoIndex = null;
         _keptIsoEdition = null;
         _wantedLanguage = null;
 
@@ -126,6 +127,7 @@ public sealed partial class InstallMediaViewModel
             {
                 var same = string.Equals(f.Source, IsoPath, StringComparison.OrdinalIgnoreCase);
                 _wantedIsoEdition = f.Edition;
+                _wantedIsoIndex = Given("imageIndex") ? f.ImageIndex : null;
                 UseDownload = false;
                 IsoPath = f.Source;
                 // The same file is not read again: its images are known already. While its read still runs they are not:
@@ -205,7 +207,6 @@ public sealed partial class InstallMediaViewModel
         if (Given("allowUnsupported")) AllowUnsupported = f.AllowUnsupported;
         if (Given("allowUnsupportedUpgrades")) AllowUnsupportedUpgrades = f.AllowUnsupportedUpgrades;
         if (Given("compression")) SmallerIso = f.Compression == MediaCompression.Recovery;
-        if (Given("preventDeviceEncryption")) PreventDeviceEncryption = f.PreventDeviceEncryption;
         if (Given("noReservedStorage")) NoReservedStorage = f.NoReservedStorage;
 
         if (Given("installApps"))
@@ -214,14 +215,6 @@ public sealed partial class InstallMediaViewModel
             _installTicks.UnionWith(f.InstallApps);
             InstallApps = f.InstallApps.Count > 0;
             BuildInstallGroups();
-        }
-
-        if (Given("removeParts"))
-        {
-            _partTicks.Clear();
-            _partTicks.UnionWith(f.RemoveParts);
-            RemoveParts = f.RemoveParts.Count > 0;
-            BuildPartRows();
         }
 
         if (Given("removeUnreviewed"))
@@ -252,17 +245,22 @@ public sealed partial class InstallMediaViewModel
 
     /// <summary>
     /// An own ISO's image by the edition a file named, once the ISO was read; if it holds none, the page keeps its default
-    /// and says so. While no image list is known (the file is missing, or could not be attached) the edition waits for the
-    /// read that finds one. An edition kept from before the file changed on disk is named as such, not as a saved choice.
+    /// and says so. An ISO can hold several images of one edition: the image with the file's number is taken when it is
+    /// that edition, else the first image of the edition (the ISO changed, or the file names no number). While no image
+    /// list is known (the file is missing, or could not be attached) the edition waits for the read that finds one. An
+    /// edition kept from before the file changed on disk is named as such, not as a saved choice.
     /// </summary>
     private void ApplyWantedIsoEdition()
     {
         if (_wantedIsoEdition is not { } wanted || _isoInfo is not { } info) return;
         var kept = _keptIsoEdition;
+        var index = _wantedIsoIndex;
         _wantedIsoEdition = null;
+        _wantedIsoIndex = null;
         _keptIsoEdition = null;
-        var image = info.Editions.FirstOrDefault(i => string.Equals(i.Edition, wanted, StringComparison.OrdinalIgnoreCase)
-                                                      || string.Equals(i.Name, wanted, StringComparison.OrdinalIgnoreCase));
+        bool IsWanted(WimImageInfo i) => string.Equals(i.Edition, wanted, StringComparison.OrdinalIgnoreCase)
+                                         || string.Equals(i.Name, wanted, StringComparison.OrdinalIgnoreCase);
+        var image = info.Editions.FirstOrDefault(i => i.Index == index && IsWanted(i)) ?? info.Editions.FirstOrDefault(IsWanted);
         if (image is not null && Pick(Editions, image.Index.ToString(CultureInfo.InvariantCulture)) is { } edition) Edition = edition;
         else if (kept is not null) ShowChoicesNote(Loc.Instance.Format("Media_IsoEditionGone", kept), InfoBarSeverity.Warning);
         else AddDropped(FieldLabel("edition"));
@@ -338,6 +336,7 @@ public sealed partial class InstallMediaViewModel
     [RelayCommand(CanExecute = nameof(CanEdit))]
     private void ResetChoices()
     {
+        ForgetPickedPreset();
         try
         {
             if (!_demo) File.Delete(_system.ChoicesFile());
@@ -350,10 +349,10 @@ public sealed partial class InstallMediaViewModel
         _ticks.Clear();
         _installTicks.Clear();
         _unreviewedTicks.Clear();
-        _partTicks.Clear();
         _downloadEdition = null;
         _wantedLanguage = null;
         _wantedIsoEdition = null;
+        _wantedIsoIndex = null;
         _keptIsoEdition = null;
         _outputFolder = null;
         _outputPicked = false;
@@ -365,10 +364,8 @@ public sealed partial class InstallMediaViewModel
         AllowUnsupported = false;
         AllowUnsupportedUpgrades = false;
         SmallerIso = false;
-        PreventDeviceEncryption = false;
         NoReservedStorage = false;
         RemoveUnreviewed = false;
-        RemoveParts = false;
         InstallApps = false;
         AccountNameText = _pc.UserName is { } user && AccountName.Problem(user) is null ? user : "";
         ApplyProfile = CanApplyProfile;

@@ -81,6 +81,8 @@ public sealed partial class MainViewModel
         foreach (var r in results) SearchResults.Add(new SearchResultItem(r, WhereText(r), LiveSnippet(r)));
         SearchEmpty = SearchResults.Count == 0;
         SearchResultsOpen = true;
+        // The list opens beside the box without taking the focus: say that it is there and how to reach it.
+        Announcer.Say(SearchEmpty ? Loc.Instance["Search_Empty"] : Loc.Instance.Format("Search_Announce", SearchResults.Count));
     }
 
     /// <summary>
@@ -147,7 +149,7 @@ public sealed partial class MainViewModel
                 break;
             case SearchKind.InstalledProgram:
                 DebloatTab = 1;
-                Apps.ProgramSearch = r.Title;
+                Programs.ProgramSearch = r.Title;
                 break;
             case SearchKind.DebloatApp:
                 DebloatTab = 0;
@@ -219,6 +221,9 @@ public sealed partial class MainViewModel
                 break;
             case Page.Services:
                 ServicesTab = key.StartsWith("Task_", StringComparison.Ordinal) ? 1 : 0;
+                break;
+            case Page.Storage when key == "Storage_TabDuplicates":
+                Storage.Tab = StorageViewModel.TabDuplicates;
                 break;
         }
     }

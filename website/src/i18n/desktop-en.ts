@@ -19,6 +19,10 @@ const desktopEn = {
     impactNote: 'Rated for games on this PC, 0 to 5. No mark means no effect on frame rate: those tweaks stop the nagging instead.',
     noFpsEffect: 'No FPS effect',
     closeDetails: 'Close details',
+    sources: 'Sources',
+    page: 'The whole explanation on GitHub',
+    /** Under a finding: its explanation page with the sources. */
+    explained: 'Explanation and sources',
     done: {
       title: 'Everything on this PC is fixed.',
       body: 'Tunero does the same on your PC: it shows every change before it makes it, backs up what it changes and can undo it.',
@@ -65,13 +69,24 @@ const desktopEn = {
     trendingItems: ['Weekend weather', 'Match of the night', 'New phone rumors'],
     results: 'Best match',
     none: 'No results on this demo PC.',
+    /** After "none": where everything else is. */
+    noneHint: 'Everything about Tunero is on one page:',
     items: {
-      install: { title: 'Install Tunero', body: 'Download Tunero.exe', words: 'install download setup exe tunero' },
-      faq: { title: 'Questions and answers', body: 'Classic page', words: 'faq questions help smartscreen' },
-      privacy: { title: 'Privacy', body: 'What this website stores', words: 'privacy data cookies storage' },
-      trust: { title: 'Why trust it', body: 'File Explorer', words: 'trust safe signature source open license' },
-      changelog: { title: 'Changelog', body: 'Notepad', words: 'changelog news version release' },
-      settings: { title: 'Settings', body: 'Theme, language, animation', words: 'settings theme dark light language german deutsch animation motion' },
+      install: { title: 'Install Tunero', body: 'Download Tunero.exe', words: 'install download setup exe tunero get' },
+      packages: { title: 'Install with winget, Chocolatey or Scoop', body: 'Commands on the details page', words: 'winget chocolatey choco scoop package manager command terminal' },
+      tunero: { title: 'Tunero', body: 'Scan, fix and undo on this demo PC', words: 'tunero app scan fix tweaks optimize undo demo try' },
+      source: { title: 'Source code', body: 'GitHub', words: 'source code github git repo repository' },
+      faq: { title: 'Questions and answers', body: 'On the details page', words: 'faq questions help smartscreen warning smart app control admin administrator home' },
+      versions: { title: 'Which Windows versions it runs on', body: 'Questions and answers', words: 'windows 10 11 version versions requirements system 24h2 25h2 arm' },
+      remove: { title: 'Remove Tunero completely', body: 'Questions and answers', words: 'uninstall remove delete' },
+      ratings: { title: 'Ratings of every check and tweak', body: 'On the details page', words: 'ratings rating impact fps frames performance faster games checks tweaks list' },
+      help: { title: 'Report a problem', body: 'Bug form on GitHub', words: 'bug issue problem report help support crash error idea feature' },
+      support: { title: 'Support the project', body: 'Ko-fi', words: 'support donate donation sponsor kofi ko-fi tip money' },
+      privacy: { title: 'Privacy', body: 'What this website stores', words: 'privacy data cookies storage tracking' },
+      legal: { title: 'Legal notice', body: 'Who runs this website', words: 'legal notice imprint impressum contact email' },
+      trust: { title: 'Why trust it', body: 'File Explorer', words: 'trust safe safety virus malware signature signed open license free price cost telemetry hash sha256' },
+      changelog: { title: 'Changelog', body: 'Notepad', words: 'changelog news new version release update updates' },
+      settings: { title: 'Settings', body: 'Theme, language, animation', words: 'settings theme dark light mode language german deutsch english animation motion' },
     },
   },
   boot: {
@@ -91,7 +106,8 @@ const desktopEn = {
     short: { notifications: 'Alerts', tray: 'Startup', apps: 'Apps' },
   },
   watermark: ['Demo PC, Windows 11 Pro', 'Nothing here touches your computer.'],
-  classicPage: 'Classic page',
+  /** The classic page (/classic/), as the taskbar names it: what is on it, not what it is called in the code. */
+  classicPage: 'Details and FAQ',
   install: 'Install Tunero',
   installTitle: 'Download Tunero.exe, version {0}',
   start: 'Start',
@@ -104,7 +120,11 @@ const desktopEn = {
   user: 'Demo user',
   accountNag: 'Back up your PC. Sign in to keep your files safe.',
   power: 'Power',
-  icons: { tunero: 'Tunero', trust: 'Why trust it', notepad: 'Changelog', settings: 'Settings', explorer: 'File Explorer' },
+  icons: { tunero: 'Tunero', trust: 'Why trust it', notepad: 'Changelog', settings: 'Settings', explorer: 'File Explorer', source: 'GitHub' },
+  /** Read out after the GitHub icon's name: what it is and that it leaves the page. */
+  sourceHint: 'source code, opens in a new tab',
+  /** The website's own links on the desktop, below the icons. */
+  site: { label: 'About this website', legal: 'Legal notice', privacy: 'Privacy' },
   startHere: 'Start here',
   widget: {
     title: 'This PC',
@@ -120,6 +140,7 @@ const desktopEn = {
     watch: 'Watch Tunero fix it',
     self: 'Fix it yourself',
     facts: '{0} checks, {1} tweaks, every setting undoable. Free and open source.',
+    source: 'Source code on GitHub',
     stop: 'Press any key or click to take over',
     step: 'Step {0} of {1}',
     steps: {
@@ -154,6 +175,18 @@ const desktopEn = {
     cloud: { app: 'Cloud sync', title: 'Your storage is almost full', body: 'Upgrade your plan to keep syncing.' },
     updater: { app: 'Updater', title: 'Updates are ready', body: 'Restart three apps to finish updating.' },
     launcher: { app: 'Game launcher', title: 'Weekend sale', body: 'Up to 80 percent off. Ends Sunday.' },
+  },
+  /** The note after a click on Install; {0} is the version. */
+  downloadNote: {
+    title: 'The download has started',
+    body: 'Tunero.exe, version {0}. Windows SmartScreen may warn when you start it, as it does for programs that not enough people have run yet.',
+    link: 'Here is what to do',
+    /** The same note on a device that is not a Windows PC. */
+    other: {
+      title: 'Tunero is for Windows 11 PCs',
+      body: 'This device cannot run Tunero.exe. Copy the link and open it on your Windows PC to download it there.',
+      copy: 'Copy link',
+    },
   },
   dismiss: 'Dismiss',
   window: { minimize: 'Minimize', maximize: 'Maximize', restore: 'Restore', close: 'Close' },

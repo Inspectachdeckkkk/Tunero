@@ -37,9 +37,6 @@ public sealed record MediaChoices(
     /// </summary>
     public IReadOnlyList<string> RemoveUnreviewed { get; init; } = [];
 
-    /// <summary>Optional Windows parts (mediaparts.json ids) removed from install.wim; none by default.</summary>
-    public IReadOnlyList<string> RemoveParts { get; init; } = [];
-
     /// <summary>Apps of the app catalog (ids) the copied Tunero installs with winget at the first sign-in; needs <see cref="Tunero"/>.</summary>
     public IReadOnlyList<string> InstallApps { get; init; } = [];
 
@@ -139,7 +136,7 @@ public sealed record MediaChoices(
         var answers = new AnswerChoices(Architecture, uiLanguage, Keyboard ?? FallbackKeyboard, MediaLocales.SystemLocale(region), region,
             SkipSetup ? AccountName?.Trim() : null, SkipSetup, AllowUnsupported, Tunero is not null);
         var first = Tunero is { } copy ? new FirstSignInFile(copy.Profile, AppLanguage, copy.Theme) { Apps = InstallApps.Count > 0 ? InstallApps : null } : null;
-        return new MediaRequest(Source, Edition, IsoIndex, RemoveApps, answers, Tunero?.Exe, first, OutputIso) { RemoveUnreviewed = RemoveUnreviewed, RemoveParts = RemoveParts, Compression = Compression, Settings = Settings };
+        return new MediaRequest(Source, Edition, IsoIndex, RemoveApps, answers, Tunero?.Exe, first, OutputIso) { RemoveUnreviewed = RemoveUnreviewed, Compression = Compression, Settings = Settings };
     }
 
     /// <summary>A language tag as Windows writes it ("de-DE"), or <paramref name="fallback"/> for one .NET does not know.</summary>
@@ -168,4 +165,25 @@ public sealed class MediaImageApps
 {
     public int Build { get; init; }
     public Dictionary<string, List<string>> Editions { get; init; } = [];
+}
+
+/// <summary>
+/// mediapresets.json: what each preset of the install media page sets. A preset sets only the Remove apps ticks and the
+/// profile card; every other choice on the page stays as it is.
+/// </summary>
+public sealed class MediaPresetCatalog
+{
+    public List<MediaPreset> Presets { get; init; } = [];
+}
+
+/// <summary>One preset: the appx.json groups and package names it ticks, and its profile (null: this PC's).</summary>
+public sealed class MediaPreset
+{
+    public required string Id { get; init; }
+    public List<string> RemoveGroups { get; init; } = [];
+    public List<string> RemoveApps { get; init; } = [];
+    public string? Profile { get; init; }
+
+    /// <summary>Whether the preset ticks this app for removal.</summary>
+    public bool Ticks(AppxEntry app) => RemoveGroups.Contains(app.Group, StringComparer.Ordinal) || RemoveApps.Any(app.Matches);
 }

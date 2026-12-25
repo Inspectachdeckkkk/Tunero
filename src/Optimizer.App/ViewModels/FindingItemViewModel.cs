@@ -36,8 +36,29 @@ public sealed class FindingItemViewModel : InspectorItem
         MetaText = plain
             ? string.Join(". ", new[] { Meta(StatusText, rowImpact, ""), EffectsText }.Where(x => x.Length > 0))
             : Meta(StatusText, rowImpact, EffectsText);
-        if (fix is not null && finding.Status == FindingStatus.Problem) ActionText = Loc.Instance["Fix_Apply"];
+        // A result that is only worth a look has the button when it brings its own fix: its page tells the user to press it.
+        // A catalog tweak that is merely linked to such a result is no advice.
+        if (fix is not null && (finding.Status == FindingStatus.Problem || finding.Status == FindingStatus.Info && finding.Fix is not null))
+            ActionText = Loc.Instance["Fix_Apply"];
+        // A check whose fix is a page of this app (programs at startup, a full drive) opens it: its steps named the page,
+        // but there was nothing to click.
+        else if (fix is null && finding.Status is FindingStatus.Problem or FindingStatus.Info && PageFor(finding.Id) is { } open)
+        {
+            OpensPage = open;
+            ActionText = Loc.Instance["Fix_OpenPage"];
+        }
     }
+
+    /// <summary>The page of this app that fixes the check, for <see cref="OpensPage"/>.</summary>
+    internal static Page? PageFor(string findingId) => findingId switch
+    {
+        "F16.startupPrograms" => Page.Startup,
+        "F17.lowDiskSpace" => Page.Cleanup,
+        _ => null,
+    };
+
+    /// <summary>The page the action opens instead of applying a fix.</summary>
+    public Page? OpensPage { get; }
 
     public Finding Finding { get; }
 

@@ -12,13 +12,15 @@ export const repo = 'https://github.com/jozuern/Tunero';
 /** Where people can support the project, as in .github/FUNDING.yml. */
 export const support = { kofi: 'https://ko-fi.com/jozuern', sponsors: 'https://github.com/sponsors/jozuern' };
 export const download = `${repo}/releases/latest/download/Tunero.exe`;
+/** An explanation page of the app (Catalog/Docs/{lang}/{id}.md) on GitHub, with its sources at the end. */
+export const docPage = (lang: Lang, id: string) => `${repo}/blob/main/src/Optimizer.Core/Catalog/Docs/${lang}/${id}.md`;
 
 /**
- * Package managers that already offer Tunero. Set one to true once its package is live: winget after its review of
- * the first version. The site shows only these.
+ * Package managers that offer Tunero, each set to true once its package is live (winget since 2026-12-14, when its
+ * first version passed review). The site shows only these.
  */
 export const packages = {
-  winget: { live: false, commands: ['winget install jozuern.Tunero'] },
+  winget: { live: true, commands: ['winget install jozuern.Tunero'] },
   choco: { live: true, commands: ['choco install tunero'] },
   scoop: { live: true, commands: ['scoop bucket add tunero https://github.com/jozuern/scoop-bucket', 'scoop install tunero/tunero'] },
 };
@@ -196,6 +198,8 @@ export function tweak(id: string): { impact: number; basis: string; risk: string
  */
 export interface TweakImpact {
   id: string;
+  /** The id of its explanation page. */
+  docs: string;
   title: string;
   impact: number;
   basis: string;
@@ -211,6 +215,7 @@ export function tweakImpacts(lang: Lang): TweakImpact[] {
       .sort((a, b) => b.gaming! - a.gaming!)[0];
     return {
       id: t.id,
+      docs: t.docs ?? t.id,
       title: t.subject ? `${title}: ${t.subject}` : title,
       impact: t.impact.gaming,
       basis: t.impact.basis,

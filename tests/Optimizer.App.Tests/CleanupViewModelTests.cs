@@ -8,6 +8,7 @@ namespace Optimizer.App.Tests;
 /// The Cleanup page without the window. The rows get their sizes from fake scans, so no folder is read, measured or
 /// cleaned: nothing here calls the cleanup engine.
 /// </summary>
+[Collection(nameof(ChangeGateCollection))]
 public sealed class CleanupViewModelTests
 {
     private static CleanupRow Row(string id, long bytes)
@@ -19,13 +20,29 @@ public sealed class CleanupViewModelTests
     }
 
     /// <summary>
+    /// A screen reader hears the size and the warning with the check box's name: "Recycle Bin, check box" alone said
+    /// neither how much goes nor that it goes for good.
+    /// </summary>
+    [Fact]
+    public void TheCheckBoxSaysSizeAndWarning()
+    {
+        using var app = new AppFixture();
+        var category = new CleanupCategory("cleanup.windowsTemp", [@"C:\nowhere"], WarningKey: "cleanup.warn.temp");
+        var row = new CleanupRow(category, "en");
+        row.SetScan(new CleanupScan(category, 4096, 3, []));
+        Assert.Equal($"{row.SizeText.TrimEnd('.')}. {row.Warning}", row.HelpText);
+        Assert.Contains("3", row.HelpText);
+    }
+
+    /// <summary>
     /// Clean selected is off while nothing with a size is ticked (also right after a cleanup, when the ticked categories
     /// are empty): pressed, it would do nothing at all. A tick on a category with something in it turns it on.
     /// </summary>
     [Fact]
     public void CleanSelectedIsOffWhileNothingWithASizeIsTicked()
     {
-        var cleanup = new CleanupViewModel(new FakePageHost(), null!, new FakeDialogs());
+        using var app = new AppFixture();
+        var cleanup = new CleanupViewModel(app.Host, app.Services, app.Dialogs);
         Assert.False(cleanup.CleanCommand.CanExecute(null));
 
         var full = Row("cleanup.windowsTemp", 4096);

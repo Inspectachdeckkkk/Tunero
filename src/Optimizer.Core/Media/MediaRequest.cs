@@ -13,7 +13,7 @@ using AppLog = Optimizer.Core.Logging.Log;
 namespace Optimizer.Core.Media;
 
 /// <summary>The stages of a build in their order. Catalog is the page's own step before <see cref="MediaBuild.RunAsync"/>.</summary>
-public enum MediaStage { Catalog, Download, Check, Unpack, Apps, Parts, Settings, Shrink, Compress, Files, Iso, Verify, Cleanup }
+public enum MediaStage { Catalog, Download, Check, Unpack, Apps, Settings, Shrink, Compress, Files, Iso, Verify, Cleanup }
 
 /// <summary>
 /// How the install image is stored on the media. Wim: install.wim with maximum compression (the build is faster).
@@ -44,9 +44,6 @@ public sealed record MediaRequest(
     /// <summary>Package names outside the allowlist, removed only when the image holds exactly that name (<see cref="MediaChoices.UnreviewedApps"/>).</summary>
     public IReadOnlyList<string> RemoveUnreviewed { get; init; } = [];
 
-    /// <summary>Optional Windows parts to remove from install.wim, by mediaparts.json id (<see cref="MediaPart"/>); none by default.</summary>
-    public IReadOnlyList<string> RemoveParts { get; init; } = [];
-
     /// <summary>How the install image is stored on the media (<see cref="MediaCompression"/>).</summary>
     public MediaCompression Compression { get; init; } = MediaCompression.Wim;
 
@@ -56,17 +53,16 @@ public sealed record MediaRequest(
 
 /// <summary>
 /// Expert settings written into the registry of the mounted install.wim, so they apply to every PC installed from the ISO.
-/// <paramref name="PreventDeviceEncryption"/> keeps Windows from turning on device encryption by itself;
 /// <paramref name="NoReservedStorage"/> keeps no space for updates;
 /// <paramref name="AllowUnsupportedUpgrades"/> lets PCs installed from the ISO accept later upgrades without the hardware checks;
 /// <see cref="MediaBuild.Validate"/> refuses it without <see cref="AnswerChoices.AllowUnsupported"/>.
 /// </summary>
-public sealed record MediaImageSettings(bool PreventDeviceEncryption, bool NoReservedStorage, bool AllowUnsupportedUpgrades)
+public sealed record MediaImageSettings(bool NoReservedStorage, bool AllowUnsupportedUpgrades)
 {
-    public static MediaImageSettings None { get; } = new(false, false, false);
+    public static MediaImageSettings None { get; } = new(false, false);
 
     /// <summary>Whether any setting is on.</summary>
-    public bool Any => PreventDeviceEncryption || NoReservedStorage || AllowUnsupportedUpgrades;
+    public bool Any => NoReservedStorage || AllowUnsupportedUpgrades;
 
     /// <summary>
     /// The DWORD values of the settings that are on: the hive (SYSTEM or SOFTWARE), the key inside it, the name and the
@@ -76,8 +72,6 @@ public sealed record MediaImageSettings(bool PreventDeviceEncryption, bool NoRes
     internal static IReadOnlyList<(string Hive, string Key, string Name, int Value)> Values(MediaImageSettings s, string controlSet)
     {
         var values = new List<(string, string, string, int)>();
-        // Documented by Microsoft: PreventDeviceEncryption = 1 under HKLM\SYSTEM\CurrentControlSet\Control\BitLocker.
-        if (s.PreventDeviceEncryption) values.Add(("SYSTEM", $@"{controlSet}\Control\BitLocker", "PreventDeviceEncryption", 1));
         // Microsoft does not document 0 for this value: Preview on the page until the test VM shows reserved storage Disabled.
         if (s.NoReservedStorage) values.Add(("SOFTWARE", @"Microsoft\Windows\CurrentVersion\ReserveManager", "ShippedWithReserves", 0));
         // Not documented by Microsoft any more (the 2021 page is gone) and not tested in the VM yet: Preview on the page.
@@ -99,6 +93,25 @@ public sealed record MediaBuildResult(string Iso, long Bytes, string Sha256)
 /// <summary>A stage started (Percent null) or moved on (0 to 100). Detail names the file or package being worked on, or is null.</summary>
 public sealed record MediaProgress(MediaStage Stage, double? Percent, string? Detail);
 
+/// <summary>What a failed build left behind, so the page can say whether Build ISO starts over.</summary>
+public enum MediaLeftover
+{
+    /// <summary>Not known (the failure came before the build ran, or from outside it).</summary>
+    Unknown,
+
+    /// <summary>The run made no work folder (it failed before, or a refused resume left the saved one as it was).</summary>
+    NoWorkFolder,
+
+    /// <summary>The work folder, with the download or the finished image, was deleted.</summary>
+    Deleted,
+
+    /// <summary>The work folder stays for Resume (a checkpoint after the download or the finished image).</summary>
+    SavedBuild,
+
+    /// <summary>The work folder could not be deleted yet; the next start of Tunero removes it.</summary>
+    UntilNextStart,
+}
+
 /// <summary>
 /// A build failed. <see cref="Key"/> is the Strings key of the reason when the build knows it (see <see cref="Keys"/>),
 /// <see cref="Code"/> the DISM error or Win32 code when there is one; the message is for the log and names the log file.
@@ -112,6 +125,9 @@ public sealed class MediaBuildException(MediaStage stage, string message, int? c
 
     /// <summary>The build's log file, or null when the failure came before the build started logging.</summary>
     public string? LogPath { get; init; }
+
+    /// <summary>What the failed build left on the drive, after its cleanup; <see cref="MediaLeftover.Unknown"/> outside a build run.</summary>
+    public MediaLeftover Left { get; set; }
 
     /// <summary>The ISO is open in another program (mounted in Explorer, for example): the page can say so.</summary>
     public bool InUse => InnerException is IsoAttachException { InUse: true };

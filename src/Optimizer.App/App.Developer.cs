@@ -53,6 +53,9 @@ public partial class App
             else if (vm.CurrentPage == Page.Apps) vm.AppsTab = pageTab;
             else if (vm.CurrentPage == Page.Tools) vm.ToolsTab = pageTab;
         }
+        // Pixels per layout pixel in the PNG files of this run (1 to 3): 2 gives sharp text where a page shows the
+        // picture smaller or on a high-density screen. The window and its layout keep their size.
+        if (double.TryParse(args.Value("--shot-scale"), CultureInfo.InvariantCulture, out var shotScale)) _shotScale = Math.Clamp(shotScale, 1, 3);
         if (double.TryParse(args.Value("--width"), CultureInfo.InvariantCulture, out var width)) window.Width = Math.Max(window.MinWidth, width);
         if (double.TryParse(args.Value("--height"), CultureInfo.InvariantCulture, out var height)) window.Height = Math.Max(window.MinHeight, height);
         if (args.Value("--select") is { } id)
@@ -123,7 +126,7 @@ public partial class App
         {
             vm.CurrentPage = Page.Debloat;
             vm.DebloatTab = 1;
-            vm.Apps.PreviewUninstall();
+            vm.Programs.PreviewUninstall();
         }
         // Developer aid: live sensor readings on the Health page (read only); "all" also opens every full list.
         if (args.Value("--sensors") is "on" or "all")
@@ -206,7 +209,7 @@ public partial class App
         }
 
         // Developer aid: render the confirmation dialog of a tweak without applying anything.
-        if (args.Value("--confirm") is { } confirmId && (services.Catalog.Get(confirmId) ?? FeatureTweak(confirmId)) is { } ct && args.Value("--confirm-shot") is { } confirmShot)
+        if (args.Value("--confirm") is { } confirmId && (services.Catalog.Get(confirmId) ?? FeatureTweak(confirmId) ?? DefaultChange(services, confirmId)) is { } ct && args.Value("--confirm-shot") is { } confirmShot)
         {
             var request = ChangeRunner.ConfirmRequestFor(ct, services.Engine.Detect(ct, vm.Facts), vm.ExpertMode,
                 vm.Runner.Title(ct), vm.Runner.Summary(ct), services.Engine.Preview(ct));
@@ -319,7 +322,7 @@ public partial class App
         foreach (var (name, at) in _startMarks) lines.Add($"{at:HH:mm:ss.fff} {(at - launch).TotalMilliseconds,6:0} ms  {name}");
         // What the scan spent its time on: the probe times and every tool it started, from the session log.
         lines.AddRange(["", "scan steps and tools (session log)"]);
-        foreach (var entry in Log.Snapshot(Log.MaxEntries).Where(e => e.Source is "scan" or "command"))
+        foreach (var entry in Log.Snapshot(Log.MaxEntries).Where(e => e.Source is "scan" or "command" or "page"))
         {
             var ms = entry.Data is { } data && System.Text.RegularExpressions.Regex.Match(data, @"""ms"":(\d+)") is { Success: true } m ? m.Groups[1].Value : "";
             lines.Add($"{entry.Time:HH:mm:ss.fff} {ms,6} ms  {entry.Source}: {(entry.Message.Length > 110 ? entry.Message[..110] : entry.Message)}");
@@ -367,6 +370,15 @@ public partial class App
         var expert = vm.ExpertMode;
         await Measure($"Tweaks: Expert mode {(expert ? "off" : "on")}", () => vm.SetExpertModeForSession(!expert));
         await Measure($"Tweaks: Expert mode {(expert ? "on" : "off")}", () => vm.SetExpertModeForSession(expert));
+        // What follows every change: the quick rescan and the rows built again (the change itself is Windows' time).
+        var rescanFrom = DateTime.Now;
+        Task? rescan = null;
+        await Measure("Tweaks: rescan after a change", () => rescan = vm.AfterChangeAsync(), () => rescan!);
+        foreach (var entry in Log.Snapshot(Log.MaxEntries).Where(e => e.Time >= rescanFrom && e.Source is "scan" or "command"))
+        {
+            var ms = entry.Data is { } data && System.Text.RegularExpressions.Regex.Match(data, @"""ms"":(\d+)") is { Success: true } m ? m.Groups[1].Value : "";
+            lines.Add($"           {ms,6} ms  rescan {entry.Source}: {(entry.Message.Length > 100 ? entry.Message[..100] : entry.Message)}");
+        }
         vm.CurrentPage = Page.Advisor;
         await Measure("Advisor: show passed on", () => vm.ShowPassed = true);
         await Measure("Advisor: show passed off", () => vm.ShowPassed = false);
@@ -424,6 +436,11 @@ public partial class App
                 ? Optimizer.Core.Tools.OptionalCapabilityAction.Tweak(f, on) : Optimizer.Core.Tools.OptionalFeatureAction.Tweak(f, on)))
             .FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>--confirm with default.&lt;tweak id&gt;: the "Set back to Windows default" change of that catalog tweak.</summary>
+    private static Optimizer.Core.Tweaks.TweakDefinition? DefaultChange(AppServices services, string id) =>
+        Optimizer.Core.Tweaks.WindowsDefaults.IsDefaultId(id) && services.Catalog.Get(id[Optimizer.Core.Tweaks.WindowsDefaults.Prefix.Length..]) is { } t
+            ? Optimizer.Core.Tweaks.WindowsDefaults.Build(t) : null;
+
     /// <summary>
     /// Developer runs (--screenshot, --perf) render from the visual tree, not from the screen: the window opens below the
     /// primary monitor (so it keeps that monitor's DPI), without focus or taskbar button. Dialogs need it too: Windows
@@ -470,6 +487,9 @@ public partial class App
         foreach (var line in lines) writer.WriteLine(line);
     }
 
+    /// <summary>The --shot-scale of this run: PNG pixels per layout pixel, on top of the screen's own scaling.</summary>
+    private static double _shotScale = 1;
+
     private static void SaveScreenshot(Window window, string path)
     {
         if (window.Content is FrameworkElement root) SaveVisual(root, window, path);
@@ -479,8 +499,8 @@ public partial class App
     private static void SaveVisual(FrameworkElement root, Window window, string path)
     {
         var dpi = VisualTreeHelper.GetDpi(window);
-        var w = (int)(root.ActualWidth * dpi.DpiScaleX);
-        var h = (int)(root.ActualHeight * dpi.DpiScaleY);
+        var w = (int)Math.Round(root.ActualWidth * dpi.DpiScaleX * _shotScale);
+        var h = (int)Math.Round(root.ActualHeight * dpi.DpiScaleY * _shotScale);
         var visual = new DrawingVisual();
         using (var dc = visual.RenderOpen())
         {
@@ -490,7 +510,7 @@ public partial class App
             var area = new Rect(0, 0, root.ActualWidth, root.ActualHeight);
             dc.DrawRectangle(new VisualBrush(root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = area }, null, area);
         }
-        var bitmap = new RenderTargetBitmap(w, h, dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
+        var bitmap = new RenderTargetBitmap(w, h, dpi.PixelsPerInchX * _shotScale, dpi.PixelsPerInchY * _shotScale, PixelFormats.Pbgra32);
         bitmap.Render(visual);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
